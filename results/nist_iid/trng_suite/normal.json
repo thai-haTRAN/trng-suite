@@ -1,0 +1,553 @@
+{
+ "meta": {
+  "file": "normal.bin",
+  "sha256": "a70ce92a71b9b0c6dee80335ef570dea618631ee64cc735b033e9f402f14bc7d",
+  "bits": 8000000,
+  "bit_order": "one 8-bit sample per byte, MSB first",
+  "date": "2026-11-19 08:18",
+  "tool": "trng_suite.py, Python 3.13.18, numpy 2.5.3"
+ },
+ "22": {
+  "sequences": 8,
+  "n": 1000000,
+  "tests": {
+   "Frequency (monobit)": {
+    "used": 8,
+    "p_values_per_sequence": 1,
+    "ref": {
+     "min_p": 0.009937399796197156,
+     "worst_proportion": 0.875,
+     "below_bound": 1,
+     "pass": false
+    },
+    "fix": {
+     "min_p": 0.009937399796197156,
+     "worst_proportion": 0.875,
+     "below_bound": 1,
+     "pass": false
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.07725530557207996,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.0
+   },
+   "Block frequency": {
+    "used": 8,
+    "p_values_per_sequence": 1,
+    "ref": {
+     "min_p": 1.0,
+     "worst_proportion": 1.0,
+     "below_bound": 0,
+     "pass": true
+    },
+    "fix": {
+     "min_p": 1.0,
+     "worst_proportion": 1.0,
+     "below_bound": 0,
+     "pass": true
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.07725530557207996,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.0
+   },
+   "Cumulative sums": {
+    "used": 8,
+    "p_values_per_sequence": 2,
+    "ref": {
+     "min_p": 0.00813188232722251,
+     "worst_proportion": 0.875,
+     "below_bound": 1,
+     "pass": null
+    },
+    "fix": {
+     "min_p": 0.00813188232722251,
+     "worst_proportion": 0.875,
+     "below_bound": 1,
+     "pass": null
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.15451061114415993,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.0
+   },
+   "Runs": {
+    "used": 8,
+    "p_values_per_sequence": 1,
+    "ref": {
+     "min_p": 1.4450675167090994e-11,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "fix": {
+     "min_p": 1.4450675167090994e-11,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.07725530557207996,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.0
+   },
+   "Longest run of ones": {
+    "used": 8,
+    "p_values_per_sequence": 1,
+    "ref": {
+     "min_p": 4.4003844943604805e-220,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "fix": {
+     "min_p": 1.6045108120914892e-224,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.07725530557207996,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 4.400224043279271e-220
+   },
+   "Binary matrix rank": {
+    "used": 8,
+    "p_values_per_sequence": 1,
+    "ref": {
+     "min_p": 0.0,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "fix": {
+     "min_p": 0.0,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.07725530557207996,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.0
+   },
+   "DFT spectral": {
+    "used": 8,
+    "p_values_per_sequence": 1,
+    "ref": {
+     "min_p": 0.0003331449798204399,
+     "worst_proportion": 0.75,
+     "below_bound": 1,
+     "pass": false
+    },
+    "fix": {
+     "min_p": 0.0003331449798204399,
+     "worst_proportion": 0.75,
+     "below_bound": 1,
+     "pass": false
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.07725530557207996,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.0
+   },
+   "Non-overlapping template": {
+    "used": 8,
+    "p_values_per_sequence": 148,
+    "ref": {
+     "min_p": 9.514320124018511e-89,
+     "worst_proportion": 0.0,
+     "below_bound": 134,
+     "pass": null
+    },
+    "fix": {
+     "min_p": 9.514320124018511e-89,
+     "worst_proportion": 0.0,
+     "below_bound": 134,
+     "pass": null
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 11.433785224667835,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 4.440892098500626e-16
+   },
+   "Overlapping template": {
+    "used": 8,
+    "p_values_per_sequence": 1,
+    "ref": {
+     "min_p": 0.0,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "fix": {
+     "min_p": 0.0,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.07725530557207996,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.0
+   },
+   "Maurer universal": {
+    "used": 8,
+    "p_values_per_sequence": 1,
+    "ref": {
+     "min_p": 2.833484110632663e-20,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "fix": {
+     "min_p": 2.833484110632663e-20,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.07725530557207996,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.0
+   },
+   "Approximate entropy": {
+    "used": 8,
+    "p_values_per_sequence": 1,
+    "ref": {
+     "min_p": 0.0,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "fix": {
+     "min_p": 0.0,
+     "worst_proportion": 0.0,
+     "below_bound": 1,
+     "pass": false
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.07725530557207996,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.0
+   },
+   "Random excursions": {
+    "used": 2,
+    "p_values_per_sequence": 8,
+    "ref": {
+     "min_p": 0.0001959801533226315,
+     "worst_proportion": 0.0,
+     "below_bound": 3,
+     "pass": null
+    },
+    "fix": {
+     "min_p": 0.0001959801533226315,
+     "worst_proportion": 0.0,
+     "below_bound": 3,
+     "pass": null
+    },
+    "proportion_bound": 0.7789312908079457,
+    "expected_below_bound": 0.15920000000000015,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 1.0511680970104464e-09
+   },
+   "Random excursions variant": {
+    "used": 2,
+    "p_values_per_sequence": 18,
+    "ref": {
+     "min_p": 0.019215565644125583,
+     "worst_proportion": 1.0,
+     "below_bound": 0,
+     "pass": null
+    },
+    "fix": {
+     "min_p": 0.019215565644125583,
+     "worst_proportion": 1.0,
+     "below_bound": 0,
+     "pass": null
+    },
+    "proportion_bound": 0.7789312908079457,
+    "expected_below_bound": 0.35820000000000035,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.0
+   },
+   "Serial": {
+    "used": 8,
+    "p_values_per_sequence": 2,
+    "ref": {
+     "min_p": 0.0,
+     "worst_proportion": 0.0,
+     "below_bound": 2,
+     "pass": null
+    },
+    "fix": {
+     "min_p": 0.0,
+     "worst_proportion": 0.0,
+     "below_bound": 2,
+     "pass": null
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.15451061114415993,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 5.359749144520762e-37
+   },
+   "Linear complexity": {
+    "used": 8,
+    "p_values_per_sequence": 1,
+    "ref": {
+     "min_p": 0.2384801068153891,
+     "worst_proportion": 1.0,
+     "below_bound": 0,
+     "pass": true
+    },
+    "fix": {
+     "min_p": 0.23230071386416126,
+     "worst_proportion": 1.0,
+     "below_bound": 0,
+     "pass": true
+    },
+    "proportion_bound": 0.8844656454039728,
+    "expected_below_bound": 0.07725530557207996,
+    "ref_fix_differ": false,
+    "max_abs_p_diff": 0.007877340204002437
+   }
+  },
+  "proportion_bound": 0.8844656454039728
+ },
+ "90b": {
+  "sample_bits": 8,
+  "alphabet": 179,
+  "samples": 1000000,
+  "estimators_original": {
+   "MCV (6.3.1)": 5.622155277204775,
+   "t-Tuple (6.3.5)": 5.529117785448844,
+   "LRS (6.3.6)": 6.105039079589783,
+   "MultiMCW (6.3.7)": 5.668174320274366,
+   "Lag (6.3.8)": 6.106223223599833,
+   "MultiMMC (6.3.9)": 5.6757584410258906,
+   "LZ78Y (6.3.10)": 5.679163897126146
+  },
+  "H_original": 5.529117785448844,
+  "binding_original": "t-Tuple (6.3.5)",
+  "estimators_bitstring": {
+   "MCV (6.3.1)": 0.9946462526690627,
+   "Collision (6.3.2)": 1.0,
+   "Markov (6.3.3)": 0.9903679814956123,
+   "Compression (6.3.4)": 0.5125050847914622,
+   "t-Tuple (6.3.5)": 0.7759251956487883,
+   "LRS (6.3.6)": 0.8380972658704996,
+   "MultiMCW (6.3.7)": 1.0,
+   "Lag (6.3.8)": 0.9955132313999334,
+   "MultiMMC (6.3.9)": 0.6886293594492643,
+   "LZ78Y (6.3.10)": 0.9867865897153169
+  },
+  "H_bitstring": 0.5125050847914622,
+  "binding_bitstring": "Compression (6.3.4)",
+  "bitstring_bits": 1000000,
+  "h_min": 4.100040678331697,
+  "binding": "H_bitstring x 8, Compression (6.3.4)",
+  "h_min_per_bit": 0.5125050847914622,
+  "skipped_estimators": []
+ },
+ "iid": {
+  "sample_bits": 8,
+  "samples": 1000000,
+  "alphabet": 179,
+  "raw_mean": 126.493376,
+  "median": 90.0,
+  "H_original": 5.622155277204775,
+  "H_bitstring": 0.9946462526690627,
+  "h_assessed": 5.622155277204775,
+  "chi_square": {
+   "independence": {
+    "T": 11031.596498190238,
+    "df": 11036,
+    "p": 0.5100348877859884
+   },
+   "goodness_of_fit": {
+    "T": 1304.8386764863249,
+    "df": 1314,
+    "p": 0.5659660031152169
+   },
+   "pass": true
+  },
+  "LRS": {
+   "P_col": 0.014089999327996334,
+   "W": 6,
+   "Pr": 0.9800053431248045,
+   "pass": true
+  },
+  "permutation": {
+   "shuffles": 446,
+   "seed": [
+    20261119,
+    1,
+    2,
+    3
+   ],
+   "pass": true,
+   "failed": [],
+   "counts": {
+    "excursion": [
+     6,
+     0,
+     111
+    ],
+    "numDirectionalRuns": [
+     28,
+     0,
+     6
+    ],
+    "lenDirectionalRuns": [
+     1,
+     5,
+     7
+    ],
+    "numIncreasesDecreases": [
+     6,
+     0,
+     108
+    ],
+    "numRunsMedian": [
+     6,
+     0,
+     23
+    ],
+    "lenRunsMedian": [
+     5,
+     5,
+     1
+    ],
+    "avgCollision": [
+     17,
+     0,
+     6
+    ],
+    "maxCollision": [
+     6,
+     4,
+     2
+    ],
+    "periodicity(1)": [
+     6,
+     0,
+     17
+    ],
+    "periodicity(2)": [
+     6,
+     0,
+     10
+    ],
+    "periodicity(8)": [
+     6,
+     0,
+     440
+    ],
+    "periodicity(16)": [
+     11,
+     0,
+     6
+    ],
+    "periodicity(32)": [
+     6,
+     0,
+     41
+    ],
+    "covariance(1)": [
+     6,
+     0,
+     13
+    ],
+    "covariance(2)": [
+     6,
+     0,
+     32
+    ],
+    "covariance(8)": [
+     6,
+     0,
+     12
+    ],
+    "covariance(16)": [
+     6,
+     0,
+     23
+    ],
+    "covariance(32)": [
+     6,
+     0,
+     16
+    ],
+    "compression": [
+     6,
+     0,
+     14
+    ]
+   }
+  },
+  "iid": true
+ },
+ "ais31": {
+  "tests": {
+   "T1 monobit": {
+    "value": 9896,
+    "pass": true,
+    "rule": "9655..10345"
+   },
+   "T2 poker": {
+    "value": 3335.4304,
+    "pass": false,
+    "rule": "1.03 < t < 57.4"
+   },
+   "T3 MultiMMC": {
+    "value": 0.688931485246103,
+    "pass": false,
+    "rule": ">= 0.95"
+   },
+   "T4 LZ78Y": {
+    "value": 0.9919019949506894,
+    "pass": true,
+    "rule": ">= 0.95"
+   }
+  },
+  "pass": false
+ },
+ "online": {
+  "bits": 8000000,
+  "claimed_H": 4.100040678331697,
+  "H_from": "SP 800-90B H_min of this file",
+  "p1": 0.50082325,
+  "sample_bits": 8,
+  "p_max_sample": 0.019943,
+  "samples": 1000000,
+  "RCT": {
+   "cutoff": 6,
+   "observed_alarms": 0,
+   "expected_iid_measured_p": 0.0012543449042109562,
+   "expected_worst_case_claim": 0.03702566116955803
+  },
+  "APT": {
+   "cutoff": 59,
+   "W": 512,
+   "windows": 1953,
+   "observed_alarms": 0,
+   "expected_iid_measured_p": 0.0,
+   "expected_worst_case_claim": 0.0001517361702270807
+  },
+  "AIS31_scenario_I": {
+   "suites_run": 6789,
+   "basic_tests_run": 6789,
+   "basic_test_bits": 1024,
+   "observed_alarms": {
+    "ER1a": 6789,
+    "ER1b": 0,
+    "ER2": 0,
+    "ER3": 0
+   },
+   "P_alarm_ER12_per_suite_iid_measured_p": 3.5709260353743535e-06,
+   "P_alarm_ER12_per_suite_ideal": 3.550329870236978e-06,
+   "complete_suite_bits": 1048576,
+   "rounding": "half_even (AIS 31 par. 1317 does not specify)"
+  }
+ }
+}

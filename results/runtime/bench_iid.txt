@@ -1,0 +1,4 @@
+90B IID        truerand_1bit, W = 1         ea_iid (1 thread)      ref   30.5 s  suite    44.1 s (part    43.9 s)  1500 shuffles
+90B IID        truerand_8bit, W = 8         ea_iid (1 thread)      ref   28.7 s  suite    36.6 s (part    36.1 s)  454 shuffles
+90B IID        normal, W = 8                ea_iid (1 thread)      ref   13.2 s  suite    18.8 s (part    18.4 s)  446 shuffles
+{'date': '2026-11-28 15:36', 'machine': 'x86_64', 'cpus': 2, 'python': '3.13.18', 'threads_c': 1, 'cpu': 'Intel(R) Xeon(R) Processor @ 2.10GHz'}

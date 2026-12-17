@@ -1,0 +1,522 @@
+{
+ "dj": {
+  "total": {
+   "sts": 914,
+   "within1e6": 108,
+   "within1e15": 107,
+   "missing": 0
+  },
+  "tests": {
+   "Frequency": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.0,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "BlockFrequency": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.7045781063982299,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "Runs": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.0,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "LongestRun": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.16531462321232895,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "Rank": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 5.551115123125783e-17,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "FFT": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.0,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "NonOverlappingTemplate": {
+    "n_sts": 740,
+    "n_port": 5,
+    "maxd": 0.6298653018608269,
+    "ok6": 0,
+    "ok15": 0,
+    "note": "count 1 vs 148"
+   },
+   "OverlappingTemplate": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.7919815112717743,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "Universal": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.0,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "LinearComplexity": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.8130361368719824,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "Serial": {
+    "n_sts": 10,
+    "n_port": 10,
+    "maxd": 0.7875109890994746,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "ApproximateEntropy": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.580963532050214,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "CumulativeSums": {
+    "n_sts": 10,
+    "n_port": 10,
+    "maxd": 4.440892098500626e-16,
+    "ok6": 10,
+    "ok15": 10,
+    "note": ""
+   },
+   "RandomExcursions": {
+    "n_sts": 32,
+    "n_port": 32,
+    "maxd": 0.007973673616852306,
+    "ok6": 1,
+    "ok15": 0,
+    "note": "sha1 not eligible in STS"
+   },
+   "RandomExcursionsVariant": {
+    "n_sts": 72,
+    "n_port": 72,
+    "maxd": 0.0,
+    "ok6": 72,
+    "ok15": 72,
+    "note": "sha1 not eligible in STS"
+   }
+  }
+ },
+ "nistrng": {
+  "total": {
+   "sts": 914,
+   "within1e6": 15,
+   "within1e15": 10,
+   "missing": 0
+  },
+  "tests": {
+   "Frequency": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.0,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "BlockFrequency": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.704578106398213,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "Runs": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.0,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "LongestRun": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.16531462321232884,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "Rank": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 7.59240836867292e-09,
+    "ok6": 5,
+    "ok15": 0,
+    "note": ""
+   },
+   "FFT": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.8471867050687718,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "NonOverlappingTemplate": {
+    "n_sts": 740,
+    "n_port": 5,
+    "maxd": 0.5322352840045715,
+    "ok6": 0,
+    "ok15": 0,
+    "note": "count 1 vs 148"
+   },
+   "OverlappingTemplate": {
+    "n_sts": 5,
+    "n_port": 0,
+    "maxd": 0.0,
+    "ok6": 0,
+    "ok15": 0,
+    "note": "error"
+   },
+   "Universal": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.6594402235258627,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "LinearComplexity": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.8263347704038304,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "Serial": {
+    "n_sts": 10,
+    "n_port": 10,
+    "maxd": 0.9302558844193475,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "ApproximateEntropy": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.9828851820662026,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "CumulativeSums": {
+    "n_sts": 10,
+    "n_port": 10,
+    "maxd": 0.5487694778290175,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "RandomExcursions": {
+    "n_sts": 32,
+    "n_port": 32,
+    "maxd": 0.9548112435935392,
+    "ok6": 0,
+    "ok15": 0,
+    "note": "sha1 not eligible in STS"
+   },
+   "RandomExcursionsVariant": {
+    "n_sts": 72,
+    "n_port": 38,
+    "maxd": 0.9950942200026799,
+    "ok6": 0,
+    "ok15": 0,
+    "note": "count 10 vs 18; count 9 vs 18; sha1 not eligible in STS"
+   }
+  }
+ },
+ "stevenang": {
+  "total": {
+   "sts": 914,
+   "within1e6": 179,
+   "within1e15": 139,
+   "missing": 0
+  },
+  "tests": {
+   "Frequency": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 1.1102230246251565e-16,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "BlockFrequency": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 2.7555180359684073e-12,
+    "ok6": 5,
+    "ok15": 0,
+    "note": ""
+   },
+   "Runs": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 1.1102230246251565e-16,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "LongestRun": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 1.1102230246251565e-16,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "Rank": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 3.387697122825273e-09,
+    "ok6": 5,
+    "ok15": 0,
+    "note": ""
+   },
+   "FFT": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 1.1102230246251565e-16,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "NonOverlappingTemplate": {
+    "n_sts": 740,
+    "n_port": 5,
+    "maxd": 1.1102230246251565e-16,
+    "ok6": 5,
+    "ok15": 5,
+    "note": "count 1 vs 148"
+   },
+   "OverlappingTemplate": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 9.992007221626409e-16,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "Universal": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 5.551115123125783e-17,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "LinearComplexity": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 1.1102230246251565e-16,
+    "ok6": 5,
+    "ok15": 5,
+    "note": ""
+   },
+   "Serial": {
+    "n_sts": 10,
+    "n_port": 10,
+    "maxd": 3.701927653310122e-12,
+    "ok6": 10,
+    "ok15": 0,
+    "note": ""
+   },
+   "ApproximateEntropy": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 1.3211653993039363e-13,
+    "ok6": 5,
+    "ok15": 1,
+    "note": ""
+   },
+   "CumulativeSums": {
+    "n_sts": 10,
+    "n_port": 10,
+    "maxd": 6.661338147750939e-16,
+    "ok6": 10,
+    "ok15": 10,
+    "note": ""
+   },
+   "RandomExcursions": {
+    "n_sts": 32,
+    "n_port": 32,
+    "maxd": 5.773656219787426e-09,
+    "ok6": 32,
+    "ok15": 16,
+    "note": "sha1 not eligible in STS"
+   },
+   "RandomExcursionsVariant": {
+    "n_sts": 72,
+    "n_port": 72,
+    "maxd": 1.6653345369377348e-16,
+    "ok6": 72,
+    "ok15": 72,
+    "note": "sha1 not eligible in STS"
+   }
+  }
+ },
+ "stsv3": {
+  "total": {
+   "sts": 914,
+   "within1e6": 894,
+   "within1e15": 1,
+   "missing": 0
+  },
+  "tests": {
+   "Frequency": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 4.6179503887522344e-07,
+    "ok6": 5,
+    "ok15": 0,
+    "note": ""
+   },
+   "BlockFrequency": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.7307078704576786,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "Runs": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 4.2044315495815e-07,
+    "ok6": 5,
+    "ok15": 0,
+    "note": ""
+   },
+   "LongestRun": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.01788586501126399,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "Rank": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 2.540454061561448e-07,
+    "ok6": 5,
+    "ok15": 0,
+    "note": ""
+   },
+   "FFT": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 4.438689292785014e-07,
+    "ok6": 5,
+    "ok15": 0,
+    "note": ""
+   },
+   "NonOverlappingTemplate": {
+    "n_sts": 740,
+    "n_port": 740,
+    "maxd": 4.994870675956165e-07,
+    "ok6": 740,
+    "ok15": 0,
+    "note": ""
+   },
+   "OverlappingTemplate": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.08966494460697166,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "Universal": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 0.3500720521742559,
+    "ok6": 0,
+    "ok15": 0,
+    "note": ""
+   },
+   "LinearComplexity": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 4.798955328677579e-07,
+    "ok6": 5,
+    "ok15": 0,
+    "note": ""
+   },
+   "Serial": {
+    "n_sts": 10,
+    "n_port": 10,
+    "maxd": 4.1145851492618846e-07,
+    "ok6": 10,
+    "ok15": 0,
+    "note": ""
+   },
+   "ApproximateEntropy": {
+    "n_sts": 5,
+    "n_port": 5,
+    "maxd": 3.8811522373727314e-07,
+    "ok6": 5,
+    "ok15": 0,
+    "note": ""
+   },
+   "CumulativeSums": {
+    "n_sts": 10,
+    "n_port": 10,
+    "maxd": 4.778290179641154e-07,
+    "ok6": 10,
+    "ok15": 0,
+    "note": ""
+   },
+   "RandomExcursions": {
+    "n_sts": 32,
+    "n_port": 32,
+    "maxd": 4.873928355353385e-07,
+    "ok6": 32,
+    "ok15": 0,
+    "note": "sha1 not eligible in STS"
+   },
+   "RandomExcursionsVariant": {
+    "n_sts": 72,
+    "n_port": 72,
+    "maxd": 4.92569838306256e-07,
+    "ok6": 72,
+    "ok15": 1,
+    "note": "sha1 not eligible in STS"
+   }
+  }
+ }
+}

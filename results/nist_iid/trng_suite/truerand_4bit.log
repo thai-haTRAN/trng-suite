@@ -1,0 +1,12 @@
+  SP 800-22 sequence 1/4  (3 s, J = 1120)
+  SP 800-22 sequence 2/4  (2 s, J = 2066)
+  SP 800-22 sequence 3/4  (2 s, J = 625)
+  SP 800-22 sequence 4/4  (3 s, J = 410)
+  SP 800-90B non-IID, 4-bit samples  (35 s)
+    500 shuffles, 18 of 19 statistics settled
+    1000 shuffles, 18 of 19 statistics settled
+    1500 shuffles, 18 of 19 statistics settled
+    2000 shuffles, 18 of 19 statistics settled
+  SP 800-90B IID, 2461 shuffles  (476 s)
+  AIS 31 T_irn  (16 s)
+  online tests  (6 s)

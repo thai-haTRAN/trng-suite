@@ -1,0 +1,139 @@
+Opening file: 'biased-random-bytes.bin' (SHA-256 hash 146bd7497d8e2d61a6e8559c9342ee79f6005a390ee4d776ba43500d00eb508d)
+Loaded 1000000 samples made up of 256 distinct 8-bit-wide symbols.
+H_I: 0.319651
+ALPHA: 5.0251553006530614e-06, X_cutoff: 855
+X_max: 848
+
+Restart Sanity Check Passed...
+
+Running IID tests...
+
+Running Most Common Value Estimate...
+Literal Most Common Value Estimate: Mode count = 800234
+Literal Most Common Value Estimate: p-hat = 0.800234
+Literal Most Common Value Estimate: p_u = 0.80126387990272308
+Literal Most Common Value Estimate: min entropy = 0.31965065183818203
+	Most Common Value Estimate (Rows) = 0.319651 / 8 bit(s)
+Literal Most Common Value Estimate: Mode count = 800234
+Literal Most Common Value Estimate: p-hat = 0.800234
+Literal Most Common Value Estimate: p_u = 0.80126387990272308
+Literal Most Common Value Estimate: min entropy = 0.31965065183818203
+	Most Common Value Estimate (Cols) = 0.319651 / 8 bit(s)
+Chi square independence: T = 4116.6134291409635
+Chi square independence: df = 4127
+Chi square independence: P-value = 0.54263768501122867
+Chi square goodness of fit: T = 2258.5699624237022
+Chi square goodness of fit: df = 2295
+Chi square goodness of fit: P-value = 0.7021987008841819
+Chi square independence: T = 4284.1285195285109
+Chi square independence: df = 4127
+Chi square independence: P-value = 0.043140587144223051
+Chi square goodness of fit: T = 2384.5889182900364
+Chi square goodness of fit: df = 2295
+Chi square goodness of fit: P-value = 0.094198137603598797
+Chi square tests: Passed
+Literal Longest Repeated Substring results: P_col = 0.6405311362134791308763
+Literal Longest Repeated Substring results: W = 71
+Literal Longest Repeated Substring results: Pr(X >= 1) = 0.009146867305801097917245
+Literal Longest Repeated Substring results: P_col = 0.6405311362134791308763
+Literal Longest Repeated Substring results: W = 56
+Literal Longest Repeated Substring results: Pr(X >= 1) = 0.9993452179894430988149
+Length of longest repeated substring test: Passed
+Permutation testing: Unpermuted result excursion = 82346.93800999986706302
+Permutation testing: Unpermuted result numDirectionalRuns = 324515
+Permutation testing: Unpermuted result lenDirectionalRuns = 72
+Permutation testing: Unpermuted result numIncreasesDecreases = 820380
+Permutation testing: Unpermuted result numRunsMedian = 1
+Permutation testing: Unpermuted result lenRunsMedian = 1000000
+Permutation testing: Unpermuted result avgCollision = 2.498133890251762245782
+Permutation testing: Unpermuted result maxCollision = 11
+Permutation testing: Unpermuted result periodicity(1) = 640767
+Permutation testing: Unpermuted result periodicity(2) = 640296
+Permutation testing: Unpermuted result periodicity(8) = 640239
+Permutation testing: Unpermuted result periodicity(16) = 640448
+Permutation testing: Unpermuted result periodicity(32) = 640666
+Permutation testing: Unpermuted result covariance(1) = 656017473
+Permutation testing: Unpermuted result covariance(2) = 644286692
+Permutation testing: Unpermuted result covariance(8) = 649679059
+Permutation testing: Unpermuted result covariance(16) = 649833508
+Permutation testing: Unpermuted result covariance(32) = 653426129
+Permutation testing: Unpermuted result compression = 374001
+
+
+                statistic  C[i][0]  C[i][1]  C[i][2]
+----------------------------------------------------
+                excursion       6       0     111
+       numDirectionalRuns     228       1       5
+       lenDirectionalRuns       6       0     201
+    numIncreasesDecreases       6       0      25
+            numRunsMedian       0       6       0
+            lenRunsMedian       0       6       0
+             avgCollision       6       0      17
+             maxCollision       4       5       1
+           periodicity(1)       6       0      51
+           periodicity(2)     107       0       6
+           periodicity(8)     321       0       6
+          periodicity(16)       6       0       6
+          periodicity(32)       6       0      50
+            covariance(1)       6       0      79
+            covariance(2)     317       0       6
+            covariance(8)      14       0       6
+           covariance(16)       6       0       8
+           covariance(32)       6       0       9
+              compression      19       0       6
+(* denotes failed test)
+
+Permutation testing: Unpermuted result excursion = 82346.93800999986706302
+Permutation testing: Unpermuted result numDirectionalRuns = 324515
+Permutation testing: Unpermuted result lenDirectionalRuns = 72
+Permutation testing: Unpermuted result numIncreasesDecreases = 820380
+Permutation testing: Unpermuted result numRunsMedian = 1
+Permutation testing: Unpermuted result lenRunsMedian = 1000000
+Permutation testing: Unpermuted result avgCollision = 2.498133890251762245782
+Permutation testing: Unpermuted result maxCollision = 11
+Permutation testing: Unpermuted result periodicity(1) = 640767
+Permutation testing: Unpermuted result periodicity(2) = 640296
+Permutation testing: Unpermuted result periodicity(8) = 640239
+Permutation testing: Unpermuted result periodicity(16) = 640448
+Permutation testing: Unpermuted result periodicity(32) = 640666
+Permutation testing: Unpermuted result covariance(1) = 656017473
+Permutation testing: Unpermuted result covariance(2) = 644286692
+Permutation testing: Unpermuted result covariance(8) = 649679059
+Permutation testing: Unpermuted result covariance(16) = 649833508
+Permutation testing: Unpermuted result covariance(32) = 653426129
+Permutation testing: Unpermuted result compression = 374001
+
+
+                statistic  C[i][0]  C[i][1]  C[i][2]
+----------------------------------------------------
+                excursion       6       0     111
+       numDirectionalRuns     228       1       5
+       lenDirectionalRuns       6       0     201
+    numIncreasesDecreases       6       0      25
+            numRunsMedian       0       6       0
+            lenRunsMedian       0       6       0
+             avgCollision       6       0      17
+             maxCollision       4       5       1
+           periodicity(1)       6       0      51
+           periodicity(2)     107       0       6
+           periodicity(8)     321       0       6
+          periodicity(16)       6       0       6
+          periodicity(32)       6       0      50
+            covariance(1)       6       0      79
+            covariance(2)     317       0       6
+            covariance(8)      14       0       6
+           covariance(16)       6       0       8
+           covariance(32)       6       0       9
+              compression      19       0       6
+(* denotes failed test)
+
+IID permutation tests: Passed
+
+H_r: 0.319651
+H_c: 0.319651
+H_I: 0.319651
+
+Validation Test Passed...
+
+min(H_r, H_c, H_I): 0.319651
+

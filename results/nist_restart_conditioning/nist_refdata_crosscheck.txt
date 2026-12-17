@@ -1,0 +1,203 @@
+biased-random-bits   1-bit samples, 2 distinct, 1000000 samples  (24 s)
+   Literal MCV (6.3.1)                            ours 0.028633069781464744   NIST 0.028633069781464748   rel 1.2e-16
+   Literal Collision (6.3.2)                      ours 0.028513792826254068   NIST 0.028513792826295892   rel 1.5e-12
+   Literal Markov (6.3.3)                         ours 0.029123023940057065   NIST 0.029123023940057065   rel 0.0e+00
+   Literal Compression (6.3.4)                    ours 0.017766579116465193   NIST 0.017766579116465196   rel 2.0e-16
+   Literal t-Tuple (6.3.5)                        ours 0.026489257053631025   NIST 0.026489257053631029   rel 1.3e-16
+   Literal LRS (6.3.6)                            ours 0.055881394003087531   NIST 0.055881394003087538   rel 1.2e-16
+   Literal MultiMCW (6.3.7)                       ours 0.028634892142081356   NIST 0.028634892142081356   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 0.040599763274887825   NIST 0.040599763274887825   rel 0.0e+00
+   Literal MultiMMC (6.3.9)                       ours 0.02863458625634421   NIST 0.02863458625634421   rel 0.0e+00
+   Literal LZ78Y (6.3.10)                         ours 0.028635020154766915   NIST 0.028635020154766919   rel 1.2e-16
+   H_original                                     ours 0.017766579116465193   NIST 0.017766579116465196   rel 2.0e-16
+   assessed                                       ours 0.017766579116465193   NIST 0.017766579116465196   rel 2.0e-16
+
+biased-random-bytes   8-bit samples, 256 distinct, 1000000 samples, bit string of 8000000 bits  (399 s)
+   Bitstring MCV (6.3.1)                          ours 0.15182732507652344   NIST 0.15182732507652347   rel 1.8e-16
+   Literal MCV (6.3.1)                            ours 0.31965065183818203   NIST 0.31965065183818203   rel 0.0e+00
+   Bitstring Collision (6.3.2)                    ours 0.072705888458565959   NIST 0.072705888458523521   rel 5.8e-13
+   Bitstring Markov (6.3.3)                       ours 0.091604387916422433   NIST 0.091604387916422433   rel 0.0e+00
+   Bitstring Compression (6.3.4)                  ours 0.063135493215718444   NIST 0.063135493215718444   rel 0.0e+00
+   Bitstring t-Tuple (6.3.5)                      ours 0.032217608875810141   NIST 0.032217608875810141   rel 0.0e+00
+   Bitstring LRS (6.3.6)                          ours 0.064801730063926088   NIST 0.064801730063926088   rel 0.0e+00
+   Literal t-Tuple (6.3.5)                        ours 0.29115980449860823   NIST 0.29115980449860829   rel 1.9e-16
+   Literal LRS (6.3.6)                            ours 0.51928137137655883   NIST 0.51928137137655883   rel 0.0e+00
+   Bitstring MultiMCW (6.3.7)                     ours 0.041925133646315872   NIST 0.041925133646315872   rel 0.0e+00
+   Literal MultiMCW (6.3.7)                       ours 0.31964625376592054   NIST 0.3196462537659206   rel 1.7e-16
+   Bitstring Lag (6.3.8)                          ours 0.042001643639251546   NIST 0.042001643639251546   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 0.4662582650278479   NIST 0.46625826502784795   rel 1.2e-16
+   Bitstring MultiMMC (6.3.9)                     ours 0.041925153682126653   NIST 0.041925153682126653   rel 0.0e+00
+   Literal MultiMMC (6.3.9)                       ours 0.32027687668519533   NIST 0.32027687668519533   rel 0.0e+00
+   Bitstring LZ78Y (6.3.10)                       ours 0.04192514875535195   NIST 0.04192514875535195   rel 0.0e+00
+   Literal LZ78Y (6.3.10)                         ours 0.32137218080982766   NIST 0.32137218080982766   rel 0.0e+00
+   H_bitstring                                    ours 0.032217608875810141   NIST 0.032217608875810141   rel 0.0e+00
+   H_original                                     ours 0.29115980449860823   NIST 0.29115980449860829   rel 1.9e-16
+   assessed = min(H_original, 8 H_bitstring)      ours 0.25774087100648113   NIST 0.25774087100648113   rel 0.0e+00
+
+data.pi   1-bit samples, 2 distinct, 1165666 samples  (34 s)
+   Literal MCV (6.3.1)                            ours 0.81114057970407438   NIST 0.81114057970407438   rel 0.0e+00
+   Literal Collision (6.3.2)                      ours 0.56953759345777899   NIST 0.56953759345777466   rel 7.6e-15
+   Literal Markov (6.3.3)                         ours 0.72318078199004543   NIST 0.72318078199004532   rel 1.5e-16
+   Literal Compression (6.3.4)                    ours 0.60155919063219654   NIST 0.60155919063219654   rel 0.0e+00
+   Literal t-Tuple (6.3.5)                        ours 0.70186099415040004   NIST 0.70186099415040004   rel 0.0e+00
+   Literal LRS (6.3.6)                            ours 0.90880365648334804   NIST 0.90880365648334804   rel 0.0e+00
+   Literal MultiMCW (6.3.7)                       ours 0.81233323259173817   NIST 0.81233323259173817   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 0.81143461261488992   NIST 0.81143461261488992   rel 0.0e+00
+   Literal MultiMMC (6.3.9)                       ours 0.81118369680348135   NIST 0.81118369680348135   rel 0.0e+00
+   Literal LZ78Y (6.3.10)                         ours 0.81115864436468677   NIST 0.81115864436468677   rel 0.0e+00
+   H_original                                     ours 0.56953759345777899   NIST 0.56953759345777466   rel 7.6e-15
+   assessed                                       ours 0.56953759345777899   NIST 0.56953759345777466   rel 7.6e-15
+
+normal   8-bit samples, 179 distinct, 1000000 samples, bit string of 8000000 bits  (544 s)
+   Bitstring MCV (6.3.1)                          ours 0.99631546080565159   NIST 0.99631546080565159   rel 0.0e+00
+   Literal MCV (6.3.1)                            ours 5.6221552772047749   NIST 5.6221552772047749   rel 0.0e+00
+   Bitstring Collision (6.3.2)                    ours 1   NIST 1   rel 0.0e+00
+   Bitstring Markov (6.3.3)                       ours 0.9937925432957424   NIST 0.9937925432957424   rel 0.0e+00
+   Bitstring Compression (6.3.4)                  ours 0.51251197288878858   NIST 0.51251197288878858   rel 0.0e+00
+   Bitstring t-Tuple (6.3.5)                      ours 0.77290558077529137   NIST 0.77290558077529137   rel 0.0e+00
+   Bitstring LRS (6.3.6)                          ours 0.82839902057212444   NIST 0.82839902057212444   rel 0.0e+00
+   Literal t-Tuple (6.3.5)                        ours 5.529117785448844   NIST 5.529117785448844   rel 0.0e+00
+   Literal LRS (6.3.6)                            ours 6.1050390795897833   NIST 6.1050390795897833   rel 0.0e+00
+   Bitstring MultiMCW (6.3.7)                     ours 1   NIST 1   rel 0.0e+00
+   Literal MultiMCW (6.3.7)                       ours 5.6681743202743657   NIST 5.6681743202743657   rel 0.0e+00
+   Bitstring Lag (6.3.8)                          ours 0.99770747829602213   NIST 0.99770747829602213   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 6.1062232235998328   NIST 6.1062232235998328   rel 0.0e+00
+   Bitstring MultiMMC (6.3.9)                     ours 0.6767576005226027   NIST 0.6767576005226027   rel 0.0e+00
+   Literal MultiMMC (6.3.9)                       ours 5.6757584410258906   NIST 5.6757584410258906   rel 0.0e+00
+   Bitstring LZ78Y (6.3.10)                       ours 0.99246063284315811   NIST 0.99246063284315811   rel 0.0e+00
+   Literal LZ78Y (6.3.10)                         ours 5.6791638971261458   NIST 5.6791638971261458   rel 0.0e+00
+   H_bitstring                                    ours 0.51251197288878858   NIST 0.51251197288878858   rel 0.0e+00
+   H_original                                     ours 5.529117785448844   NIST 5.529117785448844   rel 0.0e+00
+   assessed = min(H_original, 8 H_bitstring)      ours 4.1000957831103086   NIST 4.1000957831103086   rel 0.0e+00
+
+rand1_short   1-bit samples, 2 distinct, 10000 samples  (1 s)
+   Literal MCV (6.3.1)                            ours 0.96105882570055079   NIST 0.96105882570055079   rel 0.0e+00
+   Literal Collision (6.3.2)                      ours 0.69146412099724663   NIST 0.69146412099724186   rel 6.9e-15
+   Literal Markov (6.3.3)                         ours 0.98759610445940904   NIST 0.98759610445940904   rel 0.0e+00
+   Literal Compression (6.3.4)                    ours 0.61171620479394506   NIST 0.61171620479394506   rel 0.0e+00
+   Literal t-Tuple (6.3.5)                        ours 0.86762443081707374   NIST 0.86762443081707374   rel 0.0e+00
+   Literal LRS (6.3.6)                            ours 0.96262580383278706   NIST 0.96262580383278706   rel 0.0e+00
+   Literal MultiMCW (6.3.7)                       ours 0.95261806053262654   NIST 0.95261806053262654   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 0.9433337065757712   NIST 0.9433337065757712   rel 0.0e+00
+   Literal MultiMMC (6.3.9)                       ours 0.96161666782888078   NIST 0.96161666782888089   rel 1.2e-16
+   Literal LZ78Y (6.3.10)                         ours 0.96144624595247796   NIST 0.96144624595247796   rel 0.0e+00
+   H_original                                     ours 0.61171620479394506   NIST 0.61171620479394506   rel 0.0e+00
+   assessed                                       ours 0.61171620479394506   NIST 0.61171620479394506   rel 0.0e+00
+
+rand4_short   4-bit samples, 16 distinct, 10000 samples, bit string of 40000 bits  (4 s)
+   Bitstring MCV (6.3.1)                          ours 0.97918948296240216   NIST 0.97918948296240216   rel 0.0e+00
+   Literal MCV (6.3.1)                            ours 3.7900373902139739   NIST 3.7900373902139739   rel 0.0e+00
+   Bitstring Collision (6.3.2)                    ours 0.89817944838101882   NIST 0.89817944838102126   rel 2.7e-15
+   Bitstring Markov (6.3.3)                       ours 0.99061680777094752   NIST 0.99061680777094752   rel 0.0e+00
+   Bitstring Compression (6.3.4)                  ours 0.80387206696918412   NIST 0.80387206696918412   rel 0.0e+00
+   Bitstring t-Tuple (6.3.5)                      ours 0.8987772293903773   NIST 0.8987772293903773   rel 0.0e+00
+   Bitstring LRS (6.3.6)                          ours 0.93296931449533627   NIST 0.93296931449533627   rel 0.0e+00
+   Literal t-Tuple (6.3.5)                        ours 3.5674726723995995   NIST 3.5674726723995995   rel 0.0e+00
+   Literal LRS (6.3.6)                            ours 3.8335255222329829   NIST 3.8335255222329829   rel 0.0e+00
+   Bitstring MultiMCW (6.3.7)                     ours 0.98656086459231696   NIST 0.98656086459231696   rel 0.0e+00
+   Literal MultiMCW (6.3.7)                       ours 3.8669546824826764   NIST 3.8669546824826764   rel 0.0e+00
+   Bitstring Lag (6.3.8)                          ours 0.98264182173598913   NIST 0.98264182173598913   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 3.7836506125537386   NIST 3.7836506125537386   rel 0.0e+00
+   Bitstring MultiMMC (6.3.9)                     ours 0.97769651208720298   NIST 0.97769651208720298   rel 0.0e+00
+   Literal MultiMMC (6.3.9)                       ours 3.8846552794933751   NIST 3.8846552794933751   rel 0.0e+00
+   Bitstring LZ78Y (6.3.10)                       ours 0.98014517335640094   NIST 0.98014517335640094   rel 0.0e+00
+   Literal LZ78Y (6.3.10)                         ours 3.8824956640559631   NIST 3.8824956640559631   rel 0.0e+00
+   H_bitstring                                    ours 0.80387206696918412   NIST 0.80387206696918412   rel 0.0e+00
+   H_original                                     ours 3.5674726723995995   NIST 3.5674726723995995   rel 0.0e+00
+   assessed = min(H_original, 4 H_bitstring)      ours 3.2154882678767365   NIST 3.2154882678767365   rel 0.0e+00
+
+rand8_short   8-bit samples, 256 distinct, 10000 samples, bit string of 80000 bits  (5 s)
+   Bitstring MCV (6.3.1)                          ours 0.9833867846591503   NIST 0.98338678465915019   rel 1.1e-16
+   Literal MCV (6.3.1)                            ours 7.0104540377360411   NIST 7.0104540377360411   rel 0.0e+00
+   Bitstring Collision (6.3.2)                    ours 0.83205298221524804   NIST 0.83205298221524882   rel 9.3e-16
+   Bitstring Markov (6.3.3)                       ours 0.99772497672796534   NIST 0.99772497672796534   rel 0.0e+00
+   Bitstring Compression (6.3.4)                  ours 0.73261171806065617   NIST 0.73261171806065617   rel 0.0e+00
+   Bitstring t-Tuple (6.3.5)                      ours 0.91078644573541423   NIST 0.91078644573541423   rel 0.0e+00
+   Bitstring LRS (6.3.6)                          ours 0.98193035773637416   NIST 0.98193035773637416   rel 0.0e+00
+   Literal t-Tuple (6.3.5)                        ours 7.0104540377360411   NIST 7.0104540377360411   rel 0.0e+00
+   Literal LRS (6.3.6)                            ours 7.2891986717206523   NIST 7.2891986717206523   rel 0.0e+00
+   Bitstring MultiMCW (6.3.7)                     ours 0.99453711551450596   NIST 0.99453711551450596   rel 0.0e+00
+   Literal MultiMCW (6.3.7)                       ours 7.3751922497299107   NIST 7.3751922497299107   rel 0.0e+00
+   Bitstring Lag (6.3.8)                          ours 0.98969349388795491   NIST 0.98969349388795491   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 6.6364412870839109   NIST 6.6364412870839109   rel 0.0e+00
+   Bitstring MultiMMC (6.3.9)                     ours 0.98781454404229407   NIST 0.98781454404229407   rel 0.0e+00
+   Literal MultiMMC (6.3.9)                       ours 7.3276276791880877   NIST 7.3276276791880877   rel 0.0e+00
+   Bitstring LZ78Y (6.3.10)                       ours 0.98808180379990307   NIST 0.98808180379990307   rel 0.0e+00
+   Literal LZ78Y (6.3.10)                         ours 7.3533553938353844   NIST 7.3533553938353844   rel 0.0e+00
+   H_bitstring                                    ours 0.73261171806065617   NIST 0.73261171806065617   rel 0.0e+00
+   H_original                                     ours 6.6364412870839109   NIST 6.6364412870839109   rel 0.0e+00
+   assessed = min(H_original, 8 H_bitstring)      ours 5.8608937444852494   NIST 5.8608937444852494   rel 0.0e+00
+
+ringOsc-nist   1-bit samples, 2 distinct, 1000000 samples  (50 s)
+   Literal MCV (6.3.1)                            ours 0.99351406876115855   NIST 0.99351406876115855   rel 0.0e+00
+   Literal Collision (6.3.2)                      ours 0.12644573619604868   NIST 0.12644573619605429   rel 4.4e-14
+   Literal Markov (6.3.3)                         ours 0.25797939245010865   NIST 0.2579793924501087   rel 2.2e-16
+   Literal Compression (6.3.4)                    ours 0.15932269772157898   NIST 0.15932269772157898   rel 0.0e+00
+   Literal t-Tuple (6.3.5)                        ours 0.20170850817082797   NIST 0.20170850817082797   rel 0.0e+00
+   Literal LRS (6.3.6)                            ours 0.36579863480278091   NIST 0.36579863480278091   rel 0.0e+00
+   Literal MultiMCW (6.3.7)                       ours 0.29051922736594488   NIST 0.29051922736594488   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 0.251066953571429   NIST 0.25106695357142894   rel 2.2e-16
+   Literal MultiMMC (6.3.9)                       ours 0.25106894081565412   NIST 0.25106894081565412   rel 0.0e+00
+   Literal LZ78Y (6.3.10)                         ours 0.25107305682069803   NIST 0.25107305682069808   rel 2.2e-16
+   H_original                                     ours 0.12644573619604868   NIST 0.12644573619605429   rel 4.4e-14
+   assessed                                       ours 0.12644573619604868   NIST 0.12644573619605429   rel 4.4e-14
+
+truerand_1bit   1-bit samples, 2 distinct, 1000000 samples  (79 s)
+   Literal MCV (6.3.1)                            ours 0.99504301513122573   NIST 0.99504301513122573   rel 0.0e+00
+   Literal Collision (6.3.2)                      ours 0.90093572690824753   NIST 0.90093572690822665   rel 2.3e-14
+   Literal Markov (6.3.3)                         ours 0.99848647555611059   NIST 0.99848647555611059   rel 0.0e+00
+   Literal Compression (6.3.4)                    ours 0.82967708323406131   NIST 0.82967708323406131   rel 0.0e+00
+   Literal t-Tuple (6.3.5)                        ours 0.91422636745977381   NIST 0.91422636745977381   rel 0.0e+00
+   Literal LRS (6.3.6)                            ours 0.98581833722719769   NIST 0.98581833722719769   rel 0.0e+00
+   Literal MultiMCW (6.3.7)                       ours 0.99697224801623707   NIST 0.99697224801623707   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 0.99829166636629973   NIST 0.99829166636629973   rel 0.0e+00
+   Literal MultiMMC (6.3.9)                       ours 0.99665994380395218   NIST 0.99665994380395218   rel 0.0e+00
+   Literal LZ78Y (6.3.10)                         ours 0.99705004757897153   NIST 0.99705004757897153   rel 0.0e+00
+   H_original                                     ours 0.82967708323406131   NIST 0.82967708323406131   rel 0.0e+00
+   assessed                                       ours 0.82967708323406131   NIST 0.82967708323406131   rel 0.0e+00
+
+truerand_4bit   4-bit samples, 16 distinct, 1000000 samples, bit string of 4000000 bits  (422 s)
+   Bitstring MCV (6.3.1)                          ours 0.99773038582215656   NIST 0.99773038582215656   rel 0.0e+00
+   Literal MCV (6.3.1)                            ours 3.9711943367296096   NIST 3.9711943367296096   rel 0.0e+00
+   Bitstring Collision (6.3.2)                    ours 0.92836094530464797   NIST 0.92836094530468272   rel 3.7e-14
+   Bitstring Markov (6.3.3)                       ours 0.99946953975472053   NIST 0.99946953975472053   rel 0.0e+00
+   Bitstring Compression (6.3.4)                  ours 0.90062659214175955   NIST 0.90062659214175955   rel 0.0e+00
+   Bitstring t-Tuple (6.3.5)                      ours 0.9294337363877716   NIST 0.9294337363877716   rel 0.0e+00
+   Bitstring LRS (6.3.6)                          ours 0.98668739517592785   NIST 0.98668739517592785   rel 0.0e+00
+   Literal t-Tuple (6.3.5)                        ours 3.6877536942326419   NIST 3.6877536942326419   rel 0.0e+00
+   Literal LRS (6.3.6)                            ours 3.934965665764139   NIST 3.934965665764139   rel 0.0e+00
+   Bitstring MultiMCW (6.3.7)                     ours 0.99808007622801453   NIST 0.99808007622801453   rel 0.0e+00
+   Literal MultiMCW (6.3.7)                       ours 3.9922852807215925   NIST 3.9922852807215925   rel 0.0e+00
+   Bitstring Lag (6.3.8)                          ours 0.99864859012869489   NIST 0.99864859012869489   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 3.9762709694470533   NIST 3.9762709694470533   rel 0.0e+00
+   Bitstring MultiMMC (6.3.9)                     ours 0.9982050841687653   NIST 0.9982050841687653   rel 0.0e+00
+   Literal MultiMMC (6.3.9)                       ours 3.9852626440807923   NIST 3.9852626440807923   rel 0.0e+00
+   Bitstring LZ78Y (6.3.10)                       ours 0.99935502359971773   NIST 0.99935502359971773   rel 0.0e+00
+   Literal LZ78Y (6.3.10)                         ours 3.9842772267416611   NIST 3.9842772267416611   rel 0.0e+00
+   H_bitstring                                    ours 0.90062659214175955   NIST 0.90062659214175955   rel 0.0e+00
+   H_original                                     ours 3.6877536942326419   NIST 3.6877536942326419   rel 0.0e+00
+   assessed = min(H_original, 4 H_bitstring)      ours 3.6025063685670382   NIST 3.6025063685670382   rel 0.0e+00
+
+truerand_8bit   8-bit samples, 256 distinct, 1000000 samples, bit string of 8000000 bits  (664 s)
+   Bitstring MCV (6.3.1)                          ours 0.9981992801198275   NIST 0.9981992801198275   rel 0.0e+00
+   Literal MCV (6.3.1)                            ours 7.8651180028995897   NIST 7.8651180028995897   rel 0.0e+00
+   Bitstring Collision (6.3.2)                    ours 0.95840629541846956   NIST 0.95840629541836875   rel 1.1e-13
+   Bitstring Markov (6.3.3)                       ours 0.99943930316686191   NIST 0.99943930316686191   rel 0.0e+00
+   Bitstring Compression (6.3.4)                  ours 0.90423268189731187   NIST 0.90423268189731187   rel 0.0e+00
+   Bitstring t-Tuple (6.3.5)                      ours 0.93356924430377786   NIST 0.93356924430377786   rel 0.0e+00
+   Bitstring LRS (6.3.6)                          ours 0.99867108796455339   NIST 0.99867108796455339   rel 0.0e+00
+   Literal t-Tuple (6.3.5)                        ours 7.8651180028995897   NIST 7.8651180028995897   rel 0.0e+00
+   Literal LRS (6.3.6)                            ours 7.9391990333699249   NIST 7.9391990333699249   rel 0.0e+00
+   Bitstring MultiMCW (6.3.7)                     ours 0.9995628331666655   NIST 0.9995628331666655   rel 0.0e+00
+   Literal MultiMCW (6.3.7)                       ours 7.9885798193670183   NIST 7.9885798193670183   rel 0.0e+00
+   Bitstring Lag (6.3.8)                          ours 0.99840155983091283   NIST 0.99840155983091283   rel 0.0e+00
+   Literal Lag (6.3.8)                            ours 7.939764556109469   NIST 7.939764556109469   rel 0.0e+00
+   Bitstring MultiMMC (6.3.9)                     ours 0.99966036756343424   NIST 0.99966036756343424   rel 0.0e+00
+   Literal MultiMMC (6.3.9)                       ours 7.9268088197517388   NIST 7.9268088197517388   rel 0.0e+00
+   Bitstring LZ78Y (6.3.10)                       ours 0.9984653280465311   NIST 0.9984653280465311   rel 0.0e+00
+   Literal LZ78Y (6.3.10)                         ours 7.9267871808058681   NIST 7.9267871808058681   rel 0.0e+00
+   H_bitstring                                    ours 0.90423268189731187   NIST 0.90423268189731187   rel 0.0e+00
+   H_original                                     ours 7.8651180028995897   NIST 7.8651180028995897   rel 0.0e+00
+   assessed = min(H_original, 8 H_bitstring)      ours 7.233861455178495   NIST 7.233861455178495   rel 0.0e+00
+
+RESULT: 180 values; all within tolerance; largest relative difference 1.5e-12 (NIST selftest tolerance 1e-10)

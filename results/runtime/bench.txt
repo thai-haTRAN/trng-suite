@@ -1,0 +1,11 @@
+SP 800-22      truerand_8bit, 8 x 10^6 bits STS 2.1.2              ref   35.4 s  suite    23.0 s (part    22.7 s)  STS report: 8 sequences; suite computes ref and fix
+90B non-IID    truerand_1bit, 10^6 samples, W = 1 ea_non_iid             ref    0.8 s  suite    31.7 s (part    31.5 s)  
+90B non-IID    truerand_8bit, 10^6 samples, W = 8 ea_non_iid             ref   16.0 s  suite    44.0 s (part    43.7 s)  
+90B IID        truerand_1bit, W = 1         ea_iid (1 thread)      ref   32.2 s  suite   616.2 s (part   615.9 s)  1500 shuffles
+90B IID        truerand_8bit, W = 8         ea_iid (1 thread)      ref   28.2 s  suite   131.2 s (part   130.7 s)  454 shuffles
+90B IID        normal, W = 8                ea_iid (1 thread)      ref   12.5 s  suite   162.3 s (part   161.9 s)  446 shuffles
+Restart        truerand_8bit rows, 1000 x 1000, W = 8 ea_restart (1 thread)  ref   57.2 s  suite    43.9 s (part    43.4 s)  
+Conditioning   vetted, 512/256/256, per call ea_conditioning        ref    0.0 s  suite     0.0 s (part     0.0 s)  suite time is in-process, mean of 20 calls
+AIS 31 T_irn   truerand_8bit, 2,040,000 bits (none)                 ref        -  suite    18.0 s (part    17.8 s)  
+Online tests   truerand_8bit, 8 x 10^6 bits (none)                 ref        -  suite     7.6 s (part     7.5 s)  
+{'date': '2026-11-28 15:30', 'machine': 'x86_64', 'cpus': 2, 'python': '3.13.18', 'threads_c': 1, 'cpu': 'Intel(R) Xeon(R) Processor @ 2.10GHz'}

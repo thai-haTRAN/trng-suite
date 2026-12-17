@@ -1,0 +1,5 @@
+no tkinter / pyplot in model modules: OK
+case 1 truerand_1bit.bin {'sample_bits': 1, 'parts': '22,90b,online'}: GUI = command line: yes; 32 rows, 0 fail; time load 0.0 s, 22 3.9 s, 90b 28.9 s, online 7.4 s
+case 2 truerand_8bit.bin {'parts': '22,90b,ais31,online'}: GUI = command line: yes; 36 rows, 0 fail; time load 0.0 s, 22 2.7 s, 90b 25.7 s, ais31 17.6 s, online 7.5 s
+case 3 truerand_8bit.bin {'sample_bits': 8, 'parts': '90b,online', 'cond': '512,256,256'}: GUI = command line: yes; 25 rows, 0 fail; time load 0.1 s, 90b 41.7 s, online 7.2 s, conditioning 0.0 s
+ALL OK

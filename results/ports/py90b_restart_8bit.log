@@ -1,0 +1,12 @@
+reading 1000000 bytes of data
+Read in file /home/claude/refcode/SP800-90B_EntropyAssessment/bin/truerand_8bit.bin, 1000000 bytes long.
+Dataset: 1000000 8-bit symbols, 256 symbols in alphabet.
+Output symbol values: min = 0, max = 255
+
+Running sanity check on row dataset:
+- F_R: 16
+Running sanity check on column dataset:
+- F_C: 15
+U: 23.448546
+Passed the restart tests
+*** Final entropy estimate: 7.000000

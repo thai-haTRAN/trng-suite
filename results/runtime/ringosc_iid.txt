@@ -1,0 +1,1 @@
+ringOsc-nist suite IID wall 4050.2 s, part 4050.0 s, shuffles 10000, failed ['excursion', 'numDirectionalRuns', 'numIncreasesDecreases', 'numRunsMedian', 'lenRunsMedian', 'avgCollision', 'maxCollision', 'periodicity(1)', 'periodicity(2)', 'periodicity(8)', 'periodicity(16)', 'periodicity(32)', 'covariance(1)', 'covariance(2)', 'covariance(16)', 'compression']

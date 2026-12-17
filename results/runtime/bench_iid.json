@@ -1,0 +1,39 @@
+{
+ "meta": {
+  "date": "2026-11-28 15:36",
+  "machine": "x86_64",
+  "cpus": 2,
+  "python": "3.13.18",
+  "threads_c": 1,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+ },
+ "rows": [
+  {
+   "part": "90B IID",
+   "data": "truerand_1bit, W = 1",
+   "ref_tool": "ea_iid (1 thread)",
+   "t_ref": 30.46857644900001,
+   "t_suite": 44.080382680000184,
+   "t_part": 43.865215570000146,
+   "note": "1500 shuffles"
+  },
+  {
+   "part": "90B IID",
+   "data": "truerand_8bit, W = 8",
+   "ref_tool": "ea_iid (1 thread)",
+   "t_ref": 28.672745336999924,
+   "t_suite": 36.583273200999884,
+   "t_part": 36.13008258799982,
+   "note": "454 shuffles"
+  },
+  {
+   "part": "90B IID",
+   "data": "normal, W = 8",
+   "ref_tool": "ea_iid (1 thread)",
+   "t_ref": 13.188180180000018,
+   "t_suite": 18.774265037000077,
+   "t_part": 18.38328684299995,
+   "note": "446 shuffles"
+  }
+ ]
+}

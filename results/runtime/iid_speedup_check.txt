@@ -1,0 +1,47 @@
+biased-random-bits   1-bit samples, 2 symbols, 1000000 samples; 55 shuffles
+   A  37 deterministic values: 35 identical to ea_iid, chi-square goodness_of_fit P (rel 2.5e-16; identical to the -ffp-contract=off build); statistic excursion (rel 3.6e-16; identical to the -ffp-contract=off build)
+   B  seeded permutation counts, 19 statistics: identical; verdict identical (pass)
+   IID: yes   assessed min-entropy 0.028633 bit/sample
+
+biased-random-bytes   8-bit samples, 256 symbols, 1000000 samples; 321 shuffles
+   A  41 deterministic values: 39 identical to ea_iid, chi-square independence P (rel 1.5e-12; identical to the -ffp-contract=off build); statistic excursion (rel 2.1e-15; identical to the -ffp-contract=off build)
+   B  seeded permutation counts, 19 statistics: identical; verdict identical (pass)
+   IID: yes   assessed min-entropy 0.319651 bit/sample
+
+normal   8-bit samples, 179 symbols, 1000000 samples; 446 shuffles
+   A  41 deterministic values: 40 identical to ea_iid, statistic excursion (rel 3.4e-15; identical to the -ffp-contract=off build)
+   B  seeded permutation counts, 19 statistics: identical; verdict identical (pass)
+   IID: yes   assessed min-entropy 5.622155 bit/sample
+
+rand1_short   1-bit samples, 2 symbols, 10000 samples; 345 shuffles
+   A  37 deterministic values: 34 identical to ea_iid, chi-square independence P (rel 3.5e-15; identical to the -ffp-contract=off build); chi-square goodness_of_fit P (rel 2.0e-16; identical to the -ffp-contract=off build); statistic excursion (rel 1.9e-15; identical to the -ffp-contract=off build)
+   B  seeded permutation counts, 19 statistics: identical; verdict identical (pass)
+   IID: yes   assessed min-entropy 0.961059 bit/sample
+
+rand4_short   4-bit samples, 16 symbols, 10000 samples; 5943 shuffles
+   A  41 deterministic values: 38 identical to ea_iid, chi-square independence P (rel 3.9e-14; identical to the -ffp-contract=off build); chi-square goodness_of_fit P (rel 1.7e-16; identical to the -ffp-contract=off build); statistic excursion (rel 7.6e-16; identical to the -ffp-contract=off build)
+   B  seeded permutation counts, 19 statistics: identical; verdict identical (pass)
+   IID: yes   assessed min-entropy 3.790037 bit/sample
+
+rand8_short   8-bit samples, 256 symbols, 10000 samples; 151 shuffles
+   A  41 deterministic values: 38 identical to ea_iid, chi-square independence P (rel 2.3e-13; identical to the -ffp-contract=off build); chi-square goodness_of_fit P (rel 1.4e-16; identical to the -ffp-contract=off build); statistic excursion (rel 1.1e-15; identical to the -ffp-contract=off build)
+   B  seeded permutation counts, 19 statistics: identical; verdict identical (pass)
+   IID: no   assessed min-entropy 7.010454 bit/sample
+
+truerand_1bit   1-bit samples, 2 symbols, 1000000 samples; 1500 shuffles
+   A  37 deterministic values: 35 identical to ea_iid, chi-square goodness_of_fit P (rel 3.5e-16; identical to the -ffp-contract=off build); statistic excursion (rel 5.5e-14; identical to the -ffp-contract=off build)
+   B  seeded permutation counts, 19 statistics: identical; verdict identical (pass)
+   IID: yes   assessed min-entropy 0.995043 bit/sample
+
+truerand_4bit   4-bit samples, 16 symbols, 1000000 samples; 2461 shuffles
+   A  41 deterministic values: 38 identical to ea_iid, chi-square independence P (rel 3.8e-14; identical to the -ffp-contract=off build); chi-square goodness_of_fit P (rel 2.8e-14; identical to the -ffp-contract=off build); statistic excursion (rel 9.6e-14; identical to the -ffp-contract=off build)
+   B  seeded permutation counts, 19 statistics: identical; verdict identical (pass)
+   IID: yes   assessed min-entropy 3.971194 bit/sample
+
+truerand_8bit   8-bit samples, 256 symbols, 1000000 samples; 454 shuffles
+   A  41 deterministic values: 38 identical to ea_iid, chi-square independence P (rel 5.8e-11; identical to the -ffp-contract=off build); chi-square goodness_of_fit P (rel 2.8e-16; identical to the -ffp-contract=off build); statistic excursion (rel 8.8e-14; identical to the -ffp-contract=off build)
+   B  seeded permutation counts, 19 statistics: identical; verdict identical (pass)
+   IID: yes   assessed min-entropy 7.865118 bit/sample
+
+RESULT A: 357 deterministic values; 335 identical to the unmodified ea_iid, 22 identical to the -ffp-contract=off build only (largest relative difference to the unmodified build 5.8e-11)
+RESULT B: seeded permutation counts and verdicts identical on all 9 files

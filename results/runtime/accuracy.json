@@ -1,0 +1,101 @@
+[
+ {
+  "comparison": "SP 800-22, 5 STS sample files x 15 tests",
+  "reference": "STS 2.1.2",
+  "difference": "abs. (largest over p-values)",
+  "values": 75,
+  "equal": 52,
+  "le_1e-15": 75,
+  "median_nonzero": 1.1e-16,
+  "max": 6.7e-16,
+  "note": ""
+ },
+ {
+  "comparison": "SP 800-90B binary estimators, 10 data sets",
+  "reference": "ea_non_iid",
+  "difference": "abs.",
+  "values": 98,
+  "equal": 83,
+  "le_1e-15": 98,
+  "median_nonzero": 1.1e-16,
+  "max": 2.2e-16,
+  "note": "t-Tuple and LRS do not run on zero_psgrid"
+ },
+ {
+  "comparison": "SP 800-90B non-IID, 11 NIST files",
+  "reference": "ea_non_iid",
+  "difference": "rel.",
+  "values": 152,
+  "equal": 141,
+  "le_1e-15": 150,
+  "median_nonzero": 2.3e-16,
+  "max": 6.4e-14,
+  "note": "plus 6 final results, equal to the 6 digits ea_non_iid prints"
+ },
+ {
+  "comparison": "NIST refdata (2019)",
+  "reference": "refdata/*.res",
+  "difference": "rel.",
+  "values": 180,
+  "equal": 148,
+  "le_1e-15": 167,
+  "median_nonzero": 2.18136150136596e-16,
+  "max": 1.4668053198180588e-12,
+  "note": ""
+ },
+ {
+  "comparison": "SP 800-90B IID, deterministic values",
+  "reference": "ea_iid (no-FMA build: all equal)",
+  "difference": "rel.",
+  "values": 431,
+  "equal": 406,
+  "le_1e-15": 415,
+  "median_nonzero": 3.4e-15,
+  "max": 5.8e-11,
+  "note": "431 values in all; the 25 listed differ from the default build, all equal to the -ffp-contract=off build; permutation counts equal on 11/11 files"
+ },
+ {
+  "comparison": "Restart, non-IID estimates",
+  "reference": "ea_restart",
+  "difference": "rel.",
+  "values": 136,
+  "equal": null,
+  "le_1e-15": null,
+  "median_nonzero": null,
+  "max": 6.4e-14,
+  "note": "all within 1e-12"
+ },
+ {
+  "comparison": "Restart, other values",
+  "reference": "ea_restart",
+  "difference": "rel.",
+  "values": 220,
+  "equal": 204,
+  "le_1e-15": null,
+  "median_nonzero": null,
+  "max": 5.8e-11,
+  "note": "16 equal to the -ffp-contract=off build"
+ },
+ {
+  "comparison": "Conditioning, 12120 parameter sets",
+  "reference": "ea_conditioning",
+  "difference": "printed text",
+  "values": 55752,
+  "equal": 55752,
+  "le_1e-15": 55752,
+  "median_nonzero": 0.0,
+  "max": 0.0,
+  "note": ""
+ },
+ {
+  "comparison": "Conditioning h' from files",
+  "reference": "ea_conditioning",
+  "difference": "rel.",
+  "values": 22,
+  "equal": 13,
+  "le_1e-15": 20,
+  "median_nonzero": 1.1552081880272769e-16,
+  "max": 1.74233426430017e-14,
+  "note": ""
+ }
+]

@@ -1,0 +1,102 @@
+{
+ "meta": {
+  "date": "2026-11-28 15:30",
+  "machine": "x86_64",
+  "cpus": 2,
+  "python": "3.13.18",
+  "threads_c": 1,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+ },
+ "rows": [
+  {
+   "part": "SP 800-22",
+   "data": "truerand_8bit, 8 x 10^6 bits",
+   "ref_tool": "STS 2.1.2",
+   "t_ref": 35.36369419200014,
+   "t_suite": 22.986533638000083,
+   "t_part": 22.727920854000104,
+   "note": "STS report: 8 sequences; suite computes ref and fix"
+  },
+  {
+   "part": "90B non-IID",
+   "data": "truerand_1bit, 10^6 samples, W = 1",
+   "ref_tool": "ea_non_iid",
+   "t_ref": 0.755478782000182,
+   "t_suite": 31.695751783000105,
+   "t_part": 31.493212993000043,
+   "note": ""
+  },
+  {
+   "part": "90B non-IID",
+   "data": "truerand_8bit, 10^6 samples, W = 8",
+   "ref_tool": "ea_non_iid",
+   "t_ref": 16.00839981199988,
+   "t_suite": 43.99795884599985,
+   "t_part": 43.665892204999864,
+   "note": ""
+  },
+  {
+   "part": "90B IID",
+   "data": "truerand_1bit, W = 1",
+   "ref_tool": "ea_iid (1 thread)",
+   "t_ref": 32.166004225999814,
+   "t_suite": 616.2073912240003,
+   "t_part": 615.909708784,
+   "note": "1500 shuffles"
+  },
+  {
+   "part": "90B IID",
+   "data": "truerand_8bit, W = 8",
+   "ref_tool": "ea_iid (1 thread)",
+   "t_ref": 28.246524938999755,
+   "t_suite": 131.15754322899966,
+   "t_part": 130.72203380400015,
+   "note": "454 shuffles"
+  },
+  {
+   "part": "90B IID",
+   "data": "normal, W = 8",
+   "ref_tool": "ea_iid (1 thread)",
+   "t_ref": 12.54799746100025,
+   "t_suite": 162.31560987099965,
+   "t_part": 161.91010322800003,
+   "note": "446 shuffles"
+  },
+  {
+   "part": "Restart",
+   "data": "truerand_8bit rows, 1000 x 1000, W = 8",
+   "ref_tool": "ea_restart (1 thread)",
+   "t_ref": 57.239218771000196,
+   "t_suite": 43.885918099000264,
+   "t_part": 43.40714530900004,
+   "note": ""
+  },
+  {
+   "part": "Conditioning",
+   "data": "vetted, 512/256/256, per call",
+   "ref_tool": "ea_conditioning",
+   "t_ref": 0.003639186399982464,
+   "t_suite": 6.983499999932974e-05,
+   "t_part": 6.983499999932974e-05,
+   "note": "suite time is in-process, mean of 20 calls"
+  },
+  {
+   "part": "AIS 31 T_irn",
+   "data": "truerand_8bit, 2,040,000 bits",
+   "ref_tool": "(none)",
+   "t_ref": null,
+   "t_suite": 17.991184397000325,
+   "t_part": 17.82363566799995,
+   "note": ""
+  },
+  {
+   "part": "Online tests",
+   "data": "truerand_8bit, 8 x 10^6 bits",
+   "ref_tool": "(none)",
+   "t_ref": null,
+   "t_suite": 7.643789779000144,
+   "t_part": 7.475227984999947,
+   "note": ""
+  }
+ ]
+}

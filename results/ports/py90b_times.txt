@@ -1,0 +1,7 @@
+noniid_1bit rc=0 t=195.087515512
+noniid_8bit rc=0 t=443.777723280
+restart_8bit rc=0 t=.244610758
+iid_1bit rc=124 t=7000.018132514
+# clean rerun, idle machine
+noniid_1bit_clean rc=0 t=193.541997531
+noniid_8bit_clean rc=0 t=457.257143732

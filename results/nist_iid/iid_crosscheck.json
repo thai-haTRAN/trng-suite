@@ -1,0 +1,148 @@
+{
+ "biased-random-bits": {
+  "iid": true,
+  "h_assessed": 0.028633069781464744,
+  "shuffles": 55,
+  "chi_pass": true,
+  "LRS_pass": true,
+  "perm_pass": true,
+  "A_differences": [
+   "chi-square goodness_of_fit P (rel 2.5e-16; identical to the -ffp-contract=off build)",
+   "statistic excursion (rel 3.6e-16; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ },
+ "biased-random-bytes": {
+  "iid": true,
+  "h_assessed": 0.31965065183818203,
+  "shuffles": 321,
+  "chi_pass": true,
+  "LRS_pass": true,
+  "perm_pass": true,
+  "A_differences": [
+   "chi-square independence P (rel 1.5e-12; identical to the -ffp-contract=off build)",
+   "statistic excursion (rel 2.1e-15; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ },
+ "data.pi": {
+  "iid": false,
+  "h_assessed": 0.8111405797040744,
+  "shuffles": 10000,
+  "chi_pass": false,
+  "LRS_pass": true,
+  "perm_pass": false,
+  "A_differences": [
+   "statistic excursion (rel 6.5e-14; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ },
+ "normal": {
+  "iid": true,
+  "h_assessed": 5.622155277204775,
+  "shuffles": 446,
+  "chi_pass": true,
+  "LRS_pass": true,
+  "perm_pass": true,
+  "A_differences": [
+   "statistic excursion (rel 3.4e-15; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ },
+ "rand1_short": {
+  "iid": true,
+  "h_assessed": 0.9610588257005508,
+  "shuffles": 345,
+  "chi_pass": true,
+  "LRS_pass": true,
+  "perm_pass": true,
+  "A_differences": [
+   "chi-square independence P (rel 3.5e-15; identical to the -ffp-contract=off build)",
+   "chi-square goodness_of_fit P (rel 2.0e-16; identical to the -ffp-contract=off build)",
+   "statistic excursion (rel 1.9e-15; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ },
+ "rand4_short": {
+  "iid": true,
+  "h_assessed": 3.790037390213974,
+  "shuffles": 5943,
+  "chi_pass": true,
+  "LRS_pass": true,
+  "perm_pass": true,
+  "A_differences": [
+   "chi-square independence P (rel 3.9e-14; identical to the -ffp-contract=off build)",
+   "chi-square goodness_of_fit P (rel 1.7e-16; identical to the -ffp-contract=off build)",
+   "statistic excursion (rel 7.6e-16; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ },
+ "rand8_short": {
+  "iid": false,
+  "h_assessed": 7.010454037736041,
+  "shuffles": 151,
+  "chi_pass": false,
+  "LRS_pass": true,
+  "perm_pass": true,
+  "A_differences": [
+   "chi-square independence P (rel 2.3e-13; identical to the -ffp-contract=off build)",
+   "chi-square goodness_of_fit P (rel 1.4e-16; identical to the -ffp-contract=off build)",
+   "statistic excursion (rel 1.1e-15; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ },
+ "ringOsc-nist": {
+  "iid": false,
+  "h_assessed": 0.9935140687611586,
+  "shuffles": 10000,
+  "chi_pass": false,
+  "LRS_pass": false,
+  "perm_pass": false,
+  "A_differences": [
+   "chi-square goodness_of_fit P (rel 2.5e-16; identical to the -ffp-contract=off build)",
+   "statistic excursion (rel 4.6e-15; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ },
+ "truerand_1bit": {
+  "iid": true,
+  "h_assessed": 0.9950430151312257,
+  "shuffles": 1500,
+  "chi_pass": true,
+  "LRS_pass": true,
+  "perm_pass": true,
+  "A_differences": [
+   "chi-square goodness_of_fit P (rel 3.5e-16; identical to the -ffp-contract=off build)",
+   "statistic excursion (rel 5.5e-14; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ },
+ "truerand_4bit": {
+  "iid": true,
+  "h_assessed": 3.9711943367296096,
+  "shuffles": 2461,
+  "chi_pass": true,
+  "LRS_pass": true,
+  "perm_pass": true,
+  "A_differences": [
+   "chi-square independence P (rel 3.8e-14; identical to the -ffp-contract=off build)",
+   "chi-square goodness_of_fit P (rel 2.8e-14; identical to the -ffp-contract=off build)",
+   "statistic excursion (rel 9.6e-14; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ },
+ "truerand_8bit": {
+  "iid": true,
+  "h_assessed": 7.86511800289959,
+  "shuffles": 454,
+  "chi_pass": true,
+  "LRS_pass": true,
+  "perm_pass": true,
+  "A_differences": [
+   "chi-square independence P (rel 5.8e-11; identical to the -ffp-contract=off build)",
+   "chi-square goodness_of_fit P (rel 2.8e-16; identical to the -ffp-contract=off build)",
+   "statistic excursion (rel 8.8e-14; identical to the -ffp-contract=off build)"
+  ],
+  "B_counts_identical": true
+ }
+}

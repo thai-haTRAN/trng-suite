@@ -1,0 +1,233 @@
+reference vectors : NIST STS 2.1.2 (sts-2_1_2.zip in Code/)
+                    NIST SP800-90B_EntropyAssessment v1.1.8, commit 68ed165fd7a3eeef26b87a546ba23f338e82a3f3
+numpy 2.5.3, long double 80-bit (P_local bit-exact)
+tolerance on ref  : |delta| <= 1e-15
+
+========================================================================
+SP800-22 vs NIST STS 2.1.2
+========================================================================
+  -- pi  (3 s)
+     Frequency (monobit)        ref  1.1e-16   now  1.1e-16
+     Block frequency            ref  0.0e+00   now  6.1e-13
+     Cumulative sums            ref  3.3e-16   now  3.3e-16
+     Runs                       ref  0.0e+00   now  0.0e+00
+     Longest run of ones        ref  0.0e+00   now  0.0e+00
+     Binary matrix rank         ref  0.0e+00   now  3.1e-04
+     DFT spectral               ref  0.0e+00   now  0.0e+00
+     Non-overlapping template   ref  4.4e-16   now  4.4e-16
+     Overlapping template       ref  0.0e+00   now  3.6e-02
+     Maurer universal           ref  0.0e+00   now  0.0e+00
+     Approximate entropy        ref  0.0e+00   now  7.3e-10
+     Random excursions          ref  0.0e+00   now  4.2e-03
+     Random excursions variant  ref  1.1e-16   now  1.1e-16
+     Serial                     ref  0.0e+00   now  1.7e-12
+     Linear complexity          ref  0.0e+00   now  8.6e-03
+  -- e  (3 s)
+     Frequency (monobit)        ref  0.0e+00   now  0.0e+00
+     Block frequency            ref  0.0e+00   now  5.4e-13
+     Cumulative sums            ref  2.2e-16   now  2.2e-16
+     Runs                       ref  1.1e-16   now  1.1e-16
+     Longest run of ones        ref  0.0e+00   now  0.0e+00
+     Binary matrix rank         ref  0.0e+00   now  1.4e-03
+     DFT spectral               ref  0.0e+00   now  0.0e+00
+     Non-overlapping template   ref  4.4e-16   now  7.2e-16
+     Overlapping template       ref  0.0e+00   now  4.9e-02
+     Maurer universal           ref  5.6e-17   now  5.6e-17
+     Approximate entropy        ref  0.0e+00   now  4.9e-10
+     Random excursions          ref  0.0e+00   now  6.2e-03
+     Random excursions variant  ref  1.7e-16   now  1.7e-16
+     Serial                     ref  0.0e+00   now  9.7e-13
+     Linear complexity          ref  0.0e+00   now  1.4e-04
+  -- sqrt2  (3 s)
+     Frequency (monobit)        ref  0.0e+00   now  0.0e+00
+     Block frequency            ref  0.0e+00   now  1.8e-13
+     Cumulative sums            ref  1.1e-16   now  1.1e-16
+     Runs                       ref  0.0e+00   now  0.0e+00
+     Longest run of ones        ref  0.0e+00   now  0.0e+00
+     Binary matrix rank         ref  0.0e+00   now  3.6e-04
+     DFT spectral               ref  1.1e-16   now  1.1e-16
+     Non-overlapping template   ref  5.6e-16   now  4.4e-16
+     Overlapping template       ref  0.0e+00   now  3.7e-02
+     Maurer universal           ref  2.8e-17   now  2.8e-17
+     Approximate entropy        ref  0.0e+00   now  1.7e-10
+     Random excursions          ref  0.0e+00   now  8.0e-03
+     Random excursions variant  ref  1.1e-16   now  1.1e-16
+     Serial                     ref  0.0e+00   now  2.8e-12
+     Linear complexity          ref  0.0e+00   now  4.7e-03
+  -- sqrt3  (3 s)
+     Frequency (monobit)        ref  1.1e-16   now  1.1e-16
+     Block frequency            ref  0.0e+00   now  2.8e-12
+     Cumulative sums            ref  6.7e-16   now  6.7e-16
+     Runs                       ref  5.6e-17   now  5.6e-17
+     Longest run of ones        ref  0.0e+00   now  1.1e-16
+     Binary matrix rank         ref  0.0e+00   now  1.4e-03
+     DFT spectral               ref  0.0e+00   now  0.0e+00
+     Non-overlapping template   ref  5.6e-16   now  4.4e-16
+     Overlapping template       ref  0.0e+00   now  1.9e-03
+     Maurer universal           ref  2.8e-17   now  2.8e-17
+     Approximate entropy        ref  0.0e+00   now  3.0e-10
+     Random excursions          ref  0.0e+00   now  4.6e-03
+     Random excursions variant  ref  1.1e-16   now  1.1e-16
+     Serial                     ref  0.0e+00   now  9.6e-13
+     Linear complexity          ref  0.0e+00   now  8.2e-03
+  -- sha1  (3 s)
+     Frequency (monobit)        ref  0.0e+00   now  0.0e+00
+     Block frequency            ref  0.0e+00   now  2.1e-13
+     Cumulative sums            ref  6.7e-16   now  6.7e-16
+     Runs                       ref  0.0e+00   now  0.0e+00
+     Longest run of ones        ref  0.0e+00   now  0.0e+00
+     Binary matrix rank         ref  0.0e+00   now  1.8e-03
+     DFT spectral               ref  2.8e-17   now  2.8e-17
+     Non-overlapping template   ref  4.4e-16   now  4.4e-16
+     Overlapping template       ref  0.0e+00   now  9.0e-02
+     Maurer universal           ref  0.0e+00   now  0.0e+00
+     Approximate entropy        ref  0.0e+00   now  8.0e-11
+     Random excursions          ref  0.0e+00   now      n/a
+     Random excursions variant  ref  0.0e+00   now      n/a
+     Serial                     ref  0.0e+00   now  3.7e-12
+     Linear complexity          ref  0.0e+00   now  5.2e-03
+
+  test (max over sets)              ref        now   verdict
+  Frequency (monobit)           1.1e-16    1.1e-16   ok
+  Block frequency               0.0e+00    2.8e-12   ok
+  Cumulative sums               6.7e-16    6.7e-16   ok
+  Runs                          1.1e-16    1.1e-16   ok
+  Longest run of ones           0.0e+00    1.1e-16   ok
+  Binary matrix rank            0.0e+00    1.8e-03   ok
+  DFT spectral                  1.1e-16    1.1e-16   ok
+  Non-overlapping template      5.6e-16    7.2e-16   ok
+  Overlapping template          0.0e+00    9.0e-02   ok
+  Maurer universal              5.6e-17    5.6e-17   ok
+  Approximate entropy           0.0e+00    7.3e-10   ok
+  Random excursions             0.0e+00    8.0e-03   ok
+  Random excursions variant     1.7e-16    1.7e-16   ok
+  Serial                        0.0e+00    3.7e-12   ok
+  Linear complexity             0.0e+00    8.6e-03   ok
+
+========================================================================
+SP800-90B non-IID vs ea_non_iid v1.1.8
+========================================================================
+  -- pi  (59 s)
+     MCV (6.3.1)                ref  0.0e+00   now  2.5e-07
+     Collision (6.3.2)          ref  0.0e+00   now  2.8e-06
+     Markov (6.3.3)             ref  1.1e-16   now  5.2e-03
+     Compression (6.3.4)        ref  0.0e+00   now      n/a
+     t-Tuple (6.3.5)            ref  1.1e-16   now  2.3e-07
+     LRS (6.3.6)                ref  0.0e+00   now  2.4e-07
+     MultiMCW (6.3.7)           ref  0.0e+00   now  4.7e-04
+     Lag (6.3.8)                ref  0.0e+00   now  1.2e-01
+     MultiMMC (6.3.9)           ref  0.0e+00   now  0.0e+00
+     LZ78Y (6.3.10)             ref  0.0e+00   now  0.0e+00
+  -- e  (55 s)
+     MCV (6.3.1)                ref  0.0e+00   now  2.5e-07
+     Collision (6.3.2)          ref  0.0e+00   now  3.2e-06
+     Markov (6.3.3)             ref  0.0e+00   now  5.2e-03
+     Compression (6.3.4)        ref  0.0e+00   now      n/a
+     t-Tuple (6.3.5)            ref  0.0e+00   now  2.3e-07
+     LRS (6.3.6)                ref  0.0e+00   now  2.4e-07
+     MultiMCW (6.3.7)           ref  0.0e+00   now  1.4e-03
+     Lag (6.3.8)                ref  0.0e+00   now  2.9e-04
+     MultiMMC (6.3.9)           ref  0.0e+00   now  0.0e+00
+     LZ78Y (6.3.10)             ref  0.0e+00   now  0.0e+00
+  -- sqrt2  (56 s)
+     MCV (6.3.1)                ref  0.0e+00   now  2.5e-07
+     Collision (6.3.2)          ref  0.0e+00   now  3.6e-06
+     Markov (6.3.3)             ref  0.0e+00   now  5.2e-03
+     Compression (6.3.4)        ref  0.0e+00   now      n/a
+     t-Tuple (6.3.5)            ref  0.0e+00   now  2.3e-07
+     LRS (6.3.6)                ref  1.1e-16   now  2.5e-07
+     MultiMCW (6.3.7)           ref  0.0e+00   now  2.1e-03
+     Lag (6.3.8)                ref  0.0e+00   now  3.8e-05
+     MultiMMC (6.3.9)           ref  0.0e+00   now  0.0e+00
+     LZ78Y (6.3.10)             ref  0.0e+00   now  0.0e+00
+  -- sqrt3  (57 s)
+     MCV (6.3.1)                ref  0.0e+00   now  2.5e-07
+     Collision (6.3.2)          ref  0.0e+00   now  2.4e-06
+     Markov (6.3.3)             ref  0.0e+00   now  5.2e-03
+     Compression (6.3.4)        ref  0.0e+00   now      n/a
+     t-Tuple (6.3.5)            ref  1.1e-16   now  2.3e-07
+     LRS (6.3.6)                ref  0.0e+00   now  2.4e-07
+     MultiMCW (6.3.7)           ref  0.0e+00   now  1.8e-03
+     Lag (6.3.8)                ref  0.0e+00   now  2.4e-04
+     MultiMMC (6.3.9)           ref  0.0e+00   now  0.0e+00
+     LZ78Y (6.3.10)             ref  0.0e+00   now  0.0e+00
+  -- sha1  (56 s)
+     MCV (6.3.1)                ref  0.0e+00   now  2.5e-07
+     Collision (6.3.2)          ref  0.0e+00   now  2.4e-06
+     Markov (6.3.3)             ref  0.0e+00   now  5.2e-03
+     Compression (6.3.4)        ref  0.0e+00   now      n/a
+     t-Tuple (6.3.5)            ref  1.1e-16   now  2.4e-07
+     LRS (6.3.6)                ref  2.2e-16   now  2.5e-07
+     MultiMCW (6.3.7)           ref  0.0e+00   now  1.3e-04
+     Lag (6.3.8)                ref  0.0e+00   now  3.4e-04
+     MultiMMC (6.3.9)           ref  0.0e+00   now  0.0e+00
+     LZ78Y (6.3.10)             ref  0.0e+00   now  0.0e+00
+  -- bms_p0.3  (62 s)
+     MCV (6.3.1)                ref  0.0e+00   now  1.6e-07
+     Collision (6.3.2)          ref  0.0e+00   now  3.3e-07
+     Markov (6.3.3)             ref  1.1e-16   now  2.9e-03
+     Compression (6.3.4)        ref  0.0e+00   now      n/a
+     t-Tuple (6.3.5)            ref  0.0e+00   now  1.6e-07
+     LRS (6.3.6)                ref  1.1e-16   now  2.1e-07
+     MultiMCW (6.3.7)           ref  0.0e+00   now  2.4e-04
+     Lag (6.3.8)                ref  0.0e+00   now  4.6e-04
+     MultiMMC (6.3.9)           ref  0.0e+00   now  0.0e+00
+     LZ78Y (6.3.10)             ref  0.0e+00   now  0.0e+00
+  -- markov_0.8  (60 s)
+     MCV (6.3.1)                ref  0.0e+00   now  2.5e-07
+     Collision (6.3.2)          ref  0.0e+00   now  1.1e-07
+     Markov (6.3.3)             ref  0.0e+00   now  2.6e-03
+     Compression (6.3.4)        ref  0.0e+00   now      n/a
+     t-Tuple (6.3.5)            ref  1.1e-16   now  1.3e-07
+     LRS (6.3.6)                ref  0.0e+00   now  1.7e-07
+     MultiMCW (6.3.7)           ref  0.0e+00   now  1.1e-04
+     Lag (6.3.8)                ref  0.0e+00   now  1.5e-05
+     MultiMMC (6.3.9)           ref  0.0e+00   now  0.0e+00
+     LZ78Y (6.3.10)             ref  0.0e+00   now  0.0e+00
+  -- zero_beat  (57 s)
+     MCV (6.3.1)                ref  0.0e+00   now  2.5e-07
+     Collision (6.3.2)          ref  0.0e+00   now  1.8e-06
+     Markov (6.3.3)             ref  0.0e+00   now  5.2e-03
+     Compression (6.3.4)        ref  0.0e+00   now      n/a
+     t-Tuple (6.3.5)            ref  1.1e-16   now  1.8e-07
+     LRS (6.3.6)                ref  3.9e-17   now  1.8e-08
+     MultiMCW (6.3.7)           ref  0.0e+00   now  5.9e-05
+     Lag (6.3.8)                ref  0.0e+00   now  7.1e-06
+     MultiMMC (6.3.9)           ref  0.0e+00   now  0.0e+00
+     LZ78Y (6.3.10)             ref  0.0e+00   now  0.0e+00
+  -- zero_lfsr  (54 s)
+     MCV (6.3.1)                ref  0.0e+00   now  2.5e-07
+     Collision (6.3.2)          ref  0.0e+00   now  2.0e-06
+     Markov (6.3.3)             ref  1.1e-16   now  5.2e-03
+     Compression (6.3.4)        ref  0.0e+00   now      n/a
+     t-Tuple (6.3.5)            ref  1.1e-16   now  2.4e-07
+     LRS (6.3.6)                ref  2.2e-16   now  2.5e-07
+     MultiMCW (6.3.7)           ref  0.0e+00   now  1.8e-03
+     Lag (6.3.8)                ref  0.0e+00   now  7.0e-04
+     MultiMMC (6.3.9)           ref  0.0e+00   now  0.0e+00
+     LZ78Y (6.3.10)             ref  0.0e+00   now  0.0e+00
+  -- zero_psgrid  (42 s)
+     MCV (6.3.1)                ref  0.0e+00   now  2.5e-07
+     Collision (6.3.2)          ref  0.0e+00   now  8.6e-07
+     Markov (6.3.3)             ref  1.1e-16   now  5.2e-03
+     Compression (6.3.4)        ref  0.0e+00   now      n/a
+     t-Tuple (6.3.5)            ref      n/a   now      n/a
+     LRS (6.3.6)                ref      n/a   now      n/a
+     MultiMCW (6.3.7)           ref  0.0e+00   now  2.6e-04
+     Lag (6.3.8)                ref  0.0e+00   now  1.1e-04
+     MultiMMC (6.3.9)           ref  0.0e+00   now  0.0e+00
+     LZ78Y (6.3.10)             ref  0.0e+00   now  0.0e+00
+
+  test (max over sets)              ref        now   verdict
+  MCV (6.3.1)                   0.0e+00    2.5e-07   ok
+  Collision (6.3.2)             0.0e+00    3.6e-06   ok
+  Markov (6.3.3)                1.1e-16    5.2e-03   ok
+  Compression (6.3.4)           0.0e+00        n/a   ok
+  t-Tuple (6.3.5)               1.1e-16    2.4e-07   ok
+  LRS (6.3.6)                   2.2e-16    2.5e-07   ok
+  MultiMCW (6.3.7)              0.0e+00    2.1e-03   ok
+  Lag (6.3.8)                   0.0e+00    1.2e-01   ok
+  MultiMMC (6.3.9)              0.0e+00    0.0e+00   ok
+  LZ78Y (6.3.10)                0.0e+00    0.0e+00   ok
+
+RESULT: every ref value agrees with the reference

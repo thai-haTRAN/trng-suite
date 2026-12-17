@@ -1,0 +1,4 @@
+suite rc=0 wall=24.879339892
+dj rc=0 wall=293.168808656
+nistrng rc=0 wall=689.283387955
+stevenang rc=0 wall=235.994504784

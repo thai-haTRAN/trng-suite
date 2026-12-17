@@ -1,0 +1,14 @@
+--- /home/claude/refcode/SP800-90B_EntropyAssessment/cpp/shared/utils.h	2026-11-05 23:53:53.695017519 +0000
++++ ea_seed_orig/cpp/shared/utils.h	2026-11-19 02:59:43.213516474 +0000
+@@ -578,6 +578,11 @@
+ //We use /dev/urandom here. 
+ //We could alternately use the RdRand (or some other OS or HW source of pseudo-random numbers)
+ void seed(uint64_t *xoshiro256starstarState){
++	/* iid_crosscheck.py: fixed seed from EA_SEED="a,b,c,d" (test build only) */
++	const char *es = getenv("EA_SEED");
++	if(es != NULL) {
++		if(sscanf(es, "%lu,%lu,%lu,%lu", &xoshiro256starstarState[0], &xoshiro256starstarState[1], &xoshiro256starstarState[2], &xoshiro256starstarState[3]) == 4) return;
++	}
+ 	FILE *infp;
+ 
+ 	if((infp=fopen("/dev/urandom", "rb"))==NULL) {

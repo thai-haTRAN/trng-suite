@@ -1,0 +1,51 @@
+  SP 800-22 sequence 1/8  (3 s, J = 666)
+  SP 800-22 sequence 2/8  (3 s, J = 670)
+  SP 800-22 sequence 3/8  (3 s, J = 163)
+  SP 800-22 sequence 4/8  (3 s, J = 676)
+  SP 800-22 sequence 5/8  (3 s, J = 997)
+  SP 800-22 sequence 6/8  (3 s, J = 292)
+  SP 800-22 sequence 7/8  (4 s, J = 247)
+  SP 800-22 sequence 8/8  (3 s, J = 1530)
+# TRNG test report
+
+| | |
+| --- | --- |
+| file | truerand_8bit.bin |
+| sha256 | c7e56911d2657fa9b6e86c03d4477474d6ec698691c5f32d3918ec513713e3c3 |
+| bits | 8000000 |
+| bit_order | MSB first |
+| date | 2026-12-01 11:31 |
+| tool | trng_suite.py, Python 3.13.18, numpy 2.5.3 |
+
+## SP 800-22r1a  (ref = NIST STS 2.1.2 bit-exact, fix = exact constants)
+8 sequence(s) of 1000000 bits, alpha = 0.01.
+
+Proportion bound (4.2.1) and uniformity P-value_T >= 1e-4 (4.2.2, from 55 sequences).
+Tests with several p-values (sec. 5.7: each is a test of its own) show how many sub-tests
+fall below the proportion bound against the number expected from a good generator.
+
+| Test | seq. used | sub-tests | worst proportion ref | fix | min P_T ref | fix | ref | fix |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Frequency (monobit) | 8 | 1 | 1.0000 | 1.0000 | n<55 | n<55 | pass | pass |
+| Block frequency | 8 | 1 | 1.0000 | 1.0000 | n<55 | n<55 | pass | pass |
+| Cumulative sums | 8 | 2 | 1.0000 | 1.0000 | n<55 | n<55 | 0 below bound (exp. 0.15) | 0 below bound (exp. 0.15) |
+| Runs | 8 | 1 | 1.0000 | 1.0000 | n<55 | n<55 | pass | pass |
+| Longest run of ones | 8 | 1 | 1.0000 | 1.0000 | n<55 | n<55 | pass | pass |
+| Binary matrix rank | 8 | 1 | 1.0000 | 1.0000 | n<55 | n<55 | pass | pass |
+| DFT spectral | 8 | 1 | 1.0000 | 1.0000 | n<55 | n<55 | pass | pass |
+| Non-overlapping template | 8 | 148 | 0.8750 | 0.8750 | n<55 | n<55 | 10 below bound (exp. 11) | 10 below bound (exp. 11) |
+| Overlapping template | 8 | 1 | 1.0000 | 1.0000 | n<55 | n<55 | pass | pass |
+| Maurer universal | 8 | 1 | 1.0000 | 1.0000 | n<55 | n<55 | pass | pass |
+| Approximate entropy | 8 | 1 | 1.0000 | 1.0000 | n<55 | n<55 | pass | pass |
+| Random excursions | 5 | 8 | 1.0000 | 1.0000 | n<55 | n<55 | 0 below bound (exp. 0.39) | 0 below bound (exp. 0.39) |
+| Random excursions variant | 5 | 18 | 1.0000 | 1.0000 | n<55 | n<55 | 0 below bound (exp. 0.88) | 0 below bound (exp. 0.88) |
+| Serial | 8 | 2 | 1.0000 | 1.0000 | n<55 | n<55 | 0 below bound (exp. 0.15) | 0 below bound (exp. 0.15) |
+| Linear complexity | 8 | 1 | 1.0000 | 1.0000 | n<55 | n<55 | pass | pass |
+
+Proportion bound for 8 sequences: 0.8845.  Random excursions (variant) use only the sequences with J >= 500 cycles and the bound for their own count.
+
+Run time (s, wall clock): load 0.0, 22 24.7.
+
+---
+Passing these tests is a sanity check, not evidence of entropy (AIS 31 par. 889, 906).
+

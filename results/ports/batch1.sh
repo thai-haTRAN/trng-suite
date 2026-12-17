@@ -1,0 +1,1 @@
+./py90b_one.sh noniid_1bit 2300 noniid_main.py /home/claude/refcode/SP800-90B_EntropyAssessment/bin/truerand_1bit.bin 1 -v; ./py90b_one.sh noniid_8bit 2300 noniid_main.py /home/claude/refcode/SP800-90B_EntropyAssessment/bin/truerand_8bit.bin 8 -v; ./py90b_one.sh restart_8bit 2300 restart.py /home/claude/refcode/SP800-90B_EntropyAssessment/bin/truerand_8bit.bin 8 7.0 -v
