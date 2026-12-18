@@ -21,9 +21,6 @@ outputs behind the paper
 > and BSI AIS 31 Test Suites: Practical Considerations for the Original Tools*,
 > submitted.
 
-The AIS 31 part alone, with a smaller graphical interface, is also published
-at <https://github.com/thai-haTRAN/ais31-v3>.
-
 ## Installation
 
 Python 3.10 or later.
@@ -81,8 +78,11 @@ Run them from the repository root. The times in the table were measured on two c
 | Table 4, run times | `python suite/bench_suite.py --bin-dir data/nist_90b --sts STS_DIR --ea EA_CPP` (needs the built NIST tools); recorded in `results/runtime/` | - |
 | Comparison with other implementations | recorded in `results/ports/` | - |
 | AIS 31 online tests, Tables 10 to 13 of AIS 31 | `python suite/verify_online.py` | 4 min |
+| AIS 31 numbers of Secs. 4.1, 6.1 and 6.2: $T_{\mathrm{irn}}$ on five files, the online scheme on the FPGA bits, the poker distribution and Table 12 of AIS 31 | `python suite/ais31_reproduce.py` | 2.5 min |
+| Sec. 4.1, T1 and T2 against the Java test suite of BSI | `python suite/compare_bsi_java.py PATH/TO/Evaluator.java` (needs a JDK and the BSI download, which is not redistributed here) | 4 s |
 | SP 800-90B health tests | `python suite/verify_health.py` | 1 s |
 | Graphical interface, checked without a display | `python suite/trng_suite_gui_check.py data/nist_90b OUT_DIR` | 4 min |
+| Sec. 5.1 and Fig. 3, restart test against $c$ | `sh findings/restart_sweep.sh` (needs the built `ea_restart`); results in `findings/results/restart_sweep*` | 20 min |
 | Sec. 5.1, restart test with dependent columns | `findings/colsource.py`, `findings/restart_columns.py`; results in `findings/results/` | 50 min |
 | Sec. 5.2, rejection region of the IID permutation test | `findings/iid_seeds.py`; results in `findings/results/seeds_*.jsonl` | - |
 | Sec. 5.3, class probabilities of the overlapping template test | `python findings/sts_tables.py`; results in `findings/results/sts_tables.json` | - |
@@ -99,11 +99,16 @@ for f in data/nist_90b/*.bin; do head -c 1000000 "$f" > rows/$(basename "$f"); d
 
 ## The three findings in brief
 
-1. `ea_restart` (v1.1.8) validates restart data on the IID track regardless of
-   its own failed chi-square tests, and line 791 of `restart_main.cpp`
-   (`data_col.symbols = rdata`) runs the column permutation test on the row
-   data. For a source whose state survives a restart, the awarded entropy is
-   1.9 times that of the non-IID track.
+1. `ea_restart` validates restart data on the IID track regardless of its own
+   failed chi-square and permutation tests. For a source whose state survives
+   a restart, the awarded entropy is 1.9 times that of the non-IID track. In
+   v1.1.8, the latest release, line 791 of `restart_main.cpp`
+   (`data_col.symbols = rdata`) also runs the column permutation test on the
+   row data; this was fixed on the NIST development branch in May 2026 (issue
+   244, commit 70cc7ba). Built from that branch (commit 87c104d), the tool
+   fails the column permutation test on the same 8 statistics as this suite
+   and still reports "Validation Test Passed"
+   (`findings/results/ea_restart_master_87c104d_c005.txt`).
 2. The rejection region of the IID permutation test differs between Figure 4
    (`<= 5`, `>= 9995`) and the text (`< 5`, `> 9995`) of SP 800-90B, and
    `ea_iid` follows the figure.

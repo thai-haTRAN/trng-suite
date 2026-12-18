@@ -2,9 +2,9 @@
 """
 AIS 20/31 Version 3.0 (BSI, September 2024) -- black box test suite T_irn.
 
-This is NOT the 2011 suite in ais31.py.  Version 3.0 replaced it outright:
+Version 3.0 replaced the 2011 suite outright:
 
-    2011 (ais31.py)                     3.0 (this file)
+    2011                                3.0 (this file)
     T0 disjointedness                   removed
     T1 monobit, 20 000 bit              T1 monobit, 20 000 bit    (unchanged)
     T2 poker, (1.03, 57.4)              T2 poker, (1.03, 57.4)    (unchanged)
@@ -35,11 +35,15 @@ than the pass/fail line, and belongs in any paper that cites it:
     "Black box test suites and black box predictors cannot verify a stochastic
      model but, in the worst-case, can falsify it."
 
-Reference: AIS 31, Functionality classes for random number generators,
-version 3.0 (BSI, 2024), section 4.6, pars. 891-914.
+Reference: BSI, AIS 20/31, A proposal for: Functionality classes for random
+number generators, Version 3.0, 2024, section 4.6, pars. 891-914.
 
 Usage:
     python ais31_v3.py FILE [--msb|--lsb] [-w BITS_PER_SAMPLE]
+
+BITS_PER_SAMPLE is 8 by default. With -w 1..7 each byte holds one sample in
+its low bits, as in the SP 800-90B sample files, and the bits of a sample are
+taken most significant first. -w 16 reads little-endian 16-bit words.
 """
 import sys
 
@@ -346,14 +350,18 @@ def main():
         msb = False
 
     raw = np.fromfile(path, dtype=np.uint8)
-    if w == 8:
-        bits = np.unpackbits(raw, bitorder="big" if msb else "little")
-    elif w == 16:
+    if w == 16:
         words = raw.view("<u2")
         sh = np.arange(15, -1, -1) if msb else np.arange(16)
         bits = ((words[:, None] >> sh) & 1).astype(np.uint8).ravel()
-    else:
+    elif w == 8:
         bits = np.unpackbits(raw, bitorder="big" if msb else "little")
+    elif 1 <= w < 8:
+        # one sample of w bits per byte, as in the NIST SP 800-90B sample files
+        sh = np.arange(w - 1, -1, -1) if msb else np.arange(w)
+        bits = ((raw[:, None] >> sh) & 1).astype(np.uint8).ravel()
+    else:
+        raise SystemExit("  -w must be 1..8 or 16")
 
     print("  %s: %d bit  (T_irn needs %d)" % (path, bits.size, SUITE_BITS))
     run_tirn(path.split("/")[-1].split("\\")[-1], bits.astype(np.int8))

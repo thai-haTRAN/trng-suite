@@ -52,3 +52,11 @@ Seeded port (bit-exact with ea_iid, one thread), early stopping as in ea_iid, se
 ## M3, column dataset (2026-12-16)
 
 `findings/restart_columns.py` on `col_0.05.bin` with the permutation test on the true column dataset: the row dataset passes all 19 statistics (183 shuffles); the column dataset fails 8 of 19 (numDirectionalRuns, numIncreasesDecreases, numRunsMedian, avgCollision, periodicity(1), periodicity(2), covariance(1), compression). Output: `restart_columns_c005.txt`.
+
+## M3 on the NIST development branch (2026-12-17)
+
+`ea_restart` built from commit 87c104d of usnistgov/SP800-90B_EntropyAssessment (line 791 fixed by commit 70cc7ba, issue 244), run as `ea_restart -i -v col_0.05.bin 8 7.9` with two threads: "Failed chi square tests", "Failed IID permutation tests" (columns fail the same 8 statistics as the suite), H_r = H_c = 7.878907, "Validation Test Passed". Output: `ea_restart_master_87c104d_c005.txt`.
+
+## M3 against c (2026-12-17, Fig. 3)
+
+`findings/restart_sweep.sh` for c = 0 to 0.15, `ea_restart -n` from commit 87c104d; outputs in `restart_sweep/`, summary with the IID-track MCV values and the true column min-entropy -log2(c + (1-c)/256) in `restart_sweep.json`. The IID track stays at 7.86 to 7.89 bits; the non-IID H_c follows the true value and fails the validation from c = 0.06. `findings/figures/findings_figs.py` draws Figs. 3 to 5.
