@@ -1,0 +1,11 @@
+Opening file: 'col_0.25.bin' (SHA-256 hash 2e9f78f4ffb81f2c35cac77207d5c915f4f37e529de57236c8b3fdad852d1801)
+Loaded 1000000 samples made up of 256 distinct 8-bit-wide symbols.
+H_I: 7.900000
+ALPHA: 5.0251553006530614e-06, X_cutoff: 19
+X_max: 23
+
+*** Restart Sanity Check Failed ***
+
+real	0m20.946s
+user	0m13.636s
+sys	0m0.012s

@@ -1,0 +1,19 @@
+# Windows file properties of trng-suite.exe, read by PyInstaller (--version-file).
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(1, 0, 0, 0), prodvers=(1, 0, 0, 0), mask=0x3f, flags=0x0,
+                    OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
+  kids=[
+    StringFileInfo([
+      StringTable('040904B0', [
+        StringStruct('CompanyName', 'Le Quy Don Technical University'),
+        StringStruct('FileDescription', 'trng-suite: unified test suite for NIST SP 800-22, SP 800-90B and BSI AIS 31'),
+        StringStruct('FileVersion', '1.0.0'),
+        StringStruct('InternalName', 'trng-suite'),
+        StringStruct('LegalCopyright', 'Copyright (c) 2026 Thai-Ha Tran and Khac-Hoan Pham. MIT License.'),
+        StringStruct('OriginalFilename', 'trng-suite.exe'),
+        StringStruct('ProductName', 'trng-suite'),
+        StringStruct('ProductVersion', '1.0.0')])
+    ]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)
