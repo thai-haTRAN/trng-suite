@@ -1,72 +1,40 @@
 #!/usr/bin/env python3
-"""sp80090b_ref.py - SP800-90B non-IID estimators exactly as ea_non_iid computes them.
+"""sp80090b_ref.py - SP 800-90B non-IID estimators exactly as ea_non_iid computes them.
 
-WHY THIS FILE EXISTS
+The reference is SP800-90B_EntropyAssessment v1.1.8 (commit 68ed165,
+https://github.com/usnistgov/SP800-90B_EntropyAssessment).  This module
+reproduces the output of ea_non_iid for each estimator on binary data.  It
+reuses sp80090b.py, suffix_est.py and ais31_v3.py, and follows ea_non_iid
+where the two differ:
 
-The reference implementation of SP800-90B is NIST's
-SP800-90B_EntropyAssessment, tag v1.1.8, commit 68ed165 (2024-07-12),
-https://github.com/usnistgov/SP800-90B_EntropyAssessment.
-This file reproduces that program's per-estimator output for a binary source,
-so that every new number the suite reports can sit next to the number the
-reference would have reported.
+    MCV, Collision,   Z = 2.5758293035489008 (ZALPHA, cpp/shared/utils.h
+    t-Tuple, LRS      line 40) in place of 2.576.
+    Markov            No Z*sigma correction of the transition probabilities,
+                      as in sec. 6.3.3 and non_iid/markov_test.h.
+    MultiMCW, Lag     Prediction starts at i = w1 + 1 (MultiMCW) and i = 2
+                      (Lag).  A sub-predictor without enough history predicts
+                      Null, which counts as wrong.  The winner moves only to a
+                      sub-predictor that has just scored and whose score is
+                      >= that of the winner (multi_mcw_test.h line 58,
+                      lag_test.h line 88).
+    Compression       Ported from compression_test.h.
+    MultiMMC, LZ78Y   From ais31_v3.py.
 
-Measured 2026-11-06 on ten binary sets of 10^6 samples (the five STS sample
-files, the three zero-entropy generators, a memoryless p = 0.3 source and a
-Markov source with P(repeat) = 0.8), max |H_project - H_ea_non_iid|:
+On ten binary sets of 10^6 samples (the five STS sample files, three
+zero-entropy generators, a memoryless source with p = 0.3 and a Markov source
+with P(repeat) = 0.8), every estimate equals that of ea_non_iid, except
+t-Tuple, which differs by at most 1.1e-16.
 
-    estimator     sp80090b.py etc.   this file   cause
-    MCV           2.5e-7             0           Z = 2.576; the reference uses
-    Collision     3.6e-6             0             ZALPHA = 2.5758293035489008
-    t-Tuple       2.4e-7             1.1e-16       (cpp/shared/utils.h line 40)
-    LRS           2.5e-7             0
-    Markov        5.2e-3             0           sp80090b.markov_bits adds Z*sigma
-                                                 to the transition probabilities.
-                                                 Sec. 6.3.3 uses the plain
-                                                 estimates, and so does
-                                                 non_iid/markov_test.h.  This is
-                                                 a bug against BOTH the standard
-                                                 and the reference.
-    MultiMCW      2.1e-3             0           (1) warm-up: the standard starts
-    Lag           1.2e-1 (data.pi)   0             at i = w1+1 (MultiMCW) and i = 2
-                                                   (Lag) with N = L-w1 and N = L-1;
-                                                   a sub-predictor without enough
-                                                   history predicts Null, which
-                                                   counts as WRONG.  The project
-                                                   skipped the first 4095 / 128
-                                                   samples and dropped abstentions.
-                                                 (2) the winner: the reference
-                                                   moves the winner only to a
-                                                   sub-predictor that has JUST
-                                                   scored and now has
-                                                   score >= the winner's
-                                                   (multi_mcw_test.h line 58,
-                                                   lag_test.h line 88).  The
-                                                   project took the largest index
-                                                   among all sub-predictors at
-                                                   the maximum.
-    MultiMMC      0                  0           already bit-exact (ais31_v3.py)
-    LZ78Y         0                  0           already bit-exact (ais31_v3.py)
-    Compression   (missing)          0           ported 2026-11-08, see below
+ea_non_iid computes prediction_estimate_function() and calc_p_local() in long
+double, and this module does the same with numpy.longdouble.  On x86-64 Linux
+that is the same 80-bit type, and the result is bit-exact.  On Windows
+numpy.longdouble is a double, and P_local can then differ in about the tenth
+decimal when it decides the result.
 
-P_LOCAL IS COMPUTED IN LONG DOUBLE
-
-utils.h prediction_estimate_function() iterates in long double and
-calc_p_local() runs a bisection on the logarithm with its own stopping rule.
-Both are ported below with numpy.longdouble.  On x86-64 Linux that is the same
-80-bit type, and the result is bit-exact.  On Windows numpy.longdouble is a
-plain double, and P_local - only when it decides the result - can then differ
-in about the tenth decimal.
-
-COMPRESSION (6.3.4)
-
-compression_test.h is ported line for line: b = 6, d = 1000, Kahan sums,
-sigma-hat = 0.5907 * sqrt(...), the long double G() with its underflow cut,
-and the same bisection with its invariants.  The long double terms of G()
-are built as numpy arrays (cumprod keeps the order of the multiplications),
-so like P_local the result is bit-exact only where numpy.longdouble is the
-80-bit type.  The project had no Compression estimator before; it is the
-minimum estimator on six of the ten sets above, so a minimum taken without
-it is only an upper bound.
+The Compression estimator (6.3.4) follows compression_test.h line by line:
+b = 6, d = 1000, Kahan sums, sigma = 0.5907 sqrt(...), the long double G()
+with its underflow cut, and the same bisection.  Like P_local, it is
+bit-exact only where numpy.longdouble is the 80-bit type.
 """
 import contextlib
 import math
@@ -224,7 +192,7 @@ def _score_from_correct(correct, k):
 
 @contextlib.contextmanager
 def _reference_numerics():
-    """Run the project's own estimators with the reference's Z and P_local."""
+    """Run the estimators of sp80090b.py with the Z and the P_local of ea_non_iid."""
     saved = (S.Z, X.Z, A._score, A._score_counts)
     S.Z = ZALPHA
     X.Z = ZALPHA
@@ -288,13 +256,11 @@ def markov(b):
 
 
 def t_tuple_lrs(b):
-    """6.3.5 and 6.3.6 through suffix_est.py, with the reference's Z.
+    """6.3.5 and 6.3.6 through suffix_est.py, with the Z of ea_non_iid.
 
-    One suffix array and one pass over the LCP intervals give the tuple
-    counts for every length (suffix_est.tuple_tables).  Until 2026-11-16 the
-    counts were found by a scan of the LCP array per length, O(n * t): a
-    near-periodic stream (zero_entropy_psgrid, t = 916 224) or oversampled raw
-    bits did not finish.
+    One suffix array and one pass over its LCP intervals give the tuple counts
+    for every length (suffix_est.tuple_tables), so near-periodic data with very
+    long repeated tuples are handled in O(n) after the suffix array.
     """
     b = np.asarray(b, dtype=np.uint8)
     with _reference_numerics():
@@ -414,10 +380,10 @@ def _kahan(values, s=0.0, c=0.0):
 def _G(z, d, num_blocks):
     """compression_test.h G().
 
-    The long double parts - B_i = (1 - z)^(i-1) by repeated multiplication,
-    a_i = log2l(i) * B_i and (num_blocks - i) * a_i - are formed as numpy
-    long double arrays: cumprod multiplies in the same order as the loop.
-    Only the Kahan sums, which are sequential, run element by element.
+    The long double terms B_i = (1 - z)^(i-1), a_i = log2l(i) * B_i and
+    (num_blocks - i) * a_i are formed as numpy long double arrays, since cumprod
+    multiplies in the same order as the loop.  Only the Kahan sums, which are
+    sequential, run element by element.
     """
     LD = np.longdouble
     v = num_blocks - d

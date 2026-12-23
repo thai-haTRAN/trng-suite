@@ -1,43 +1,32 @@
 #!/usr/bin/env python3
 """sp90b_health.py - exact false-alarm and detection probabilities of the two
-approved continuous health tests of SP 800-90B (sec. 4.4).
+continuous health tests of SP 800-90B (sec. 4.4).
 
-WHY
+AIS 31 par. 1301 asks for the failure probabilities of an online test for the
+parameters in A_real and A_bad.  SP 800-90B specifies the Repetition Count
+Test (RCT) and the Adaptive Proportion Test (APT) with a false-positive
+target alpha, and sec. 4.5 gives two detection criteria for tests defined by
+the developer.  This module computes what RCT and APT achieve, so that they
+can be compared with the AIS 31 scheme in ais31_online.py.
 
-AIS 31 par. 1301 asks for the failure probabilities of an online test on the
-good parameters (A_real) and on the bad ones (A_bad).  SP 800-90B gives the
-Repetition Count Test (RCT) and the Adaptive Proportion Test (APT) with a
-false-positive target alpha per sample or per window, and in sec. 4.5 two
-detection criteria that a developer-defined replacement must meet.  This
-module computes, exactly, what RCT and APT themselves achieve, so that both
-families of online tests in the combined suite (AIS 31 sec. 5.5 in
-ais31_online.py, SP 800-90B sec. 4.4 here) are judged by the same yardstick.
+Two source models are supported.  The 'iid' model has independent symbols,
+with the distribution given as classes (probability, number of symbols), for
+example one symbol with P* and K-1 symbols sharing 1-P*.  The 'markov2' model
+is a binary Markov chain with P(1|0) = a and P(0|1) = b.
 
-MODELS
+    rct_cutoff, apt_cutoff    the formulas of 4.4.1 and 4.4.2
+    rct_alarm_within(n)       P(RCT alarm within n samples), from a Markov
+                              chain on (symbol class, run length)
+    rct_mean_time             expected number of samples until the first alarm
+    apt_window_alarm          P(alarm in one window), summed over the class of
+                              the first sample
+    apt_alarm_within(n)       1 - (1 - P_window)^(n // W), disjoint windows
+    *_markov2                 the same for the binary Markov source, by
+                              dynamic programming over (bit, count)
 
-    iid      a source whose symbols are independent; the distribution is
-             given as classes (probability, number of symbols with it), e.g.
-             one symbol with P* and K-1 symbols sharing 1-P*.
-    markov2  a binary Markov chain with P(1|0) = a, P(0|1) = b.
-
-WHAT IS EXACT
-
-    rct_cutoff, apt_cutoff         the formulas of 4.4.1 and 4.4.2
-    rct_alarm_within(n)            P(RCT alarm within n samples): Markov chain
-                                   on (symbol class, run length), matrix power
-    rct_mean_time                  expected samples until the first alarm
-    apt_window_alarm               P(alarm in one window): sum over the first
-                                   sample's class of 1 - Binom(W-1, p).cdf(C-2)
-    apt_alarm_within(n)            1 - (1 - P_window)^(n // W), disjoint windows
-    *_markov2                      the same for the binary Markov source, by
-                                   dynamic programming over (bit, count)
-
-NOTE ON THE APT CUTOFF
-
-4.4.2 computes C from Binom(W, 2^-H) ("=1+CRITBINOM(W, power(2,-H), 1-alpha)")
-while the test itself counts B = 1 + (matches among the next W-1 samples).
-The false-alarm probability per window is therefore not alpha; it is
-reported by apt_window_alarm.
+Sec. 4.4.2 derives the cutoff C from Binom(W, 2^-H), while the test counts
+B = 1 + (matches among the next W-1 samples).  The false-alarm probability
+per window is therefore not exactly alpha, and apt_window_alarm reports it.
 """
 import math
 
@@ -116,12 +105,9 @@ def rct_mean_time(classes, C):
 
         E[T] = 1 / sum_i p_i^C (1 - p_i) / (1 - p_i^C).
 
-    Until 2026-11-16 this solved (I - Q) t = 1 on the transient chain of
-    _rct_matrix.  That system is ill-conditioned once E[T] passes about 1e7:
-    for 16 symbols and C = 9 it gave 4 581 298 466.07 against the exact
-    (16^9 - 1)/15 = 4 581 298 449, and for C in the hundreds (claimed H of
-    0.02 to 0.05 on raw bits) it returned negative times.  The two agree to
-    1e-9 below 1e7 (_rct_mean_time_matrix keeps the old route).
+    The closed form is used because solving (I - Q) t = 1 on the chain of
+    _rct_matrix is ill-conditioned once E[T] exceeds about 1e7.
+    _rct_mean_time_matrix keeps that route, and the two agree to 1e-9 below 1e7.
     """
     s = 0.0
     for p, m in classes:

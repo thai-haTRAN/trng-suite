@@ -1,50 +1,43 @@
 #!/usr/bin/env python3
-"""sp80022_fix.py - SP800-22 p-values with the constants computed exactly.
+"""sp80022_fix.py - SP 800-22 p-values with exact constants.
 
-THE THREE COLUMNS
+The suite reports two columns for SP 800-22:
 
-    ref   sp80022_ref.py   what NIST STS 2.1.2 prints, bit for bit
-    fix   this file        what the test should report when every constant
-                           is the exact value of the formula the publication
-                           gives, and igamc is accurate to the last bit
-    now   sp80022.py       what the project's code reports today
+    ref   sp80022_ref.py   the p-values of NIST STS 2.1.2, bit for bit
+    fix   this module      the same tests with every constant computed
+                           exactly from the formula in the publication, and
+                           an accurate incomplete gamma function
 
-'fix' changes only the constants and the incomplete gamma function.  The
-counting of each test (blocks, runs, ranks, templates, excursions) is the same
-code as 'ref' and 'now', so a difference between the columns is caused by the
-constants alone.
+Only the constants and igamc differ.  The counting code (blocks, runs, ranks,
+templates, excursions) is shared with sp80022_ref.py and sp80022.py, so a
+difference between the columns is caused by the constants alone.
 
-WHAT IS CHANGED, AND THE SOURCE FOR EACH CHANGE
+Riesinger and Fuss (IACR ePrint 2025/856) list the constants that the
+publication or STS rounds or gets wrong.  This module replaces each of them:
 
-Riesinger and Fuss, "Testing the Tests", IACR ePrint 2025/856
-list the places where the publication (NIST SP 800-22 Rev. 1a) or the STS code
-uses a rounded or wrong constant.  'fix' replaces each one by the exact value
-of the formula in the publication:
+    Longest run     The publication and STS give pi to 4 decimals for
+                    M = 10^4.  Here P(longest run <= k in M bits) is counted
+                    exactly, in integers, from the recurrence for strings
+                    without a run of k+1 ones.
+    Matrix rank     The publication gives 0.2888, 0.5776 and 0.1336, and STS
+                    evaluates the product formula in double precision.  Here
+                    the same formula is evaluated in exact fractions.
+    Overlapping     STS replaces the six values of the publication by the
+    template        Poisson approximation (lines 40-44).  Here the exact
+                    distribution of the number of overlapping occurrences of
+                    1^9 in a 1032-bit block is computed by dynamic programming
+                    over (trailing ones, count).
+    Linear          STS line 13 uses pi[0] = 0.01047.  Here the exact values
+    complexity      1/96, 1/32, 1/8, 1/2, 1/4, 1/16, 1/48 are used.
+    Random          The publication gives 4 decimals and STS 10.  Here the
+    excursions      formulas of the publication, pi_0 = 1 - 1/(2|x|) and so
+                    on, are evaluated exactly.
+    igamc           scipy.special.gammaincc (about 1e-16 relative) in place
+                    of cephes_igamc (about 1e-12, see cephes_ref.py).
 
-    Longest run    publication 3-4 and STS: pi to 4 decimals for M = 10^4.
-                   Here: P(longest run <= k in M bits) counted exactly, with
-                   integers, from the recurrence for strings without a run of
-                   k+1 ones.  (ePrint 2025/856 sec. 2.1 says "4 decimals";
-                   the table is in fact further off, see below.)
-    Matrix rank    publication 3-5: 0.2888 / 0.5776 / 0.1336.  STS computes
-                   the product formula of 3-5 in double.  Here: the same
-                   formula in exact fractions.  (sec. 2.2)
-    Overlapping    publication 3-12: six values from Hamano and Kaneko, to 6
-    template       digits; STS overwrites them with the old Poisson
-                   approximation (lines 40-44, the bug of sec. 3.1).  Here:
-                   the exact distribution of the number of overlapping
-                   occurrences of 1^9 in a 1032-bit block, by dynamic
-                   programming over (trailing ones, count) with integers.
-    Linear         publication: 0.010417 ... 0.020833; STS line 13: 0.01047.
-    complexity     Here: 1/96, 1/32, 1/8, 1/2, 1/4, 1/16, 1/48 (sec. 2.6, 3.2).
-    Random         publication 3-24: 4 decimals; STS: 10 decimals.  Here: the
-    excursions     formulas of 3-23, pi_0 = 1 - 1/(2|x|) and so on, exactly.
-    igamc          STS cephes_igamc: ~1e-12 relative (cephes_ref.py).  Here:
-                   scipy.special.gammaincc, ~1e-16.
+The longest-run table for M = 10^4 is not a rounding of the exact values:
 
-FINDING: THE M = 10^4 LONGEST-RUN TABLE IS NOT A ROUNDING OF THE EXACT VALUES
-
-    class        printed   exact (this file)
+    class        printed   exact
     nu <= 10     0.0882    0.0866
     nu = 11      0.2092    0.2082
     nu = 12      0.2483    0.2484
@@ -53,25 +46,21 @@ FINDING: THE M = 10^4 LONGEST-RUN TABLE IS NOT A ROUNDING OF THE EXACT VALUES
     nu = 15      0.0675    0.0680
     nu >= 16     0.0727    0.0734
 
-The exact values are confirmed three ways: the run recurrence, an integer
-transfer-matrix power (both exact fractions, equal at M = 10^4), and the
-publication's own formula (3) on page 3-3, which agrees with both at M = 128,
-512 and 1000 (at 10^4 it is too slow to evaluate in exact integers).  The M = 8
-table is exact to 4 decimals and the M = 128 table is within one unit of the
-4th decimal.  The M = 512 and M = 1000 tables, which STS does not use, are off
-by up to 1.3e-2; at M = 512 the last two entries are those of M = 128.
-On 4000 PCG64 sequences the pooled class counts of
-400 000 blocks reject the printed table (chi^2 p = 2.8e-3) and accept the exact
-one (p = 0.15).  None of the papers we reviewed reports this:
-ePrint 2025/856 attributes the problem to the number of decimals only, and
-TIFS 2023 (Error Analysis of NIST SP 800-22) treats these probabilities as exact.
+The exact values agree with an integer transfer-matrix power and, for
+M = 128, 512 and 1000, with formula (3) on page 3-3 of the publication.  The
+tables for M = 8 and M = 128 are within one unit of the fourth decimal.  The
+tables for M = 512 and M = 1000, which STS does not use, differ by up to
+1.3e-2, and the last two entries for M = 512 are those of M = 128.  Pooled
+over 4000 PCG64 sequences, the class counts of 400 000 blocks reject the
+printed M = 10^4 table (chi-square p = 2.8e-3) and accept the exact one
+(p = 0.15).
 
-check_constants() verifies every exact table against an independent route
-(exhaustive enumeration for small sizes) and against the rounded values the
-publication prints; run this file to see it.
+check_constants() checks every exact table against exhaustive enumeration at
+a small size and against the rounded values printed in the publication.  Run
+this file to print the checks.
 
-DEFAULT PARAMETERS ARE THE REFERENCE'S (Block frequency M = 128), as in
-sp80022_ref.py, so that the three columns differ only in the constants.
+The default parameters are those of STS (Block frequency M = 128), as in
+sp80022_ref.py.
 """
 import contextlib
 import itertools
@@ -263,17 +252,16 @@ def check_constants(verbose=True):
         rec(what, d <= 0.5 * 10 ** -digits + 1e-15,
             'max |exact - printed| = %.1e (printed to %d decimals)' % (d, digits))
 
-    # The publication's M = 10^4 table is NOT the rounded exact value: it is
-    # off by 1.6e-3 (pi_0 = 0.0882 printed, 0.08663 exact).  Reported, and
-    # checked to stay that way, rather than counted as a failure of this file.
+    # The printed M = 10^4 table differs from the exact values by up to 1.6e-3
+    # (pi_0 = 0.0882 printed, 0.08663 exact).  The check records the difference
+    # and does not count it as a failure.
     pub_lr = [0.0882, 0.2092, 0.2483, 0.1933, 0.1208, 0.0675, 0.0727]
     d = max(abs(a - b) for a, b in zip(PI_LONGEST, pub_lr))
     rec('longest run vs publication 3-4 (M=10^4)', d > 1e-3,
         'FINDING: printed table off by %.1e, more than 4-decimal rounding' % d)
     rounded('longest run vs publication 3-4 (M=8)', _f(longest_run_probabilities(8, 1, 3)),
             [0.2148, 0.3672, 0.2305, 0.1875], 4)
-    # M = 128: pi_2 = 0.249364 exact, printed 0.2493 - one unit off in the
-    # last decimal, i.e. truncated rather than rounded.
+    # M = 128: pi_2 = 0.249364 exact, 0.2493 printed (truncated, not rounded).
     e128 = _f(longest_run_probabilities(128, 4, 5))
     d = max(abs(a - b) for a, b in zip(e128, [0.1174, 0.2430, 0.2493, 0.1752, 0.1027, 0.1124]))
     rec('longest run vs publication 3-4 (M=128)', d <= 1e-4,

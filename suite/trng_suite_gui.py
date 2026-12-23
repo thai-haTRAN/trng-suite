@@ -67,7 +67,7 @@ TIPS = {
 }
 
 HELP = '''\
-TRNG-SUITE %(version)s
+trng-suite %(version)s
 Unified test suite for NIST SP 800-22, NIST SP 800-90B and BSI AIS 31
 
 Authors      %(authors)s
@@ -79,7 +79,7 @@ Reference    T.-H. Tran and K.-H. Pham, "Unifying the NIST SP 800-22,
              SP 800-90B, and BSI AIS 31 Test Suites: Practical
              Considerations for the Original Tools", submitted.
 
-1. DATA FILE AND FORMAT
+1. Data file and format
 
 The format must match the way the file was written. A wrong choice still
 gives results, but they describe different bits, so check it first.
@@ -97,7 +97,7 @@ gives results, but they describe different bits, so check it first.
                       then estimates the entropy per sample, and the other
                       tests use the W bits of each sample, MSB first.
 
-2. TEST SUITES AND THE DATA THEY NEED
+2. Test suites and the data they need
 
   NIST SP 800-22      15 statistical tests on sequences of 10^6 bits.
                       "SP 800-22 sequences" sets how many consecutive
@@ -114,7 +114,7 @@ gives results, but they describe different bits, so check it first.
 A suite is skipped, with the reason in the Verdict column, when the file is
 too short for it.
 
-3. READING THE SUMMARY
+3. Reading the summary
 
   Pass / Fail         The test accepted or rejected the data at the level
                       of the standard (alpha = 0.01 for SP 800-22).
@@ -136,14 +136,14 @@ too short for it.
 With one sequence, about 1 test in 100 fails SP 800-22 for an ideal source.
 A single failure is therefore not by itself evidence of a defect.
 
-4. PLOTS
+4. Plots
 
   Left                The smallest p-value of each SP 800-22 test, for both
                       ref and fix. Points left of the dashed line at 0.01
                       are failures.
   Right               The SP 800-90B estimates. The dashed line is H_min.
 
-5. NOTE
+5. Note
 
 Passing these tests is a sanity check, not evidence of entropy (AIS 31 par.
 889, 906; SP 800-90B 4.1). The entropy claim of a physical TRNG rests on its

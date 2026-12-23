@@ -24,7 +24,7 @@ if errorlevel 1 (
     --hidden-import trng_suite --hidden-import trng_suite_view ^
     --hidden-import sp80022 --hidden-import sp80022_ref --hidden-import sp80022_fix --hidden-import cephes_ref ^
     --hidden-import sp80090b --hidden-import sp80090b_ref --hidden-import sp80090b_nb --hidden-import sp80090b_iid ^
-    --hidden-import sp90b_health --hidden-import sp90b_predictors --hidden-import suffix_est ^
+    --hidden-import sp90b_health --hidden-import suffix_est ^
     --hidden-import ais31_v3 --hidden-import ais31_online ^
     --exclude-module numba --exclude-module llvmlite ^
     --exclude-module matplotlib.tests --exclude-module PyQt5 --exclude-module PyQt6 --exclude-module PySide6 ^

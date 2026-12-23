@@ -1,38 +1,23 @@
 #!/usr/bin/env python3
-"""
-NIST SP800-90B min-entropy estimation - the non-IID track, on a byte stream.
+"""SP 800-90B min-entropy estimators of the non-IID track, on a byte stream.
 
-Implemented, all from section 6.3 of the publication:
+Implemented from section 6.3 of SP 800-90B:
 
-  6.3.1  Most Common Value          bytes and bits
-  6.3.2  Collision                  bits (the estimator is defined for binary)
-  6.3.3  Markov                     bits
-  6.3.5  t-Tuple                    bytes
-  6.3.6  Longest Repeated Substring bytes
+  6.3.1  Most Common Value           bytes and bits
+  6.3.2  Collision                   bits
+  6.3.3  Markov                      bits
+  6.3.5  t-Tuple                     bytes
+  6.3.6  Longest Repeated Substring  bytes
 
-The t-Tuple and LRS here cap the tuple length at 63, because they pack each
-tuple into an int64.  For BINARY data that cap bites hard - the NIST reference
-tool finds t = 273 on this project's captures - so use suffix_est.py instead,
-which has no cap and agrees with the reference to five decimals.  What is left
-here is correct for byte-wide data, where t stays small.
+t_tuple() and lrs() pack each tuple into an int64, which limits the tuple
+length to 63 symbols.  That is enough for bytes, but not for binary data,
+where ea_non_iid can find t in the hundreds.  Use suffix_est.py for binary
+data.  The complete set of ten estimators, bit-exact with ea_non_iid, is in
+sp80090b_ref.py, which reuses the functions of this module.
 
-NOT implemented here: 6.3.4 Compression, and the four predictors of
-6.3.7-6.3.10 (MultiMCW, Lag, MultiMMC, LZ78Y) which live in
-sp90b_predictors.py and ais31_v3.py.  assess_nine() in sp90b_predictors.py
-is the entry point that puts nine of the ten together.  That is stated rather than hidden, and it
-does not affect the conclusion drawn here, for a reason worth putting on a
-slide: **SP800-90B contains no test of linear structure anywhere.**  Every one
-of its estimators is a frequency, a Markov chain, a tuple count or a dictionary
-predictor.  A maximum-length LFSR has uniform statistics of every order that
-these estimators can reach - its next byte is a linear function of the previous
-four, which as a Markov model would need 256^4 states - so no estimator in the
-standard can see it.  The linear complexity and binary matrix rank tests of
-SP800-22 are the only ones in any of the three suites that can, and they are
-not part of SP800-90B.
-
-The IID track is also reported: chi-square independence and goodness of fit.
-
-Self-tests on os.urandom, which must return close to 8 bits per byte.
+The chi-square tests of the IID track (5.2.1, 5.2.2) are also included.  Run
+as a script, the module tests itself on os.urandom, which must give close to
+8 bits per byte.
 """
 import numpy as np
 from scipy.stats import chi2 as chi2dist
@@ -119,20 +104,11 @@ def _tuple_codes(x, t, alphabet):
 def t_tuple(x, alphabet, tmax=None, thresh=35):
     """6.3.5.  Returns (h, t), or (None, t) if the search did not converge.
 
-    THE SEARCH MUST REACH A t WHERE THE MOST COMMON TUPLE OCCURS FEWER THAN
-    `thresh` TIMES.  Stopping early because a cap was hit does not give a
-    larger t with a smaller p - it gives the answer for a SHORTER tuple, which
-    is a HIGHER min-entropy, i.e. an over-estimate that looks like a result.
-
-    This had tmax = 8.  On this project's raw captures the NIST reference tool
-    finds t = 273, and at t = 8 this function returned 0.33146 where the
-    reference returns 0.02401 on the same 80,000-bit block - fourteen times
-    too high, silently.  Found 21/10/2026 by comparing against the reference
-    block by block.
-
-    _tuple_codes packs the tuple into an int64, so for a binary alphabet t
-    cannot exceed 63 without overflowing.  When the search is still above
-    `thresh` at that point the honest answer is None, not the value at 63.
+    The search must reach a length t at which the most common tuple occurs fewer
+    than `thresh` times.  A search stopped earlier returns the estimate for a
+    shorter tuple, which is too high.  Tuples are packed into an int64, so for
+    binary data t cannot exceed 63.  If the search has not converged by then,
+    the result is None.
     """
     n = len(x)
     if tmax is None:
@@ -161,11 +137,8 @@ def t_tuple(x, alphabet, tmax=None, thresh=35):
 def lrs(x, alphabet, u_start, vmax=None):
     """6.3.6.  Returns (h, v), or (None, v) if the search did not converge.
 
-    Same failure as t_tuple above: the loop must end because no tuple of that
-    length repeats, not because a cap was hit.  vmax was 32 while u_start is
-    t + 1 and t reaches the hundreds on this source, so the loop frequently
-    did not run at all, or ran over a few lengths and reported the result for
-    those - again an over-estimate that looks like a result.
+    As in t_tuple, the search must end because no tuple of length v repeats,
+    not because a length limit was reached.
     """
     n = len(x)
     if vmax is None:
@@ -241,34 +214,10 @@ def assess(name, data, nbytes=1000000, quiet=False):
     if not quiet:
         for k, v in res.items():
             print("    %-24s %s" % (k, "n/a" if v is None else "%.4f" % v))
-        # [FIX 44] SAY HOW MANY OF THE TEN, AND REFUSE TO CALL IT THE ANSWER.
-        #
-        # This file implements FIVE of the ten estimators SP800-90B requires for
-        # a non-IID source: MCV, Collision, Markov, t-Tuple, LRS.  Missing are
-        # MultiMMC, LZ78Y, Lag, Compression and MMC.  The line below used to
-        # read "--> min-entropy", which is what a complete assessment would
-        # print, and every h_in figure in this project came through it.
-        #
-        # On 17/10/2026 the project's own MultiMMC - in ais31_v3.py, already
-        # cross-checked bit-exactly against the NIST reference - was run on the
-        # same raw captures and returned 0.02666 bit/sample against this file's
-        # 0.31257.  Twelve times lower, and it moved h_in at ACC=512 from
-        # 117.1 bit to 13.7 bit, i.e. from clearing the 32-bit threshold by 4x
-        # to failing it.  See Docs/H_MIN_SAI_2026-10-17.md.
-        #
-        # A minimum over a subset is an UPPER BOUND on the true min-entropy, and
-        # must be labelled as one.
+        # Five of the ten estimators of 6.3, so the minimum is an upper bound.
         print("    %-24s %.4f bits per byte" % ("min over 5 of 10", hmin))
-        print()
-        print("    THIS IS NOT AN SP800-90B MIN-ENTROPY ESTIMATE.")
-        print("    Five estimators implemented here: MCV, Collision, Markov,")
-        print("    t-Tuple, LRS.  Five missing: MultiMMC, LZ78Y, Lag,")
-        print("    Compression, MMC.  A minimum over a subset is an UPPER")
-        print("    BOUND; the real figure can only be lower.")
-        print("    MultiMMC on this project's raw captures is 5-12x lower than")
-        print("    the five above and is the binding estimator.  Run")
-        print("    ais31_v3.t3_multimmc() and t4_lz78y() as well, and the NIST")
-        print("    reference tool before quoting anything.")
+        print("    Upper bound from five of the ten estimators of 6.3.")
+        print("    sp80090b_ref.assess() runs all ten.")
         print("    %-24s independence p = %.3g, goodness of fit p = %.3g"
               % ("IID chi-square", ind, gof))
     return hmin, res

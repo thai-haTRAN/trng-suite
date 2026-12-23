@@ -57,7 +57,7 @@ def _g(x, nd=4):
 
 # ------------------------------------------------------------------ tables
 def summary_rows(rep):
-    """Rows (part, item, value, rule, verdict) in the order of THU_TU."""
+    """Rows (part, item, value, rule, verdict) in the order of PART_ORDER."""
     t = _t()
     rows = []
     add = lambda p, i, v, r, k: rows.append((t['part.' + p], i, v, r, k))

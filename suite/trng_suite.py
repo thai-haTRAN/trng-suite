@@ -12,7 +12,7 @@
     python trng_suite.py data.bin --sample-bits 4 --restart rows.bin --cond 512,256,256
                                                         restart tests, then a vetted conditioner
 
-WHAT EACH PART REPORTS
+Parts:
 
   22     SP 800-22r1a, 15 tests, 161 p-values per sequence of --n bits
          (default 10^6), on up to --max-seq sequences.  Two columns:
@@ -63,8 +63,8 @@ WHAT EACH PART REPORTS
          source with the measured bit frequency and with the claim, computed
          exactly by sp90b_health.py and ais31_online.py.
 
-What the report cannot say (AIS 31 par. 889, 906; SP 800-90B 4.1): passing
-any of this is a sanity check, not evidence of entropy.  The entropy claim of
+Passing these tests is a sanity check, not evidence of entropy (AIS 31
+par. 889, 906, SP 800-90B 4.1).  The entropy claim of
 a PTRNG rests on its stochastic model; the online-test part only shows what
 the tests would do on this data.
 """

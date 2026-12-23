@@ -1,37 +1,25 @@
 #!/usr/bin/env python3
-"""Exact 6.3.5 t-Tuple and 6.3.6 LRS, via a suffix array.
+"""Exact t-Tuple (6.3.5) and LRS (6.3.6) estimators using a suffix array.
 
-WHY THIS FILE EXISTS
+Packing tuples into machine integers, as sp80090b.py does, limits the tuple
+length to 63 bits.  On oversampled raw bits ea_non_iid finds t in the
+hundreds, and a search stopped at a shorter length returns a higher
+min-entropy than the reference.  A suffix array has no such limit:
 
-sp80090b.py computed both by packing every i-tuple into an int64 and counting
-unique values.  That caps i at 63 for a binary alphabet, and it had much
-tighter caps than that - tmax = 8 and vmax = 32.  On this project's captures
-the NIST reference tool finds t = 273, so the search was stopping two orders
-of magnitude early and returning the answer for a SHORT tuple, which is a
-HIGHER min-entropy.  On one 80,000-bit block it returned 0.33146 where the
-reference returns 0.02401: fourteen times too high, with no warning.
+* the suffixes that share an i-symbol prefix form the maximal runs of the LCP
+  array whose values are all >= i;
+* the count of the most common i-tuple is the size of the largest such run;
+* the collision sum needed by 6.3.6 is the sum of C(c, 2) over the runs.
 
-A suffix array removes the cap entirely.  For every tuple length i:
+Only suffixes of length at least i are i-tuples.  Removing a shorter suffix
+from the middle of a run does not split the run, because the LCP of its two
+neighbours is the minimum over the span, which is still >= i.  The runs are
+therefore found once, and only their members are filtered.
 
-  * the suffixes sharing an i-symbol prefix are exactly the maximal runs of
-    the LCP array whose values are all >= i;
-  * so the count of the most common i-tuple is the largest such run, plus one;
-  * and the collision sum that 6.3.6 needs is the sum of C(c, 2) over the runs.
+    python suffix_est.py --check RESULTS.csv DATA_DIR
 
-Both come from one pass per i over an array that is already built, so the
-search can run to the longest repeated substring without the cost exploding.
-
-SUFFIXES SHORTER THAN i DO NOT COUNT.  There are n - i + 1 tuples of length i,
-starting at 0 .. n - i; a suffix starting later is shorter than i and is not
-an i-tuple.  Dropping one out of the middle of a run does not split the run,
-because the LCP of the two suffixes either side is the minimum over the span
-and that minimum is still >= i.  So the runs are found once over everything
-and only the members are filtered.
-
-VALIDATION
-    python suffix_est.py --check <nist90b.csv> <Data dir>
-compares both estimators against the reference tool's own figures, block by
-block, and prints the worst disagreement.
+compares both estimators, block by block, with ea_non_iid results listed in a
+CSV file and prints the largest differences.
 """
 import os
 import sys
@@ -133,8 +121,8 @@ def tuple_tables(x):
 
     A class at length i + 1 lies inside a class at length i, so Q[i] is the
     largest interval with ell >= i.  S comes from a difference array over
-    (parent, ell].  O(n) after the suffix array; the per-i scan of
-    _classes was O(n * vmax), hours on oversampled raw bits.
+    (parent, ell].  The cost is O(n) after the suffix array, against
+    O(n * vmax) for the per-length scan of _classes.
     """
     x = np.asarray(x)
     sa = suffix_array(x)
@@ -286,9 +274,7 @@ def _check(csv_path, data_dir, blk=80000, limit=None):
             if mine is None:
                 worst.append((9.99, name, r["capture"], i, -1.0, ref))
             elif abs(ref) < 1e-9:
-                # The rings-off capture scores zero, so a relative difference
-                # is undefined.  Compare absolutely instead of dividing and
-                # getting a nan that sorts as "not the worst".
+                # A reference value of zero has no relative difference: compare absolutely.
                 worst.append((abs(mine - ref), name, r["capture"], i,
                               mine, ref))
             else:

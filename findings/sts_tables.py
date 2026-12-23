@@ -1,10 +1,14 @@
-"""Effect of the STS class probabilities on SP 800-22 verdicts for an ideal source.
-Class counts of an ideal source are Multinomial(N, pi_exact) (blocks are disjoint).
-For each table (STS / exact) we estimate by Monte Carlo
+"""Effect of the STS class probabilities on the SP 800-22 verdicts for an ideal source.
+
+The class counts of an ideal source are Multinomial(N, pi_exact), since the
+blocks are disjoint.  For each table (STS and exact) the script estimates by
+Monte Carlo
   r   = P(p < 0.01) for one sequence of 10^6 bits,
   q_k = P(p in bin k), k = 0..9 (second-level histogram),
-then evaluate the two second-level rules of SP 800-22 at m = 1000 sequences:
-  proportion rule (exact binomial) and uniformity rule (chi2 on 10 bins, fail if P_T < 1e-4, MC)."""
+and evaluates the two second-level rules of SP 800-22 at m = 1000 sequences:
+the proportion rule (exact binomial) and the uniformity rule (chi-square on
+10 bins, fail if P_T < 1e-4, Monte Carlo).
+"""
 import sys, json, math, numpy as np
 from scipy.special import gammaincc
 from scipy.stats import binom

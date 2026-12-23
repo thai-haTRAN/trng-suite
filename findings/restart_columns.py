@@ -1,5 +1,5 @@
 """Restart test with dependent columns (paper Sec. 5.1): run the IID track of the
-suite's restart port with the permutation test on the TRUE column dataset
+suite's restart port with the permutation test on the actual column dataset
 (column_perm='columns'), instead of the row data that ea_restart v1.1.8 uses.
 
     python findings/colsource.py 0.05 col_0.05.bin

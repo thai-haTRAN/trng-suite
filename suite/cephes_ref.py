@@ -1,41 +1,25 @@
 #!/usr/bin/env python3
-"""cephes_ref.py - the incomplete gamma function of NIST STS 2.1.2, line for line.
+"""cephes_ref.py - incomplete gamma function of NIST STS 2.1.2, ported line by line.
 
-WHY THIS FILE EXISTS
+Every chi-square test in STS 2.1.2 ends in cephes_igamc() from src/cephes.c.
+scipy.special.gammaincc() returns a slightly different double, so
+sp80022_ref.py uses this port to reproduce the p-values of STS exactly.
 
-sp80022_ref.py has to reproduce the p-values of the NIST reference C code
-(sts-2.1.2/src/*.c), not merely agree with them to "a few decimals".  Every
-chi-square test in that code ends in cephes_igamc() from src/cephes.c, and
-scipy.special.gammaincc() does not return the same double:
+cephes_igamc() is the less accurate of the two.  Its prefactor
+ax = a*log(x) - x - lgam(a) subtracts terms of order a*log(a) to obtain a
+result of order one, so the relative error of exp(ax) grows with a.  For
+Block frequency with n = 10^6 and M = 128 (a = 3906), the error against a
+50-digit reference is 1.6e-12 to 5.8e-12, against at most 1.5e-16 for scipy.
+The tests with a large first argument are affected: Block frequency
+(a = N/2), Serial (a = 2^(m-2)) and Approximate entropy (a = 2^(m-1)).
+Tests with a <= 5 agree with scipy to 1e-16.
 
-    Block frequency, n = 10^6, M = 128  (a = 3906):
-        |scipy - STS|           2e-13 .. 3e-12   on the five STS sample files
-        |this file - STS|       0                on all five
-    against mpmath at 50 digits:
-        cephes_igamc            1.6e-12 .. 5.8e-12  relative error
-        scipy gammaincc         <= 1.5e-16
+The 'ref' branch calls igamc() below and the 'fix' branch (sp80022_fix.py)
+keeps scipy.
 
-So the reference is the LESS accurate of the two, and the cause is not the
-loop tolerance (igamc iterates to MACHEP = 2^-53; rel_error = 1e-12 in
-cephes.c belongs to erf/erfc).  It is the prefactor
-
-    ax = a*log(x) - x - lgam(a)
-
-which subtracts numbers of order a*log(a) ~ 3e4 to get an O(1) result, losing
-about 3e4 * 1.1e-16 ~ 3e-12 of relative accuracy in exp(ax).  It grows with a,
-so the tests with a large first argument are the ones that show it:
-Block frequency (a = N/2), Serial (a = 2^(m-2)), Approximate entropy
-(a = 2^(m-1)).  Tests with a <= 5 agree with scipy to 1e-16.
-
-THE 'ref' AND 'fix' BRANCHES
-
-'ref' calls igamc() below, so its p-values are the reference's, bit for bit.
-'fix' keeps scipy.  Neither is changed to look like the other.
-
-Python floats are IEEE doubles and every operation below is the same
-operation, in the same order, as the C.  math.log/exp/sin come from the C
-library of the platform: on glibc they are the ones STS links against.  On
-another C runtime the last bit of log() may differ.
+Every operation follows the C code in the same order.  math.log, math.exp and
+math.sin come from the C library of the platform, the same as STS uses on
+glibc.  With another C library the last bit of log() may differ.
 """
 import math
 import struct

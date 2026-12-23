@@ -1,59 +1,43 @@
 #!/usr/bin/env python3
-"""sp80022_ref.py - SP800-22 p-values exactly as NIST STS 2.1.2 computes them.
+"""sp80022_ref.py - SP 800-22 p-values exactly as NIST STS 2.1.2 computes them.
 
-WHY THIS FILE EXISTS
+The reference is the C code of STS 2.1.2 (sts-2_1_2.zip from NIST), read
+together with NIST SP 800-22 Rev. 1a.  sp80022.py follows the publication and
+differs from the C code in the tests below.  This module follows the C code.
+The table gives the largest |p - p_STS| over the five STS sample files
+(data.pi, data.e, data.sqrt2, data.sqrt3, data.sha1, 10^6 bits each):
 
-A unified test suite is only believable if, before it reports anything new, it
-reproduces the reference implementation everybody else uses.  The reference for
-SP800-22 is the C code of STS 2.1.2 (sts-2_1_2.zip from NIST), read together
-with the publication, NIST SP 800-22 Rev. 1a.
-
-sp80022.py was written from the PUBLICATION.  Run on the five STS sample files
-(data.pi, data.e, data.sqrt2, data.sqrt3, data.sha1, 10^6 bits each) it
-disagrees with the C code in four tests by more than rounding, and in three
-more by ~1e-12.  Measured 2026-11-06, max |p_py - p_STS| over the five files:
-
-    test                    sp80022.py   this file   cause
-    Binary matrix rank      1.8e-3       0           publication gives 0.2888 /
-                                                     0.5776 / 0.1336; rank.c
-                                                     lines 27-39 computes them
-    Overlapping template    9.0e-2       0           publication sec.3.8 table;
-                                                     the C recomputes pi with
+    test                  sp80022.py   this module   cause
+    Binary matrix rank    1.8e-3       0             rank.c lines 27-39 compute the
+                                                     probabilities that the
+                                                     publication rounds
+    Overlapping template  9.0e-2       0             the C code recomputes pi with
                                                      Pr(u, eta), lines 40-44, 96-110
-    Linear complexity       8.6e-3       0           linearComplexity.c line 13:
+    Linear complexity     8.6e-3       0             linearComplexity.c line 13 uses
                                                      pi[0] = 0.01047, not 1/96
-    Random excursions       8.0e-3       0           publication sec.3.14 has 4
-                                                     decimals; the C has 10
-    Block frequency         2.8e-12      0           cephes_igamc, see cephes_ref.py
-    Approximate entropy     7.3e-10      0           order of summation, then
-                                                     cephes_igamc (see the function)
-    Serial                  3.7e-12      0           cephes_igamc
-    the other eight         <= 7.2e-16   <= 7.2e-16  already agree
+    Random excursions     8.0e-3       0             4 decimals in the publication,
+                                                     10 in the C code
+    Block frequency       2.8e-12      0             cephes_igamc (cephes_ref.py)
+    Approximate entropy   7.3e-10      0             order of summation, then
+                                                     cephes_igamc
+    Serial                3.7e-12      0             cephes_igamc
+    the other eight       <= 7.2e-16   <= 7.2e-16
 
-THE DIRECTION OF EACH DIFFERENCE IS NOT THE SAME
+Reproducing the C code does not mean that it is right.  For Overlapping
+template and Linear complexity the publication is right and the C code is
+wrong (Riesinger and Fuss, IACR ePrint 2025/856).  For Binary matrix rank and
+Random excursions the C code is more accurate than the publication.
+sp80022_fix.py uses the exact values in all of these tests.
 
-This file reproduces the reference.  It does not claim the reference is right:
+When the number of cycles J is below max(0.005 sqrt(n), 500), the C code
+writes eight (Random excursions) or eighteen (variant) p-values of 0.0
+(randomExcursions.c line 69, randomExcursionsVariant.c line 47).  This module
+writes the same zeros, because the final analysis report of STS counts them.
+sp80022.py returns an empty list in that case.
 
-    * Overlapping template, Linear complexity: the PUBLICATION is right and the
-      C is wrong (Riesinger & Fuss, IACR ePrint 2025/856).
-    * Binary matrix rank, Random excursions: the C is MORE accurate than the
-      publication, so sp80022.py should take the C's values in its 'fix' branch
-      too.  This was not expected; it is the reason both columns are reported.
-    * cephes_igamc is accurate to ~1e-12 where scipy is accurate to ~1e-16.
-
-FORMAT DIFFERENCE KEPT ON PURPOSE
-
-When the number of cycles J is below max(0.005*sqrt(n), 500), the C writes
-eight (Random excursions) or eighteen (variant) p-values of 0.0
-(randomExcursions.c line 69, randomExcursionsVariant.c line 47).  sp80022.py
-returns an empty list.  'ref' writes the zeros, because that is what the
-reference's own finalAnalysisReport then counts.
-
-DEFAULT PARAMETERS ARE THE REFERENCE'S
-
-Block frequency M = 128 here (STS default), not the M = 20000 sp80022.py uses.
-Everything else already matches STS: m = 9 for both template tests, m = 10 for
-Approximate entropy, m = 16 for Serial, M = 500 for Linear complexity.
+The default parameters are those of STS: M = 128 for Block frequency, m = 9
+for both template tests, m = 10 for Approximate entropy, m = 16 for Serial and
+M = 500 for Linear complexity.
 """
 import contextlib
 import math
@@ -84,11 +68,10 @@ _EXC_PI_STS = {
 
 @contextlib.contextmanager
 def _reference_numerics():
-    """Run sp80022.py's own code with the reference's igamc and excursion table.
+    """Run the code of sp80022.py with the igamc and the excursion table of STS.
 
-    The chi-square statistics are then computed by the same lines as the 'fix'
-    branch, so the only thing that differs between the two columns is the thing
-    the reference does differently.
+    The chi-square statistics are computed by the same lines as in the 'fix'
+    branch, so the two columns differ only where STS differs.
     """
     saved_g = S.gammaincc
     saved_pi = {k: list(v) for k, v in S._EXC_PI.items()}
@@ -147,10 +130,11 @@ def nonoverlapping_template(b, m=9, N=8):
 def approximate_entropy(b, m=10):
     """approximateEntropy.c lines 29-69.
 
-    Not routed through sp80022.approximate_entropy: that one sums c*log(c) with
-    numpy's pairwise sum, the C sums P*log(P/n) left to right and divides by n
-    afterwards.  The two differ by a few ulp, and chi = 2n(log 2 - ApEn)
-    multiplies that by n: 7.3e-10 in the p-value on data.pi.
+    sp80022.approximate_entropy sums c*log(c) with the pairwise sum of numpy,
+    while the C code sums P*log(P/n) from left to right and divides by n
+    afterwards.  The sums differ by a few ulp, and chi = 2n(log 2 - ApEn)
+    multiplies the difference by n, which gives 7.3e-10 in the p-value on
+    data.pi.
     """
     n = len(b)
     ap = []

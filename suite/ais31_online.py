@@ -1,51 +1,41 @@
 #!/usr/bin/env python3
-"""ais31_online.py - effectiveness of an online test scheme, AIS 31 v3.0 sec. 5.5.
+"""ais31_online.py - failure probabilities of the online test scheme of AIS 31
+v3.0, sec. 5.5.
 
-WHY
+AIS 31 par. 1301 requires the developer to determine, at least approximately,
+the failure probabilities of the online test for the parameters in A_real and
+A_bad.  This module computes them for the scheme of sec. 5.5.2, with the
+chi-square test on 4-bit words (poker test) as the basic test and an iid
+B(1, p) model of the raw bits.
 
-AIS 31 par. 1301: "If the developer cannot (at least approximately) determine
-the failure probabilities for the relevant parameters in A_real and A_bad,
-there is a lack of evidence whether Requirement PTG.2.4 (resp. PTG.3.7) is
-indeed fulfilled ... Then, the PTRNG cannot be certified."  This module
-computes those failure probabilities for the online test scheme of
-sec. 5.5.2, with the chi^2 test on 4-bit words (poker test) as basic test and
-an iid B(1, p) model of the raw random bits.
-
-WHAT IS COMPUTED, AND HOW
-
-    poker_pmf(m, p)        EXACT distribution of the basic test value C for a
-                           sample of m bits.  The 16 word counts are
-                           multinomial; they are expanded one cell at a time
-                           as conditional binomials, keeping the running sum
-                           of squared counts (dynamic programming).  AIS 31
-                           estimates the same distribution by simulation with
-                           Ns = 10^6 samples (par. 1305, Tables 10 and 11).
-    poker_moments(m, p)    EXACT E(C) and sd(C) from multinomial factorial
-                           moments in rational arithmetic; any m, incl. 2^20.
-    poker_sample(m, p, Ns) the simulation AIS 31 describes, for comparison.
+    poker_pmf(m, p)        exact distribution of the basic test value C on m
+                           bits.  The 16 word counts are multinomial and are
+                           expanded one cell at a time as conditional
+                           binomials, keeping the running sum of squared
+                           counts.  AIS 31 estimates the same distribution by
+                           simulation with 10^6 samples (par. 1305).
+    poker_moments(m, p)    exact E(C) and sd(C) from the factorial moments of
+                           the multinomial, in rational arithmetic, for any m.
+    poker_sample(m, p, Ns) the simulation of AIS 31, for comparison.
     e_k(q, k)              expected number of basic tests until k consecutive
-                           failures, linear equations (5.185)-(5.187).
+                           failures, equations (5.185)-(5.187).
     suite_alarm(...)       probability of a noise alarm by (ER 1a), (ER 1b) or
-                           (ER 2) within one online test suite of N basic tests:
-                           the homogeneous Markov chain of par. 1332 with an
-                           absorbing alarm state, iterated N times.  Exact,
-                           given the pmf of C.
+                           (ER 2) within one suite of N basic tests, from the
+                           Markov chain of par. 1332 with an absorbing alarm
+                           state.  Exact for a given pmf of C.
     er3_alarm(...)         probability of a noise alarm by (ER 3), the basic
-                           test on all N*m bits of a suite.  Simulated (the
-                           exact pmf is out of reach for 2^18 words).
+                           test on all N*m bits of a suite, by simulation.
 
-ROUNDING OF THE HISTORY VALUES
+Par. 1317 rounds the history values to t binary digits but does not state the
+tie rule, so suite_alarm() takes the rounding mode as a parameter (default
+'half_even').  The decision rules follow par. 1323:
 
-par. 1317 says the history values are "rounded to t binary digits after the
-binary point" but does not state the tie rule.  suite_alarm() therefore takes
-the rounding mode as the parameter ROUNDING (default 'half_even').
+    (ER 1a) c_j > x_a                                          alarm
+    (ER 1b) c_(j-k+1) .. c_j all > x_b                         alarm
+    (ER 2)  h_j = (1-beta) h_(j-1) + beta c_j outside [u, v]   alarm
+    (ER 3)  after N basic tests without alarm, C_total > x_total   alarm
 
-The decision rules follow par. 1323 literally:
-    (ER 1a) c_j > x_a                         -> alarm
-    (ER 1b) c_(j-k+1) .. c_j all > x_b        -> alarm
-    (ER 2)  h_j = (1-beta) h_(j-1) + beta c_j outside [u, v] -> alarm
-    (ER 3)  after N basic tests without alarm: C_total > x_total -> alarm
-h_0 = E(C) of an ideal RNG = 15 exactly for every m (poker test).
+h_0 = E(C) of an ideal RNG, which is 15 for every m.
 """
 from fractions import Fraction
 from math import comb
@@ -180,9 +170,10 @@ ROUNDING = ('half_even', 'half_down', 'half_up', 'floor')
 
 
 def _round(x, t, mode):
-    """Round to t binary digits after the point.  AIS 31 par. 1317 does not
-    say how; the four readings are kept so that their effect can be shown.
-    Ties are frequent: h is a multiple of 2^-t and beta*c of 2^-t/(n/16)."""
+    """Round to t binary digits after the point, with one of four tie rules,
+    since par. 1317 does not specify one.  Ties are frequent because h is a
+    multiple of 2^-t and beta*c of 2^-t/(n/16).
+    """
     g = np.asarray(x, dtype=np.float64) * (1 << t)
     if mode == 'half_even':
         g = np.round(g)

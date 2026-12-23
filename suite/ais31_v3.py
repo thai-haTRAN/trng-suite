@@ -1,49 +1,34 @@
 #!/usr/bin/env python3
-"""
-AIS 20/31 Version 3.0 (BSI, September 2024) -- black box test suite T_irn.
+"""BSI AIS 20/31 version 3.0 (September 2024), black-box test suite T_irn.
 
-Version 3.0 replaced the 2011 suite outright:
+Version 3.0 replaced the suite of 2011:
 
-    2011                                3.0 (this file)
-    T0 disjointedness                   removed
-    T1 monobit, 20 000 bit              T1 monobit, 20 000 bit    (unchanged)
-    T2 poker, (1.03, 57.4)              T2 poker, (1.03, 57.4)    (unchanged)
-    T3 runs                             T3 MultiMMC predictor,  1 000 000 bit
-    T4 long run >= 34                   T4 LZ78Y predictor,     1 000 000 bit
-    T5 autocorrelation                  removed
-    T6/T7/T8 (Procedure B, raw data)    removed entirely
-    257 rounds of 20 000 bit            each test run ONCE, 2 040 000 bit total
+    2011                                 3.0 (this module)
+    T0 disjointedness                    removed
+    T1 monobit, 20 000 bits              T1 monobit, 20 000 bits
+    T2 poker, (1.03, 57.4)               T2 poker, (1.03, 57.4)
+    T3 runs                              T3 MultiMMC predictor, 10^6 bits
+    T4 long run >= 34                    T4 LZ78Y predictor, 10^6 bits
+    T5 autocorrelation                   removed
+    T6, T7, T8 (procedure B, raw data)   removed
+    257 rounds of 20 000 bits            each test once, 2 040 000 bits
 
-T3 and T4 are lifted verbatim from SP800-90B -- par. 899 says so explicitly,
-"in order to enable re-use of test tools" -- so they are min-entropy estimates
-in bit per bit, and the suite fails them below 0.95.
+T3 and T4 are the predictors of SP 800-90B (par. 899), so their values are
+min-entropy estimates in bits per bit, and the suite fails them below 0.95.
+Procedure B was removed because the classes PTG.2 and PTG.3 make no
+black-box demand on the raw random numbers.  Par. 890 and 906 state that
+passing T_irn is a sanity check and cannot verify the stochastic model of a
+PTRNG.
 
-Procedure B is gone because PTG.2 makes no black box demand on raw data at all:
-
-    "...functionality classes PTG.2 and PTG.3 have no further requirements on
-     the raw random numbers.  For this reason, functionality classes PTG.2 and
-     PTG.3 do not prescribe statistical black box tests..."
-
-What the document says about its own suite (par. 906, par. 890) matters more
-than the pass/fail line, and belongs in any paper that cites it:
-
-    "Passing the T_irn black box test suite is a necessary requirement but
-     plays the role of a sanity check... if an RNG passes the T_irn black box
-     test suite, then this alone does not warrant a meaningful statement about
-     the quality of its random numbers."
-
-    "Black box test suites and black box predictors cannot verify a stochastic
-     model but, in the worst-case, can falsify it."
-
-Reference: BSI, AIS 20/31, A proposal for: Functionality classes for random
-number generators, Version 3.0, 2024, section 4.6, pars. 891-914.
+Reference: BSI, AIS 20/31, Functionality classes for random number
+generators, version 3.0, 2024, section 4.6, par. 891-914.
 
 Usage:
     python ais31_v3.py FILE [--msb|--lsb] [-w BITS_PER_SAMPLE]
 
-BITS_PER_SAMPLE is 8 by default. With -w 1..7 each byte holds one sample in
+BITS_PER_SAMPLE is 8 by default.  With -w 1..7 each byte holds one sample in
 its low bits, as in the SP 800-90B sample files, and the bits of a sample are
-taken most significant first. -w 16 reads little-endian 16-bit words.
+taken most significant first.  -w 16 reads little-endian 16-bit words.
 """
 import sys
 
@@ -161,29 +146,24 @@ def _score_counts(C, N, max_run, k):
 
 # ----------------------------------------------------------- T3: MultiMMC
 def t3_multimmc(b):
-    """
-    pars. 898-900, k = 2.
+    """Par. 898-900, k = 2.
 
-    Written to follow the NIST reference implementation
-    (SP800-90B_EntropyAssessment, cpp/non_iid/multi_mmc_test.h,
-    binaryMultiMMCPredictionEstimate), NOT the prose in AIS 20/31 par. 900.
-    They differ, and the difference is worth 7e-4 bit on high-entropy input:
+    Follows the NIST implementation (SP800-90B_EntropyAssessment,
+    cpp/non_iid/multi_mmc_test.h, binaryMultiMMCPredictionEstimate) rather than
+    the text of par. 900.  The two differ in three ways.
 
-      * The reference SHORT-CIRCUITS.  Once the order-(d+1) context has never
-        been seen, it stops predicting for that d and for every larger d, on
-        the argument that a longer context cannot have occurred if a shorter
-        one has not.  Par. 900 step 4b has no such rule - it makes each order
-        predict independently and calls only the all-zero case Null.
-      * Null predictions therefore never touch the scoreboard, so the winner
-        moves differently.
-      * The reference interleaves prediction and update in one pass over d;
-        the text separates them into steps 4a and 4b.
+    * Once the context of order d+1 has never been seen, the NIST code stops
+      predicting for that d and for every larger d.  Step 4b of par. 900 lets
+      each order predict independently and treats only the all-zero case as Null.
+    * Null predictions therefore never reach the scoreboard, and the winner moves
+      differently.
+    * The NIST code predicts and updates in one pass over d, while the text
+      separates steps 4a and 4b.
 
-    Par. 899 says the description is "identical to that in [SP800-90B] in order
-    to enable re-use of test tools", so where prose and reference disagree the
-    reference is what any lab will run.  Following it makes this file agree with
-    NIST to 1.7e-14 bit - floating-point rounding - on all eight sources
-    tested; following the prose left a 7e-4 gap.
+    Par. 899 states that the description is identical to SP 800-90B so that test
+    tools can be reused.  Following the NIST code, this function agrees with
+    ea_non_iid to 1.7e-14 bit on eight test sources.  Following the text gives
+    differences of up to 7e-4 bit on high-entropy input.
     """
     s = np.ascontiguousarray(b, dtype=np.uint8)
     N = s.size - 2
@@ -261,7 +241,7 @@ def _multimmc_core(s):
 
 # -------------------------------------------------------------- T4: LZ78Y
 def t4_lz78y(b):
-    """pars. 901-903.  B = 16, maxDictionarySize = 65 536 (this DOES bind)."""
+    """Par. 901-903.  B = 16, maxDictionarySize = 65 536 (the limit is reached)."""
     correct = _lz78y_core(np.ascontiguousarray(b, dtype=np.uint8))
     return _score(correct, 2)
 
@@ -286,11 +266,9 @@ def _lz78y_core(s):
     size = 0
     correct = np.zeros(N, dtype=np.int8)
 
-    # rolling window of the last B+1 symbols as an integer.  It must start
-    # filled with s_0 .. s_(B-2): until 2026-11-16 it started at 0, so the
-    # first B predictions used zero-padded contexts where ea_non_iid
-    # (lz78y_test.h) uses the data; one prediction in 10^6 changed on raw
-    # TRNG captures.
+    # Rolling window of the last B+1 symbols as an integer.  It starts filled
+    # with s_0 .. s_(B-2), as in lz78y_test.h, so that the first B predictions
+    # use the data rather than zero padding.
     mask = (1 << (B + 1)) - 1
     h = 0
     for k in range(B - 1):
@@ -339,9 +317,9 @@ def _lz78y_core(s):
 
 # ------------------------------------------------------------------- driver
 def run_tirn(name, bits, quiet=False):
-    """
-    par. 909: each test is applied ONCE, on consecutive bits, 2 040 000 total.
-    par. 908: the suite passes only if every test passes; one retry is allowed.
+    """Par. 909: each test runs once on consecutive bits, 2 040 000 bits in total.
+    Par. 908: the suite passes only if every test passes, and one repetition is
+    allowed.
     """
     if bits.size < SUITE_BITS:
         raise SystemExit("  need %d bit for T_irn, have %d (%.2f Mbit short)"

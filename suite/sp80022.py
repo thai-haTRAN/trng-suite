@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""
-NIST SP800-22 Rev 1a, the fifteen tests, on a bit stream.
+"""NIST SP 800-22 Rev. 1a, the fifteen tests, on a bit stream.
 
-Written to answer one question: which of these tests notice that a stream has no
-entropy in it?  Thresholds and constants are from the publication.  The whole
-file self-tests on os.urandom, which must pass everything - an implementation
-that fails its own control proves nothing about the streams under test.
+Thresholds and constants are taken from the publication.  Run as a script,
+the module tests itself on os.urandom, which must pass every test.  For each
+test it reports the number of 10^6-bit sequences with a p-value >= 0.01.
 
-Reported per test: the number of 1 000 000-bit sequences whose p-value >= 0.01,
-which is the usual convention for reporting SP 800-22 results.
+sp80022_ref.py and sp80022_fix.py reuse the counting code of this module, with
+the constants of STS 2.1.2 and with exact constants respectively.
 """
 import numpy as np
 from scipy.special import erfc, gammaincc
@@ -62,7 +60,7 @@ def longest_run(b):
 
 
 def matrix_rank(b, Q=32, M=32):
-    """Rows packed into 32-bit integers - elimination is then a few XORs."""
+    """Rows are packed into 32-bit integers, so the elimination uses only XOR."""
     N = len(b) // (M * Q)
     if N == 0:
         return 0.0
@@ -125,11 +123,10 @@ _TPL = None
 def nonoverlapping_template(b, m=9, N=8):
     """All 148 templates in one pass.
 
-    The templates are APERIODIC by construction - no proper prefix equals a
-    proper suffix - so an occurrence cannot overlap another occurrence of the
-    same template.  Counting match positions therefore already counts
-    non-overlapping occurrences, and one bincount over the rolling m-bit codes
-    gives every template's count at once.
+    The templates are aperiodic, so two occurrences of the same template cannot
+    overlap, and counting the match positions counts the non-overlapping
+    occurrences.  One bincount over the rolling m-bit codes gives the count of
+    every template.
     """
     global _TPL
     if _TPL is None:
@@ -294,7 +291,7 @@ def serial(b, m=16):
 
 
 def _berlekamp_massey(seq):
-    """Polynomials as Python ints - one XOR per step instead of a loop."""
+    """Berlekamp-Massey with the polynomials stored as Python integers."""
     c, b_ = 1, 1
     l, m = 0, -1
     hist = 0                       # bit j holds s[i-1-j]
