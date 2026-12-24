@@ -1,8 +1,8 @@
 # Verification against the NIST and BSI tools
 
 This folder holds the scripts and data behind Sec. 4 of the paper: the agreement of the
-reference layer with the NIST tools (Table 3), the comparison with the BSI Java code, the
-agreement of other SP 800-22 implementations, and the run times (Table 4). Every command is
+reference layer with the NIST tools (Table 3), the comparison with the BSI Java code and the
+other checks of the AIS 31 part, the agreement of other SP 800-22 implementations, and the run times (Table 4). Every command is
 run from the root of the repository.
 
 ## What is included
@@ -78,6 +78,20 @@ python verification/compare_bsi_java.py PATH/TO/Evaluator.java
 without change, compiles them with `javac`, and runs them on the 1508 blocks of 20,000 bits of
 four NIST files and the FPGA file. Expected: T1 counts and all verdicts identical, largest T2
 difference 7.3e-12.
+
+## Parts of AIS 31 without reference code
+
+```
+python verification/verify_online.py
+```
+
+The script compares the exact computations of `suite/ais31_online.py` with the numbers that
+AIS 31 v3.0 obtained by simulation in its Sec. 5.5. It checks the poker example of par. 1298,
+the sum, mean and variance of the exact distribution of the poker test value, Tables 10 and 11,
+and the alarm probabilities of Tables 12 and 13. Expected for Scenario I with P(1) = 0.525 and
+0.530: 0.0592 and 0.8594, against 0.0586 and 0.8560 in Table 12. Two cells of Tables 10 and 11
+(E(C) at m = 2^20, p = 0.507 and at m = 512, p = 0.54) differ from the exact values by more than
+the simulation error of AIS 31. These cells are not used in the paper.
 
 ## Other SP 800-22 implementations
 
