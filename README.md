@@ -9,8 +9,10 @@ A Python tool for the statistical evaluation of true random number generators
 
 The command line also runs the IID track, the restart test and the
 conditioning calculation of SP 800-90B, and the online tests of SP 800-90B and
-AIS 31. The folder `findings/` holds the scripts and the results behind the
-three findings in the original NIST tools reported in Sec. 5 of the paper.
+AIS 31. The folder `verification/` holds the scripts, the outputs of the NIST
+tools and the run times behind Sec. 4 of the paper, and the folder `findings/`
+holds the scripts and the results behind the three findings in the original
+NIST tools reported in Sec. 5.
 
 The SP 800-22 tests give two columns of p-values: one that reproduces NIST STS
 2.1.2 bit for bit, and one with exact constants. The SP 800-90B estimators
@@ -69,6 +71,9 @@ machine with Python installed.
 | `suite/` | The test modules, the command line `trng_suite.py` and the window `trng_suite_gui.py` |
 | `data/sts/` | The five sample files of NIST STS 2.1.2 |
 | `data/nist_90b/` | The eleven sample files of SP800-90B_EntropyAssessment v1.1.8 |
+| `data/zero_entropy/` | Three zero-entropy sequences used in the comparison with the NIST tools |
+| `data/fpga/` | 2,160,000 raw bits of the FPGA ring-oscillator TRNG of Sec. 6.2 of the paper |
+| `verification/` | Comparison with the NIST and BSI tools and run times, Sec. 4 of the paper (see `verification/README.md`) |
 | `findings/` | Scripts and results of the three findings of Sec. 5 of the paper |
 | `build_exe.bat` | Builds `trng-suite.exe` with PyInstaller |
 
@@ -93,7 +98,8 @@ and those in `data/nist_90b/` from
 <https://github.com/usnistgov/SP800-90B_EntropyAssessment> (tag v1.1.8,
 commit 68ed165).
 They are works of the U.S. Government and remain subject to NIST's terms of
-use.
+use. The files in `data/zero_entropy/` and `data/fpga/` were produced by the
+authors and are covered by the license of this repository.
 
 ## Note
 

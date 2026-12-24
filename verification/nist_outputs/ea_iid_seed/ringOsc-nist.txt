@@ -1,0 +1,68 @@
+igamc: UNDERFLOW
+Opening file: '/home/claude/refcode/SP800-90B_EntropyAssessment/bin/ringOsc-nist.bin' (SHA-256 hash 7d37dc3795e9b2927beb779008d7f4b4630dd7f2c058a2b14cee9d41a658dd68)
+Loaded 1000000 samples of 2 distinct 1-bit-wide symbols
+Raw Mean = 0.49903500000000001
+Median = 0.5
+Binary = true
+Literal Most Common Value Estimate: Mode count = 500965
+Literal Most Common Value Estimate: p-hat = 0.50096499999999999
+Literal Most Common Value Estimate: p_u = 0.50225291289705221
+Literal Most Common Value Estimate: min entropy = 0.99351406876115855
+H_original = 0.99351406876115855
+Assessed min entropy: 0.99351406876115855
+Chi square independence: T = 6626378.8267434817
+Chi square independence: df = 2046
+Chi square independence: P-value = 0
+Chi square goodness of fit: T = 81.030161829249792
+Chi square goodness of fit: df = 9
+Chi square goodness of fit: P-value = 1.0086213488441448e-13
+Chi square tests: Failed
+Literal Longest Repeated Substring results: P_col = 0.5000018624371344061366
+Literal Longest Repeated Substring results: W = 103
+Literal Longest Repeated Substring results: Pr(X >= 1) = 5.421010862427522170037e-20
+Length of longest repeated substring test: Failed
+Permutation testing: Unpermuted result excursion = 1240.746409999998149942
+Permutation testing: Unpermuted result numDirectionalRuns = 68741
+Permutation testing: Unpermuted result lenDirectionalRuns = 12
+Permutation testing: Unpermuted result numIncreasesDecreases = 74327
+Permutation testing: Unpermuted result numRunsMedian = 160672
+Permutation testing: Unpermuted result lenRunsMedian = 84
+Permutation testing: Unpermuted result avgCollision = 5.722199331593645688088
+Permutation testing: Unpermuted result maxCollision = 22
+Permutation testing: Unpermuted result periodicity(1) = 23895
+Permutation testing: Unpermuted result periodicity(2) = 16947
+Permutation testing: Unpermuted result periodicity(8) = 15673
+Permutation testing: Unpermuted result periodicity(16) = 15879
+Permutation testing: Unpermuted result periodicity(32) = 15532
+Permutation testing: Unpermuted result covariance(1) = 2374791
+Permutation testing: Unpermuted result covariance(2) = 2053901
+Permutation testing: Unpermuted result covariance(8) = 1992936
+Permutation testing: Unpermuted result covariance(16) = 1998205
+Permutation testing: Unpermuted result covariance(32) = 1990545
+Permutation testing: Unpermuted result compression = 111319
+
+
+                statistic  C[i][0]  C[i][1]  C[i][2]
+----------------------------------------------------
+               excursion*       0       0   10000
+      numDirectionalRuns*   10000       0       0
+       lenDirectionalRuns       2       4       4
+   numIncreasesDecreases*   10000       0       0
+           numRunsMedian*   10000       0       0
+           lenRunsMedian*       0       0   10000
+            avgCollision*   10000       0       0
+            maxCollision*   10000       0       0
+          periodicity(1)*   10000       0       0
+          periodicity(2)*   10000       0       0
+          periodicity(8)*   10000       0       0
+         periodicity(16)*   10000       0       0
+         periodicity(32)*   10000       0       0
+           covariance(1)*       0       0   10000
+           covariance(2)*       0       0   10000
+            covariance(8)       6       0      33
+          covariance(16)*       0       0   10000
+           covariance(32)     114       0       6
+             compression*   10000       0       0
+(* denotes failed test)
+
+IID permutation tests: Failed

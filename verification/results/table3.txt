@@ -1,0 +1,10 @@
+comparison                                     reference             values   equal  <=1e-15   median>0        max
+SP 800-22, 5 STS sample files x 15 tests       STS 2.1.2                 75      52       75    1.1e-16    6.7e-16  
+SP 800-90B binary estimators, 10 data sets     ea_non_iid                98      83       98    1.1e-16    2.2e-16  t-Tuple and LRS do not run on zero_psgrid
+SP 800-90B non-IID, 11 NIST files              ea_non_iid               152     141      150    2.3e-16    6.4e-14  plus 6 final results, equal to the 6 digits ea_non_iid prints
+NIST refdata (2019)                            refdata/*.res            180     148      167    2.2e-16    1.5e-12  
+SP 800-90B IID, deterministic values           ea_iid (no-FMA build     431     406      415    3.4e-15    5.8e-11  431 values in all; the 25 listed differ from the default build, all equal to the -ffp-contract=off build; permutation counts equal on 11/11 files
+Restart, non-IID estimates                     ea_restart               136       -        -          -    6.4e-14  all within 1e-12
+Restart, other values                          ea_restart               220     204        -          -    5.8e-11  16 equal to the -ffp-contract=off build
+Conditioning, 12120 parameter sets             ea_conditioning        55752   55752    55752    0.0e+00    0.0e+00  
+Conditioning h' from files                     ea_conditioning           22      13       20    1.2e-16    1.7e-14  

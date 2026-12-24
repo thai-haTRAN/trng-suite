@@ -1,0 +1,8 @@
+date: Mon Dec 21 14:18:24 +07 2026
+cpu:  Intel(R) Core(TM) i9-10900 CPU @ 2.80GHz
+logical cpus: 20
+               total        used        free      shared  buff/cache   available
+Mem:            62Gi       1.0Gi        61Gi       4.1Mi       567Mi        61Gi
+6.18.58.1-microsoft-standard-WSL2
+python 3.14.4 numpy 2.5.5 scipy 1.18.1 numba 0.68.1
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0

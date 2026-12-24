@@ -1,0 +1,221 @@
+{
+ "A": {
+  "cases": 12120,
+  "values": 55752,
+  "identical": 55752,
+  "differ": 0
+ },
+ "B_nearest_vs_towardzero": {
+  "biased-random-bits": 0.0,
+  "biased-random-bytes": 5.169019660512774e-15,
+  "data.pi": 2.1442751823865435e-15,
+  "normal": 6.715338486511432e-15,
+  "rand1_short": 1.74233426430017e-14,
+  "rand4_short": 0.0,
+  "rand8_short": 2.394382093083738e-14,
+  "ringOsc-nist": 2.634069897549895e-15,
+  "truerand_1bit": 6.38292166250903e-14,
+  "truerand_4bit": 2.4654458003176666e-16,
+  "truerand_8bit": 1.5973766309868461e-13
+ },
+ "B": [
+  {
+   "file": "biased-random-bits",
+   "mode": "non-IID",
+   "ours": 0.017766579116465193,
+   "ea": "0.01776657911646519275028",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "biased-random-bits",
+   "mode": "IID",
+   "ours": 0.028633069781464744,
+   "ea": "0.02863306978146474418567",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "biased-random-bytes",
+   "mode": "non-IID",
+   "ours": 0.03221760887581031,
+   "ea": "0.03221760887581014143332",
+   "ok": true,
+   "identical": false,
+   "rel": 5.169019660512774e-15
+  },
+  {
+   "file": "biased-random-bytes",
+   "mode": "IID",
+   "ours": 0.1518273250765238,
+   "ea": "0.1518273250765238002735",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "data.pi",
+   "mode": "non-IID",
+   "ours": 0.5695375934577778,
+   "ea": "0.5695375934577777687906",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "data.pi",
+   "mode": "IID",
+   "ours": 0.8111405797040747,
+   "ea": "0.8111405797040746046278",
+   "ok": true,
+   "identical": false,
+   "rel": 1.3687183854495297e-16
+  },
+  {
+   "file": "normal",
+   "mode": "non-IID",
+   "ours": 0.512511972888792,
+   "ea": "0.5125119728887920222959",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "normal",
+   "mode": "IID",
+   "ours": 0.9963154608056523,
+   "ea": "0.9963154608056521421843",
+   "ok": true,
+   "identical": false,
+   "rel": 1.114328812811351e-16
+  },
+  {
+   "file": "rand1_short",
+   "mode": "non-IID",
+   "ours": 0.6117162047939557,
+   "ea": "0.6117162047939450619793",
+   "ok": true,
+   "identical": false,
+   "rel": 1.74233426430017e-14
+  },
+  {
+   "file": "rand1_short",
+   "mode": "IID",
+   "ours": 0.9610588257005515,
+   "ea": "0.9610588257005513446173",
+   "ok": true,
+   "identical": false,
+   "rel": 1.1552081880272769e-16
+  },
+  {
+   "file": "rand4_short",
+   "mode": "non-IID",
+   "ours": 0.8038720669691841,
+   "ea": "0.8038720669691841180792",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "rand4_short",
+   "mode": "IID",
+   "ours": 0.9791894829624025,
+   "ea": "0.9791894829624023799397",
+   "ok": true,
+   "identical": false,
+   "rel": 1.133818371155632e-16
+  },
+  {
+   "file": "rand8_short",
+   "mode": "non-IID",
+   "ours": 0.7326117180606737,
+   "ea": "0.7326117180606737111503",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "rand8_short",
+   "mode": "IID",
+   "ours": 0.9833867846591505,
+   "ea": "0.9833867846591505257336",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "ringOsc-nist",
+   "mode": "non-IID",
+   "ours": 0.12644573619604835,
+   "ea": "0.1264457361960483194884",
+   "ok": true,
+   "identical": false,
+   "rel": 2.1950582479582518e-16
+  },
+  {
+   "file": "ringOsc-nist",
+   "mode": "IID",
+   "ours": 0.9935140687611588,
+   "ea": "0.9935140687611587750893",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "truerand_1bit",
+   "mode": "non-IID",
+   "ours": 0.8296770832341143,
+   "ea": "0.8296770832341142654087",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "truerand_1bit",
+   "mode": "IID",
+   "ours": 0.9950430151312261,
+   "ea": "0.9950430151312259496876",
+   "ok": true,
+   "identical": false,
+   "rel": 1.115753799325691e-16
+  },
+  {
+   "file": "truerand_4bit",
+   "mode": "non-IID",
+   "ours": 0.9006265921417593,
+   "ea": "0.9006265921417593300901",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "truerand_4bit",
+   "mode": "IID",
+   "ours": 0.9977303858221569,
+   "ea": "0.9977303858221568955144",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "truerand_8bit",
+   "mode": "non-IID",
+   "ours": 0.9042326818974563,
+   "ea": "0.9042326818974563140685",
+   "ok": true,
+   "identical": true,
+   "rel": 0.0
+  },
+  {
+   "file": "truerand_8bit",
+   "mode": "IID",
+   "ours": 0.9981992801198278,
+   "ea": "0.9981992801198277254215",
+   "ok": true,
+   "identical": false,
+   "rel": 1.112225831791705e-16
+  }
+ ]
+}

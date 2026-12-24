@@ -1,0 +1,11 @@
+# start Mon Dec 21 14:18:25 +07 2026
+stsv3 rc=0 wall=7.882292631
+dj rc=0 wall=223.216190724
+nistrng rc=0 wall=645.700711596
+stevenang rc=0 wall=197.674432319
+py90b_noniid_1bit rc=0 wall=146.390800648
+py90b_noniid_8bit rc=0 wall=373.878731050
+py90b_iid_1bit rc=124 wall=1800.107202001
+ea_iid_ringosc rc=0 wall=3292.969539257
+suite_iid_ringosc rc=0 wall=3007.253447848
+# done Mon Dec 21 17:04:37 +07 2026

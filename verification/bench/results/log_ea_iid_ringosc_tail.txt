@@ -1,0 +1,48 @@
+ermutation tests (Core 0/0, passed_count 3)
+ 99.81% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.82% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.83% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.84% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.85% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.86% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.87% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.88% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.89% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.90% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.91% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.92% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.93% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.94% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.95% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.96% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.97% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.98% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+ 99.99% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+100.00% of Permutation test rounds,  15.79% of Permutation tests (Core 0/0, passed_count 3)
+
+
+                statistic  C[i][0]  C[i][1]  C[i][2]
+----------------------------------------------------
+               excursion*       0       0   10000
+      numDirectionalRuns*   10000       0       0
+       lenDirectionalRuns       2       4       4
+   numIncreasesDecreases*   10000       0       0
+           numRunsMedian*   10000       0       0
+           lenRunsMedian*       0       0   10000
+            avgCollision*   10000       0       0
+            maxCollision*   10000       0       0
+          periodicity(1)*   10000       0       0
+          periodicity(2)*   10000       0       0
+          periodicity(8)*   10000       0       0
+         periodicity(16)*   10000       0       0
+         periodicity(32)*   10000       0       0
+           covariance(1)*       0       0   10000
+           covariance(2)*       0       0   10000
+            covariance(8)       6       0      33
+          covariance(16)*       0       0   10000
+           covariance(32)     114       0       6
+             compression*   10000       0       0
+(* denotes failed test)
+
+** Failed IID permutation tests
+

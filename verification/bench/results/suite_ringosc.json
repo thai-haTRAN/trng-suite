@@ -1,0 +1,169 @@
+{
+ "meta": {
+  "file": "ringOsc-nist.bin",
+  "sha256": "7d37dc3795e9b2927beb779008d7f4b4630dd7f2c058a2b14cee9d41a658dd68",
+  "bits": 8000000,
+  "bit_order": "one 8-bit sample per byte, MSB first",
+  "date": "2026-12-21 16:14",
+  "tool": "trng-suite 1.0.0, Python 3.14.4, numpy 2.5.5"
+ },
+ "iid": {
+  "sample_bits": 8,
+  "samples": 1000000,
+  "alphabet": 2,
+  "raw_mean": 0.499035,
+  "median": 0.5,
+  "H_original": 0.9935140687611586,
+  "H_bitstring": null,
+  "h_assessed": 0.9935140687611586,
+  "chi_square": {
+   "independence": {
+    "T": 6626378.826743482,
+    "df": 2046,
+    "p": 0.0
+   },
+   "goodness_of_fit": {
+    "T": 81.03016182924979,
+    "df": 9,
+    "p": 1.0086213488441451e-13
+   },
+   "pass": false
+  },
+  "LRS": {
+   "P_col": 0.5000018624371344,
+   "W": 103,
+   "Pr": 5.421010862427522e-20,
+   "pass": false
+  },
+  "permutation": {
+   "shuffles": 10000,
+   "seed": [
+    20261119,
+    1,
+    2,
+    3
+   ],
+   "pass": false,
+   "failed": [
+    "excursion",
+    "numDirectionalRuns",
+    "numIncreasesDecreases",
+    "numRunsMedian",
+    "lenRunsMedian",
+    "avgCollision",
+    "maxCollision",
+    "periodicity(1)",
+    "periodicity(2)",
+    "periodicity(8)",
+    "periodicity(16)",
+    "periodicity(32)",
+    "covariance(1)",
+    "covariance(2)",
+    "covariance(16)",
+    "compression"
+   ],
+   "counts": {
+    "excursion": [
+     0,
+     0,
+     10000
+    ],
+    "numDirectionalRuns": [
+     10000,
+     0,
+     0
+    ],
+    "lenDirectionalRuns": [
+     2,
+     4,
+     4
+    ],
+    "numIncreasesDecreases": [
+     10000,
+     0,
+     0
+    ],
+    "numRunsMedian": [
+     10000,
+     0,
+     0
+    ],
+    "lenRunsMedian": [
+     0,
+     0,
+     10000
+    ],
+    "avgCollision": [
+     10000,
+     0,
+     0
+    ],
+    "maxCollision": [
+     10000,
+     0,
+     0
+    ],
+    "periodicity(1)": [
+     10000,
+     0,
+     0
+    ],
+    "periodicity(2)": [
+     10000,
+     0,
+     0
+    ],
+    "periodicity(8)": [
+     10000,
+     0,
+     0
+    ],
+    "periodicity(16)": [
+     10000,
+     0,
+     0
+    ],
+    "periodicity(32)": [
+     10000,
+     0,
+     0
+    ],
+    "covariance(1)": [
+     0,
+     0,
+     10000
+    ],
+    "covariance(2)": [
+     0,
+     0,
+     10000
+    ],
+    "covariance(8)": [
+     6,
+     0,
+     33
+    ],
+    "covariance(16)": [
+     0,
+     0,
+     10000
+    ],
+    "covariance(32)": [
+     114,
+     0,
+     6
+    ],
+    "compression": [
+     10000,
+     0,
+     0
+    ]
+   }
+  },
+  "iid": false
+ },
+ "timing": {
+  "load": 0.047310633000051894,
+  "iid": 3007.002022413001
+ }
+}

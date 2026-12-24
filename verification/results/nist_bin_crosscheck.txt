@@ -1,0 +1,185 @@
+biased-random-bits   1-bit symbols (2 distinct), all ten estimates, 1000000 bits compared, SHA-256 equal: True
+   MCV (6.3.1)                        ours 0.028633069781465   ea 0.028633069781465   rel 0.0e+00   ok
+   Collision (6.3.2)                  ours 0.028513792826254   ea 0.028513792826254   rel 0.0e+00   ok
+   Markov (6.3.3)                     ours 0.029123023940057   ea 0.029123023940057   rel 1.2e-16   ok
+   Compression (6.3.4)                ours 0.017766579116465   ea 0.017766579116465   rel 0.0e+00   ok
+   t-Tuple (6.3.5)                    ours 0.026489257053631   ea 0.026489257053631   rel 0.0e+00   ok
+   LRS (6.3.6)                        ours 0.055881394003088   ea 0.055881394003087   rel 3.0e-15   ok
+   MultiMCW (6.3.7)                   ours 0.028634892142081   ea 0.028634892142081   rel 0.0e+00   ok
+   Lag (6.3.8)                        ours 0.040599763274888   ea 0.040599763274888   rel 0.0e+00   ok
+   MultiMMC (6.3.9)                   ours 0.028634586256344   ea 0.028634586256344   rel 0.0e+00   ok
+   LZ78Y (6.3.10)                     ours 0.028635020154767   ea 0.028635020154767   rel 0.0e+00   ok
+
+biased-random-bytes   8-bit symbols (256 distinct), H_original (7 on symbols) and H_bitstring (10 on bits), 1000000 bits compared, SHA-256 equal: True
+   bitstring MCV (6.3.1)              ours 0.152299615846458   ea 0.152299615846458   rel 0.0e+00   ok
+   bitstring Collision (6.3.2)        ours 0.072609136862581   ea 0.072609136862581   rel 0.0e+00   ok
+   bitstring Markov (6.3.3)           ours 0.092456117978883   ea 0.092456117978883   rel 1.5e-16   ok
+   bitstring Compression (6.3.4)      ours 0.063209073220363   ea 0.063209073220363   rel 8.8e-16   ok
+   bitstring t-Tuple (6.3.5)          ours 0.040469838649540   ea 0.040469838649540   rel 0.0e+00   ok
+   bitstring LRS (6.3.6)              ours 0.083548797909167   ea 0.083548797909167   rel 0.0e+00   ok
+   bitstring MultiMCW (6.3.7)         ours 0.056655255209260   ea 0.056655255209260   rel 0.0e+00   ok
+   bitstring Lag (6.3.8)              ours 0.056812853560940   ea 0.056812853560940   rel 0.0e+00   ok
+   bitstring MultiMMC (6.3.9)         ours 0.056655499061262   ea 0.056655499061262   rel 0.0e+00   ok
+   bitstring LZ78Y (6.3.10)           ours 0.056655439099016   ea 0.056655439099016   rel 0.0e+00   ok
+   symbols MCV (6.3.1)                ours 0.319650651838182   ea 0.319650651838182   rel 0.0e+00   ok
+   symbols t-Tuple (6.3.5)            ours 0.291159804498608   ea 0.291159804498608   rel 5.7e-16   ok
+   symbols LRS (6.3.6)                ours 0.519281371376559   ea 0.519281371376559   rel 0.0e+00   ok
+   symbols MultiMCW (6.3.7)           ours 0.319646253765921   ea 0.319646253765921   rel 0.0e+00   ok
+   symbols Lag (6.3.8)                ours 0.466258265027848   ea 0.466258265027848   rel 0.0e+00   ok
+   symbols MultiMMC (6.3.9)           ours 0.320276876685195   ea 0.320276876685195   rel 0.0e+00   ok
+   symbols LZ78Y (6.3.10)             ours 0.321372180809828   ea 0.321372180809828   rel 0.0e+00   ok
+   reported min(H_orig, 8 H_bit)      ours 0.29115980449860823   ea 0.29116   ok
+
+data.pi   1-bit symbols (2 distinct), all ten estimates, 1165666 bits compared, SHA-256 equal: True
+   MCV (6.3.1)                        ours 0.811140579704074   ea 0.811140579704074   rel 0.0e+00   ok
+   Collision (6.3.2)                  ours 0.569537593457779   ea 0.569537593457779   rel 0.0e+00   ok
+   Markov (6.3.3)                     ours 0.723180781990045   ea 0.723180781990045   rel 0.0e+00   ok
+   Compression (6.3.4)                ours 0.601559190632197   ea 0.601559190632197   rel 0.0e+00   ok
+   t-Tuple (6.3.5)                    ours 0.701860994150400   ea 0.701860994150400   rel 0.0e+00   ok
+   LRS (6.3.6)                        ours 0.908803656483348   ea 0.908803656483348   rel 0.0e+00   ok
+   MultiMCW (6.3.7)                   ours 0.812333232591738   ea 0.812333232591738   rel 0.0e+00   ok
+   Lag (6.3.8)                        ours 0.811434612614890   ea 0.811434612614890   rel 0.0e+00   ok
+   MultiMMC (6.3.9)                   ours 0.811183696803481   ea 0.811183696803481   rel 0.0e+00   ok
+   LZ78Y (6.3.10)                     ours 0.811158644364687   ea 0.811158644364687   rel 0.0e+00   ok
+
+normal   8-bit symbols (179 distinct), H_original (7 on symbols) and H_bitstring (10 on bits), 1000000 bits compared, SHA-256 equal: True
+   bitstring MCV (6.3.1)              ours 0.994646252669063   ea 0.994646252669063   rel 0.0e+00   ok
+   bitstring Collision (6.3.2)        ours 1.000000000000000   ea 1.000000000000000   rel 0.0e+00   ok
+   bitstring Markov (6.3.3)           ours 0.990367981495612   ea 0.990367981495612   rel 0.0e+00   ok
+   bitstring Compression (6.3.4)      ours 0.512505084791462   ea 0.512505084791462   rel 0.0e+00   ok
+   bitstring t-Tuple (6.3.5)          ours 0.775925195648788   ea 0.775925195648788   rel 0.0e+00   ok
+   bitstring LRS (6.3.6)              ours 0.838097265870500   ea 0.838097265870500   rel 0.0e+00   ok
+   bitstring MultiMCW (6.3.7)         ours 1.000000000000000   ea 1.000000000000000   rel 0.0e+00   ok
+   bitstring Lag (6.3.8)              ours 0.995513231399933   ea 0.995513231399933   rel 0.0e+00   ok
+   bitstring MultiMMC (6.3.9)         ours 0.688629359449264   ea 0.688629359449264   rel 0.0e+00   ok
+   bitstring LZ78Y (6.3.10)           ours 0.986786589715317   ea 0.986786589715317   rel 0.0e+00   ok
+   symbols MCV (6.3.1)                ours 5.622155277204775   ea 5.622155277204775   rel 0.0e+00   ok
+   symbols t-Tuple (6.3.5)            ours 5.529117785448844   ea 5.529117785448844   rel 0.0e+00   ok
+   symbols LRS (6.3.6)                ours 6.105039079589783   ea 6.105039079589783   rel 0.0e+00   ok
+   symbols MultiMCW (6.3.7)           ours 5.668174320274366   ea 5.668174320274366   rel 0.0e+00   ok
+   symbols Lag (6.3.8)                ours 6.106223223599833   ea 6.106223223599833   rel 0.0e+00   ok
+   symbols MultiMMC (6.3.9)           ours 5.675758441025891   ea 5.675758441025891   rel 0.0e+00   ok
+   symbols LZ78Y (6.3.10)             ours 5.679163897126146   ea 5.679163897126146   rel 0.0e+00   ok
+   reported min(H_orig, 8 H_bit)      ours 4.100040678331697   ea 4.100041   ok
+
+rand1_short   1-bit symbols (2 distinct), all ten estimates, 10000 bits compared, SHA-256 equal: True
+   MCV (6.3.1)                        ours 0.961058825700551   ea 0.961058825700551   rel 0.0e+00   ok
+   Collision (6.3.2)                  ours 0.691464120997247   ea 0.691464120997247   rel 0.0e+00   ok
+   Markov (6.3.3)                     ours 0.987596104459409   ea 0.987596104459409   rel 0.0e+00   ok
+   Compression (6.3.4)                ours 0.611716204793945   ea 0.611716204793945   rel 0.0e+00   ok
+   t-Tuple (6.3.5)                    ours 0.867624430817074   ea 0.867624430817074   rel 0.0e+00   ok
+   LRS (6.3.6)                        ours 0.962625803832787   ea 0.962625803832787   rel 2.3e-16   ok
+   MultiMCW (6.3.7)                   ours 0.952618060532627   ea 0.952618060532627   rel 0.0e+00   ok
+   Lag (6.3.8)                        ours 0.943333706575771   ea 0.943333706575771   rel 0.0e+00   ok
+   MultiMMC (6.3.9)                   ours 0.961616667828881   ea 0.961616667828881   rel 0.0e+00   ok
+   LZ78Y (6.3.10)                     ours 0.961446245952478   ea 0.961446245952478   rel 0.0e+00   ok
+
+rand4_short   4-bit symbols (16 distinct), H_original (7 on symbols) and H_bitstring (10 on bits), 40000 bits compared, SHA-256 equal: True
+   bitstring MCV (6.3.1)              ours 0.979189482962402   ea 0.979189482962402   rel 0.0e+00   ok
+   bitstring Collision (6.3.2)        ours 0.898179448381019   ea 0.898179448381019   rel 0.0e+00   ok
+   bitstring Markov (6.3.3)           ours 0.990616807770948   ea 0.990616807770948   rel 0.0e+00   ok
+   bitstring Compression (6.3.4)      ours 0.803872066969184   ea 0.803872066969184   rel 0.0e+00   ok
+   bitstring t-Tuple (6.3.5)          ours 0.898777229390377   ea 0.898777229390377   rel 0.0e+00   ok
+   bitstring LRS (6.3.6)              ours 0.932969314495336   ea 0.932969314495336   rel 0.0e+00   ok
+   bitstring MultiMCW (6.3.7)         ours 0.986560864592317   ea 0.986560864592317   rel 0.0e+00   ok
+   bitstring Lag (6.3.8)              ours 0.982641821735989   ea 0.982641821735989   rel 0.0e+00   ok
+   bitstring MultiMMC (6.3.9)         ours 0.977696512087203   ea 0.977696512087203   rel 0.0e+00   ok
+   bitstring LZ78Y (6.3.10)           ours 0.980145173356401   ea 0.980145173356401   rel 0.0e+00   ok
+   symbols MCV (6.3.1)                ours 3.790037390213974   ea 3.790037390213974   rel 0.0e+00   ok
+   symbols t-Tuple (6.3.5)            ours 3.567472672399600   ea 3.567472672399600   rel 0.0e+00   ok
+   symbols LRS (6.3.6)                ours 3.833525522232983   ea 3.833525522232983   rel 0.0e+00   ok
+   symbols MultiMCW (6.3.7)           ours 3.866954682482676   ea 3.866954682482676   rel 0.0e+00   ok
+   symbols Lag (6.3.8)                ours 3.783650612553739   ea 3.783650612553739   rel 0.0e+00   ok
+   symbols MultiMMC (6.3.9)           ours 3.884655279493375   ea 3.884655279493375   rel 0.0e+00   ok
+   symbols LZ78Y (6.3.10)             ours 3.882495664055963   ea 3.882495664055963   rel 0.0e+00   ok
+   reported min(H_orig, 4 H_bit)      ours 3.2154882678767365   ea 3.215488   ok
+
+rand8_short   8-bit symbols (256 distinct), H_original (7 on symbols) and H_bitstring (10 on bits), 80000 bits compared, SHA-256 equal: True
+   bitstring MCV (6.3.1)              ours 0.983386784659150   ea 0.983386784659150   rel 0.0e+00   ok
+   bitstring Collision (6.3.2)        ours 0.832052982215248   ea 0.832052982215248   rel 0.0e+00   ok
+   bitstring Markov (6.3.3)           ours 0.997724976727965   ea 0.997724976727965   rel 0.0e+00   ok
+   bitstring Compression (6.3.4)      ours 0.732611718060656   ea 0.732611718060656   rel 0.0e+00   ok
+   bitstring t-Tuple (6.3.5)          ours 0.910786445735414   ea 0.910786445735414   rel 0.0e+00   ok
+   bitstring LRS (6.3.6)              ours 0.981930357736374   ea 0.981930357736374   rel 0.0e+00   ok
+   bitstring MultiMCW (6.3.7)         ours 0.994537115514506   ea 0.994537115514506   rel 0.0e+00   ok
+   bitstring Lag (6.3.8)              ours 0.989693493887955   ea 0.989693493887955   rel 0.0e+00   ok
+   bitstring MultiMMC (6.3.9)         ours 0.987814544042294   ea 0.987814544042294   rel 0.0e+00   ok
+   bitstring LZ78Y (6.3.10)           ours 0.988081803799903   ea 0.988081803799903   rel 0.0e+00   ok
+   symbols MCV (6.3.1)                ours 7.010454037736041   ea 7.010454037736041   rel 0.0e+00   ok
+   symbols t-Tuple (6.3.5)            ours 7.010454037736041   ea 7.010454037736041   rel 0.0e+00   ok
+   symbols LRS (6.3.6)                ours 7.289198671720652   ea 7.289198671720653   rel 1.2e-16   ok
+   symbols MultiMCW (6.3.7)           ours 7.375192249729911   ea 7.375192249729911   rel 0.0e+00   ok
+   symbols Lag (6.3.8)                ours 6.636441287083911   ea 6.636441287083911   rel 0.0e+00   ok
+   symbols MultiMMC (6.3.9)           ours 7.327627679188088   ea 7.327627679188088   rel 0.0e+00   ok
+   symbols LZ78Y (6.3.10)             ours 7.353355393835384   ea 7.353355393835384   rel 0.0e+00   ok
+   reported min(H_orig, 8 H_bit)      ours 5.860893744485249   ea 5.860894   ok
+
+ringOsc-nist   1-bit symbols (2 distinct), all ten estimates, 1000000 bits compared, SHA-256 equal: True
+   MCV (6.3.1)                        ours 0.993514068761159   ea 0.993514068761159   rel 0.0e+00   ok
+   Collision (6.3.2)                  ours 0.126445736196049   ea 0.126445736196049   rel 0.0e+00   ok
+   Markov (6.3.3)                     ours 0.257979392450109   ea 0.257979392450109   rel 0.0e+00   ok
+   Compression (6.3.4)                ours 0.159322697721579   ea 0.159322697721579   rel 0.0e+00   ok
+   t-Tuple (6.3.5)                    ours 0.201708508170828   ea 0.201708508170828   rel 0.0e+00   ok
+   LRS (6.3.6)                        ours 0.365798634802781   ea 0.365798634802781   rel 0.0e+00   ok
+   MultiMCW (6.3.7)                   ours 0.290519227365945   ea 0.290519227365945   rel 0.0e+00   ok
+   Lag (6.3.8)                        ours 0.251066953571429   ea 0.251066953571429   rel 0.0e+00   ok
+   MultiMMC (6.3.9)                   ours 0.251068940815654   ea 0.251068940815654   rel 0.0e+00   ok
+   LZ78Y (6.3.10)                     ours 0.251073056820698   ea 0.251073056820698   rel 0.0e+00   ok
+
+truerand_1bit   1-bit symbols (2 distinct), all ten estimates, 1000000 bits compared, SHA-256 equal: True
+   MCV (6.3.1)                        ours 0.995043015131226   ea 0.995043015131226   rel 0.0e+00   ok
+   Collision (6.3.2)                  ours 0.900935726908248   ea 0.900935726908248   rel 0.0e+00   ok
+   Markov (6.3.3)                     ours 0.998486475556111   ea 0.998486475556111   rel 0.0e+00   ok
+   Compression (6.3.4)                ours 0.829677083234061   ea 0.829677083234114   rel 6.4e-14   ok
+   t-Tuple (6.3.5)                    ours 0.914226367459774   ea 0.914226367459774   rel 3.6e-16   ok
+   LRS (6.3.6)                        ours 0.985818337227198   ea 0.985818337227198   rel 0.0e+00   ok
+   MultiMCW (6.3.7)                   ours 0.996972248016237   ea 0.996972248016237   rel 0.0e+00   ok
+   Lag (6.3.8)                        ours 0.998291666366300   ea 0.998291666366300   rel 0.0e+00   ok
+   MultiMMC (6.3.9)                   ours 0.996659943803952   ea 0.996659943803952   rel 0.0e+00   ok
+   LZ78Y (6.3.10)                     ours 0.997050047578972   ea 0.997050047578972   rel 0.0e+00   ok
+
+truerand_4bit   4-bit symbols (16 distinct), H_original (7 on symbols) and H_bitstring (10 on bits), 1000000 bits compared, SHA-256 equal: True
+   bitstring MCV (6.3.1)              ours 0.995877147991743   ea 0.995877147991743   rel 0.0e+00   ok
+   bitstring Collision (6.3.2)        ours 0.912168123045541   ea 0.912168123045541   rel 0.0e+00   ok
+   bitstring Markov (6.3.3)           ours 0.999187051675205   ea 0.999187051675205   rel 0.0e+00   ok
+   bitstring Compression (6.3.4)      ours 0.858204777206446   ea 0.858204777206446   rel 0.0e+00   ok
+   bitstring t-Tuple (6.3.5)          ours 0.916624812439335   ea 0.916624812439335   rel 0.0e+00   ok
+   bitstring LRS (6.3.6)              ours 0.992149101498286   ea 0.992149101498286   rel 0.0e+00   ok
+   bitstring MultiMCW (6.3.7)         ours 0.998332026487647   ea 0.998332026487647   rel 0.0e+00   ok
+   bitstring Lag (6.3.8)              ours 0.998447302169337   ea 0.998447302169337   rel 0.0e+00   ok
+   bitstring MultiMMC (6.3.9)         ours 0.996432542468996   ea 0.996432542468996   rel 0.0e+00   ok
+   bitstring LZ78Y (6.3.10)           ours 0.999006590930194   ea 0.999006590930194   rel 0.0e+00   ok
+   symbols MCV (6.3.1)                ours 3.971194336729610   ea 3.971194336729610   rel 0.0e+00   ok
+   symbols t-Tuple (6.3.5)            ours 3.687753694232642   ea 3.687753694232642   rel 0.0e+00   ok
+   symbols LRS (6.3.6)                ours 3.934965665764139   ea 3.934965665764139   rel 1.1e-16   ok
+   symbols MultiMCW (6.3.7)           ours 3.992285280721592   ea 3.992285280721592   rel 0.0e+00   ok
+   symbols Lag (6.3.8)                ours 3.976270969447053   ea 3.976270969447053   rel 0.0e+00   ok
+   symbols MultiMMC (6.3.9)           ours 3.985262644080792   ea 3.985262644080792   rel 0.0e+00   ok
+   symbols LZ78Y (6.3.10)             ours 3.984277226741661   ea 3.984277226741661   rel 0.0e+00   ok
+   reported min(H_orig, 4 H_bit)      ours 3.432819108825782   ea 3.432819   ok
+
+truerand_8bit   8-bit symbols (256 distinct), H_original (7 on symbols) and H_bitstring (10 on bits), 1000000 bits compared, SHA-256 equal: True
+   bitstring MCV (6.3.1)              ours 0.995721790061016   ea 0.995721790061016   rel 0.0e+00   ok
+   bitstring Collision (6.3.2)        ours 0.906353703489308   ea 0.906353703489308   rel 0.0e+00   ok
+   bitstring Markov (6.3.3)           ours 0.999466239674637   ea 0.999466239674637   rel 0.0e+00   ok
+   bitstring Compression (6.3.4)      ours 0.912495540139315   ea 0.912495540139315   rel 0.0e+00   ok
+   bitstring t-Tuple (6.3.5)          ours 0.921622564451184   ea 0.921622564451184   rel 0.0e+00   ok
+   bitstring LRS (6.3.6)              ours 0.977339200905665   ea 0.977339200905665   rel 0.0e+00   ok
+   bitstring MultiMCW (6.3.7)         ours 0.996744783452214   ea 0.996744783452214   rel 0.0e+00   ok
+   bitstring Lag (6.3.8)              ours 0.998539538737155   ea 0.998539538737155   rel 0.0e+00   ok
+   bitstring MultiMMC (6.3.9)         ours 0.995687263446569   ea 0.995687263446569   rel 0.0e+00   ok
+   bitstring LZ78Y (6.3.10)           ours 0.996690148954143   ea 0.996690148954143   rel 0.0e+00   ok
+   symbols MCV (6.3.1)                ours 7.865118002899590   ea 7.865118002899590   rel 0.0e+00   ok
+   symbols t-Tuple (6.3.5)            ours 7.865118002899590   ea 7.865118002899590   rel 0.0e+00   ok
+   symbols LRS (6.3.6)                ours 7.939199033369925   ea 7.939199033369926   rel 1.1e-16   ok
+   symbols MultiMCW (6.3.7)           ours 7.988579819367018   ea 7.988579819367018   rel 0.0e+00   ok
+   symbols Lag (6.3.8)                ours 7.939764556109469   ea 7.939764556109469   rel 0.0e+00   ok
+   symbols MultiMMC (6.3.9)           ours 7.926808819751739   ea 7.926808819751739   rel 0.0e+00   ok
+   symbols LZ78Y (6.3.10)             ours 7.926787180805868   ea 7.926787180805868   rel 0.0e+00   ok
+   reported min(H_orig, 8 H_bit)      ours 7.250829627914462   ea 7.25083   ok
+
+RESULT: all estimates match ea_non_iid; 158 estimates, largest relative difference 6.4e-14
+
+real	3m15.362s
+user	5m52.970s
+sys	0m2.594s

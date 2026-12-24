@@ -1,0 +1,30 @@
+biased-random-bits  non-IID  W=1 H_I=0.017766579116465196   X_max 992, X_cutoff 999 (exact 999, text 999)  PASS H = 0.017729, H_r 0.017767, H_c 0.017729
+   25 values: 25 match
+biased-random-bits  IID  W=1 H_I=0.028633069781464744   X_max 992, X_cutoff 996 (exact 996, text 996)  PASS H = 0.028633, H_r 0.028633, H_c 0.028633
+   30 values: 28 match; rows chi-square goodness of fit P (rel 2.5e-16; identical to -ffp-contract=off); cols chi-square goodness of fit P (rel 3.3e-16; identical to -ffp-contract=off)
+biased-random-bytes  non-IID  W=8 H_I=0.25774087100648113   X_max 848, X_cutoff 885 (exact 886, text 886)  PASS H = 0.257741, H_r 0.291160, H_c 0.317408
+   19 values: 19 match
+biased-random-bytes  IID  W=8 H_I=0.31965065183818203   X_max 848, X_cutoff 855 (exact 855, text 855)  PASS H = 0.319651, H_r 0.319651, H_c 0.319651
+   30 values: 27 match; rows chi-square independence P (rel 1.5e-12; identical to -ffp-contract=off); cols chi-square independence P (rel 1.8e-12; identical to -ffp-contract=off); cols chi-square goodness of fit P (rel 9.1e-13; identical to -ffp-contract=off)
+data.pi  non-IID  W=1 H_I=0.56953759345777466   X_max 627, X_cutoff 738 (exact 738, text 738)  PASS H = 0.569140, H_r 0.569140, H_c 0.610105
+   25 values: 25 match
+normal  non-IID  W=8 H_I=4.1000957831103086   X_max 40, X_cutoff 98 (exact 99, text 94)  PASS H = 4.100096, H_r 5.529118, H_c 5.549937
+   19 values: 19 match
+normal  IID  W=8 H_I=5.622155277204775   X_max 40, X_cutoff 48 (exact 47, text 43)  PASS H = 5.622155, H_r 5.622155, H_c 5.622155
+   30 values: 29 match; cols chi-square independence P (rel 7.3e-12; identical to -ffp-contract=off)
+ringOsc-nist  non-IID  W=1 H_I=0.12644573619605429   X_max 647, X_cutoff 952 (exact 952, text 952)  PASS H = 0.126446, H_r 0.126446, H_c 0.508237
+   25 values: 25 match
+truerand_1bit  non-IID  W=1 H_I=0.82967708323406131   X_max 556, X_cutoff 630 (exact 631, text 631)  PASS H = 0.829677, H_r 0.829677, H_c 0.849668
+   25 values: 25 match
+truerand_1bit  IID  W=1 H_I=0.9950430151312257   X_max 556, X_cutoff 572 (exact 572, text 571)  PASS H = 0.995043, H_r 0.995043, H_c 0.995043
+   30 values: 28 match; rows chi-square goodness of fit P (rel 3.5e-16; identical to -ffp-contract=off); cols chi-square independence P (rel 3.6e-16; identical to -ffp-contract=off)
+truerand_4bit  non-IID  W=4 H_I=3.6025063685670382   X_max 96, X_cutoff 128 (exact 128, text 123)  PASS H = 3.602506, H_r 3.687754, H_c 3.883929
+   19 values: 19 match
+truerand_4bit  IID  W=4 H_I=3.9711943367296096   X_max 96, X_cutoff 104 (exact 105, text 100)  PASS H = 3.971194, H_r 3.971194, H_c 3.971194
+   30 values: 26 match; rows chi-square independence P (rel 3.8e-14; identical to -ffp-contract=off); rows chi-square goodness of fit P (rel 2.8e-14; identical to -ffp-contract=off); cols chi-square independence P (rel 5.7e-14; identical to -ffp-contract=off); cols chi-square goodness of fit P (rel 2.9e-14; identical to -ffp-contract=off)
+truerand_8bit  non-IID  W=8 H_I=7.233861455178495   X_max 16, X_cutoff 24 (exact 25, text 21)  PASS H = 6.638405, H_r 7.865118, H_c 6.638405
+   19 values: 19 match
+truerand_8bit  IID  W=8 H_I=7.86511800289959   X_max 16, X_cutoff 20 (exact 20, text 16)  PASS H = 7.865118, H_r 7.865118, H_c 7.865118
+   30 values: 26 match; rows chi-square independence P (rel 5.8e-11; identical to -ffp-contract=off); rows chi-square goodness of fit P (rel 2.8e-16; identical to -ffp-contract=off); cols chi-square independence P (rel 1.3e-16; identical to -ffp-contract=off); cols chi-square goodness of fit P (rel 3.7e-16; identical to -ffp-contract=off)
+
+RESULT: 356 values. 136 non-IID estimates (rows and columns) within 1e-12 of ea_restart, largest relative difference 6.4e-14. Of the other 220 values 204 identical to ea_restart, 16 identical to the -ffp-contract=off build only (largest relative difference 5.8e-11)

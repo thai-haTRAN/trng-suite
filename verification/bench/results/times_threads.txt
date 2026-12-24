@@ -1,0 +1,9 @@
+# threads start Thu Dec 24 09:14:38 +07 2026, logical cpus 20
+ea_non_iid_1bit rc=0 wall=.545492101
+ea_non_iid_8bit rc=0 wall=7.986036968
+ea_iid_1bit rc=0 wall=8.661861386
+ea_iid_8bit rc=0 wall=4.016944990
+ea_iid_normal rc=0 wall=2.726701024
+ea_restart rc=0 wall=16.928838773
+ea_iid_ringosc rc=0 wall=286.129650226
+# threads done Thu Dec 24 09:20:05 +07 2026

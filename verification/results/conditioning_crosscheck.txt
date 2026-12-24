@@ -1,0 +1,25 @@
+PART A: 12120 cases (2424 vetted, 9696 non-vetted), 55752 printed values; 55752 identical
+PART B: h' from 11 files x 2 modes: 13 identical, all within 1e-12: yes; largest relative difference 1.7e-14
+   biased-random-bits   non-IID  ours 0.017766579116465193   ea 0.01776657911646519275028   identical
+   biased-random-bits   IID      ours 0.028633069781464744   ea 0.02863306978146474418567   identical
+   biased-random-bytes  non-IID  ours 0.032217608875810308   ea 0.03221760887581014143332   rel 5.2e-15
+   biased-random-bytes  IID      ours 0.1518273250765238   ea 0.1518273250765238002735   identical
+   data.pi              non-IID  ours 0.56953759345777777   ea 0.5695375934577777687906   identical
+   data.pi              IID      ours 0.81114057970407472   ea 0.8111405797040746046278   rel 1.4e-16
+   normal               non-IID  ours 0.51251197288879202   ea 0.5125119728887920222959   identical
+   normal               IID      ours 0.99631546080565225   ea 0.9963154608056521421843   rel 1.1e-16
+   rand1_short          non-IID  ours 0.61171620479395572   ea 0.6117162047939450619793   rel 1.7e-14
+   rand1_short          IID      ours 0.96105882570055146   ea 0.9610588257005513446173   rel 1.2e-16
+   rand4_short          non-IID  ours 0.80387206696918412   ea 0.8038720669691841180792   identical
+   rand4_short          IID      ours 0.97918948296240249   ea 0.9791894829624023799397   rel 1.1e-16
+   rand8_short          non-IID  ours 0.73261171806067371   ea 0.7326117180606737111503   identical
+   rand8_short          IID      ours 0.98338678465915053   ea 0.9833867846591505257336   identical
+   ringOsc-nist         non-IID  ours 0.12644573619604835   ea 0.1264457361960483194884   rel 2.2e-16
+   ringOsc-nist         IID      ours 0.99351406876115878   ea 0.9935140687611587750893   identical
+   truerand_1bit        non-IID  ours 0.82967708323411427   ea 0.8296770832341142654087   identical
+   truerand_1bit        IID      ours 0.99504301513122606   ea 0.9950430151312259496876   rel 1.1e-16
+   truerand_4bit        non-IID  ours 0.90062659214175933   ea 0.9006265921417593300901   identical
+   truerand_4bit        IID      ours 0.9977303858221569   ea 0.9977303858221568955144   identical
+   truerand_8bit        non-IID  ours 0.90423268189745631   ea 0.9042326818974563140685   identical
+   truerand_8bit        IID      ours 0.99819928011982784   ea 0.9981992801198277254215   rel 1.1e-16
+   round-to-nearest h' (as ea_non_iid) differs from the tool's by up to 1.6e-13 relative (truerand_8bit)

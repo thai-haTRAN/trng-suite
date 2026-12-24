@@ -1,0 +1,233 @@
+reference vectors : NIST STS 2.1.2 (sts-2_1_2.zip in Code/)
+                    NIST SP800-90B_EntropyAssessment v1.1.8, commit 68ed165fd7a3eeef26b87a546ba23f338e82a3f3
+numpy 2.5.3, long double 80-bit (P_local bit-exact)
+tolerance         : |delta| <= 1e-15
+
+========================================================================
+SP800-22 vs NIST STS 2.1.2
+========================================================================
+  -- pi  (1 s)
+     Frequency (monobit)        |delta|  1.1e-16
+     Block frequency            |delta|  0.0e+00
+     Cumulative sums            |delta|  3.3e-16
+     Runs                       |delta|  0.0e+00
+     Longest run of ones        |delta|  0.0e+00
+     Binary matrix rank         |delta|  0.0e+00
+     DFT spectral               |delta|  0.0e+00
+     Non-overlapping template   |delta|  4.4e-16
+     Overlapping template       |delta|  0.0e+00
+     Maurer universal           |delta|  0.0e+00
+     Approximate entropy        |delta|  0.0e+00
+     Random excursions          |delta|  0.0e+00
+     Random excursions variant  |delta|  1.1e-16
+     Serial                     |delta|  0.0e+00
+     Linear complexity          |delta|  0.0e+00
+  -- e  (1 s)
+     Frequency (monobit)        |delta|  0.0e+00
+     Block frequency            |delta|  0.0e+00
+     Cumulative sums            |delta|  2.2e-16
+     Runs                       |delta|  1.1e-16
+     Longest run of ones        |delta|  0.0e+00
+     Binary matrix rank         |delta|  0.0e+00
+     DFT spectral               |delta|  0.0e+00
+     Non-overlapping template   |delta|  4.4e-16
+     Overlapping template       |delta|  0.0e+00
+     Maurer universal           |delta|  5.6e-17
+     Approximate entropy        |delta|  0.0e+00
+     Random excursions          |delta|  0.0e+00
+     Random excursions variant  |delta|  1.7e-16
+     Serial                     |delta|  0.0e+00
+     Linear complexity          |delta|  0.0e+00
+  -- sqrt2  (1 s)
+     Frequency (monobit)        |delta|  0.0e+00
+     Block frequency            |delta|  0.0e+00
+     Cumulative sums            |delta|  1.1e-16
+     Runs                       |delta|  0.0e+00
+     Longest run of ones        |delta|  0.0e+00
+     Binary matrix rank         |delta|  0.0e+00
+     DFT spectral               |delta|  1.1e-16
+     Non-overlapping template   |delta|  5.6e-16
+     Overlapping template       |delta|  0.0e+00
+     Maurer universal           |delta|  2.8e-17
+     Approximate entropy        |delta|  0.0e+00
+     Random excursions          |delta|  0.0e+00
+     Random excursions variant  |delta|  1.1e-16
+     Serial                     |delta|  0.0e+00
+     Linear complexity          |delta|  0.0e+00
+  -- sqrt3  (1 s)
+     Frequency (monobit)        |delta|  1.1e-16
+     Block frequency            |delta|  0.0e+00
+     Cumulative sums            |delta|  6.7e-16
+     Runs                       |delta|  5.6e-17
+     Longest run of ones        |delta|  0.0e+00
+     Binary matrix rank         |delta|  0.0e+00
+     DFT spectral               |delta|  0.0e+00
+     Non-overlapping template   |delta|  5.6e-16
+     Overlapping template       |delta|  0.0e+00
+     Maurer universal           |delta|  2.8e-17
+     Approximate entropy        |delta|  0.0e+00
+     Random excursions          |delta|  0.0e+00
+     Random excursions variant  |delta|  1.1e-16
+     Serial                     |delta|  0.0e+00
+     Linear complexity          |delta|  0.0e+00
+  -- sha1  (1 s)
+     Frequency (monobit)        |delta|  0.0e+00
+     Block frequency            |delta|  0.0e+00
+     Cumulative sums            |delta|  6.7e-16
+     Runs                       |delta|  0.0e+00
+     Longest run of ones        |delta|  0.0e+00
+     Binary matrix rank         |delta|  0.0e+00
+     DFT spectral               |delta|  2.8e-17
+     Non-overlapping template   |delta|  4.4e-16
+     Overlapping template       |delta|  0.0e+00
+     Maurer universal           |delta|  0.0e+00
+     Approximate entropy        |delta|  0.0e+00
+     Random excursions          |delta|  0.0e+00
+     Random excursions variant  |delta|  0.0e+00
+     Serial                     |delta|  0.0e+00
+     Linear complexity          |delta|  0.0e+00
+
+  test (max over sets)          |delta|   verdict
+  Frequency (monobit)           1.1e-16   ok
+  Block frequency               0.0e+00   ok
+  Cumulative sums               6.7e-16   ok
+  Runs                          1.1e-16   ok
+  Longest run of ones           0.0e+00   ok
+  Binary matrix rank            0.0e+00   ok
+  DFT spectral                  1.1e-16   ok
+  Non-overlapping template      5.6e-16   ok
+  Overlapping template          0.0e+00   ok
+  Maurer universal              5.6e-17   ok
+  Approximate entropy           0.0e+00   ok
+  Random excursions             0.0e+00   ok
+  Random excursions variant     1.7e-16   ok
+  Serial                        0.0e+00   ok
+  Linear complexity             0.0e+00   ok
+
+========================================================================
+SP800-90B non-IID vs ea_non_iid v1.1.8
+========================================================================
+  -- pi  (8 s)
+     MCV (6.3.1)                |delta|  0.0e+00
+     Collision (6.3.2)          |delta|  0.0e+00
+     Markov (6.3.3)             |delta|  1.1e-16
+     Compression (6.3.4)        |delta|  0.0e+00
+     t-Tuple (6.3.5)            |delta|  1.1e-16
+     LRS (6.3.6)                |delta|  0.0e+00
+     MultiMCW (6.3.7)           |delta|  0.0e+00
+     Lag (6.3.8)                |delta|  0.0e+00
+     MultiMMC (6.3.9)           |delta|  0.0e+00
+     LZ78Y (6.3.10)             |delta|  0.0e+00
+  -- e  (6 s)
+     MCV (6.3.1)                |delta|  0.0e+00
+     Collision (6.3.2)          |delta|  0.0e+00
+     Markov (6.3.3)             |delta|  0.0e+00
+     Compression (6.3.4)        |delta|  0.0e+00
+     t-Tuple (6.3.5)            |delta|  0.0e+00
+     LRS (6.3.6)                |delta|  0.0e+00
+     MultiMCW (6.3.7)           |delta|  0.0e+00
+     Lag (6.3.8)                |delta|  0.0e+00
+     MultiMMC (6.3.9)           |delta|  0.0e+00
+     LZ78Y (6.3.10)             |delta|  0.0e+00
+  -- sqrt2  (6 s)
+     MCV (6.3.1)                |delta|  0.0e+00
+     Collision (6.3.2)          |delta|  0.0e+00
+     Markov (6.3.3)             |delta|  0.0e+00
+     Compression (6.3.4)        |delta|  0.0e+00
+     t-Tuple (6.3.5)            |delta|  0.0e+00
+     LRS (6.3.6)                |delta|  1.1e-16
+     MultiMCW (6.3.7)           |delta|  0.0e+00
+     Lag (6.3.8)                |delta|  0.0e+00
+     MultiMMC (6.3.9)           |delta|  0.0e+00
+     LZ78Y (6.3.10)             |delta|  0.0e+00
+  -- sqrt3  (6 s)
+     MCV (6.3.1)                |delta|  0.0e+00
+     Collision (6.3.2)          |delta|  0.0e+00
+     Markov (6.3.3)             |delta|  0.0e+00
+     Compression (6.3.4)        |delta|  0.0e+00
+     t-Tuple (6.3.5)            |delta|  1.1e-16
+     LRS (6.3.6)                |delta|  0.0e+00
+     MultiMCW (6.3.7)           |delta|  0.0e+00
+     Lag (6.3.8)                |delta|  0.0e+00
+     MultiMMC (6.3.9)           |delta|  0.0e+00
+     LZ78Y (6.3.10)             |delta|  0.0e+00
+  -- sha1  (6 s)
+     MCV (6.3.1)                |delta|  0.0e+00
+     Collision (6.3.2)          |delta|  0.0e+00
+     Markov (6.3.3)             |delta|  0.0e+00
+     Compression (6.3.4)        |delta|  0.0e+00
+     t-Tuple (6.3.5)            |delta|  1.1e-16
+     LRS (6.3.6)                |delta|  2.2e-16
+     MultiMCW (6.3.7)           |delta|  0.0e+00
+     Lag (6.3.8)                |delta|  0.0e+00
+     MultiMMC (6.3.9)           |delta|  0.0e+00
+     LZ78Y (6.3.10)             |delta|  0.0e+00
+  -- bms_p0.3  (11 s)
+     MCV (6.3.1)                |delta|  0.0e+00
+     Collision (6.3.2)          |delta|  0.0e+00
+     Markov (6.3.3)             |delta|  1.1e-16
+     Compression (6.3.4)        |delta|  0.0e+00
+     t-Tuple (6.3.5)            |delta|  0.0e+00
+     LRS (6.3.6)                |delta|  1.1e-16
+     MultiMCW (6.3.7)           |delta|  0.0e+00
+     Lag (6.3.8)                |delta|  0.0e+00
+     MultiMMC (6.3.9)           |delta|  0.0e+00
+     LZ78Y (6.3.10)             |delta|  0.0e+00
+  -- markov_0.8  (12 s)
+     MCV (6.3.1)                |delta|  0.0e+00
+     Collision (6.3.2)          |delta|  0.0e+00
+     Markov (6.3.3)             |delta|  0.0e+00
+     Compression (6.3.4)        |delta|  0.0e+00
+     t-Tuple (6.3.5)            |delta|  1.1e-16
+     LRS (6.3.6)                |delta|  0.0e+00
+     MultiMCW (6.3.7)           |delta|  0.0e+00
+     Lag (6.3.8)                |delta|  0.0e+00
+     MultiMMC (6.3.9)           |delta|  0.0e+00
+     LZ78Y (6.3.10)             |delta|  0.0e+00
+  -- zero_beat  (7 s)
+     MCV (6.3.1)                |delta|  0.0e+00
+     Collision (6.3.2)          |delta|  0.0e+00
+     Markov (6.3.3)             |delta|  0.0e+00
+     Compression (6.3.4)        |delta|  0.0e+00
+     t-Tuple (6.3.5)            |delta|  1.1e-16
+     LRS (6.3.6)                |delta|  3.9e-17
+     MultiMCW (6.3.7)           |delta|  0.0e+00
+     Lag (6.3.8)                |delta|  0.0e+00
+     MultiMMC (6.3.9)           |delta|  0.0e+00
+     LZ78Y (6.3.10)             |delta|  0.0e+00
+  -- zero_lfsr  (6 s)
+     MCV (6.3.1)                |delta|  0.0e+00
+     Collision (6.3.2)          |delta|  0.0e+00
+     Markov (6.3.3)             |delta|  1.1e-16
+     Compression (6.3.4)        |delta|  0.0e+00
+     t-Tuple (6.3.5)            |delta|  1.1e-16
+     LRS (6.3.6)                |delta|  2.2e-16
+     MultiMCW (6.3.7)           |delta|  0.0e+00
+     Lag (6.3.8)                |delta|  0.0e+00
+     MultiMMC (6.3.9)           |delta|  0.0e+00
+     LZ78Y (6.3.10)             |delta|  0.0e+00
+  -- zero_psgrid  (1 s)
+     MCV (6.3.1)                |delta|  0.0e+00
+     Collision (6.3.2)          |delta|  0.0e+00
+     Markov (6.3.3)             |delta|  1.1e-16
+     Compression (6.3.4)        |delta|  0.0e+00
+     t-Tuple (6.3.5)            |delta|      n/a
+     LRS (6.3.6)                |delta|      n/a
+     MultiMCW (6.3.7)           |delta|  0.0e+00
+     Lag (6.3.8)                |delta|  0.0e+00
+     MultiMMC (6.3.9)           |delta|  0.0e+00
+     LZ78Y (6.3.10)             |delta|  0.0e+00
+
+  test (max over sets)          |delta|   verdict
+  MCV (6.3.1)                   0.0e+00   ok
+  Collision (6.3.2)             0.0e+00   ok
+  Markov (6.3.3)                1.1e-16   ok
+  Compression (6.3.4)           0.0e+00   ok
+  t-Tuple (6.3.5)               1.1e-16   ok
+  LRS (6.3.6)                   2.2e-16   ok
+  MultiMCW (6.3.7)              0.0e+00   ok
+  Lag (6.3.8)                   0.0e+00   ok
+  MultiMMC (6.3.9)              0.0e+00   ok
+  LZ78Y (6.3.10)                0.0e+00   ok
+
+RESULT: every value agrees with the reference

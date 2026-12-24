@@ -1,0 +1,64 @@
+== stsv3: 11 of 15 tests agree  {'sts': 914, 'within1e6': 894, 'within1e15': 1}
+  Frequency                sts    5 port    5  <=1e-6    5  <=1e-15    0  max 4.6e-07  
+  BlockFrequency           sts    5 port    5  <=1e-6    0  <=1e-15    0  max 7.3e-01  
+  Runs                     sts    5 port    5  <=1e-6    5  <=1e-15    0  max 4.2e-07  
+  LongestRun               sts    5 port    5  <=1e-6    0  <=1e-15    0  max 1.8e-02  
+  Rank                     sts    5 port    5  <=1e-6    5  <=1e-15    0  max 2.5e-07  
+  FFT                      sts    5 port    5  <=1e-6    5  <=1e-15    0  max 4.4e-07  
+  NonOverlappingTemplate   sts  740 port  740  <=1e-6  740  <=1e-15    0  max 5.0e-07  
+  OverlappingTemplate      sts    5 port    5  <=1e-6    0  <=1e-15    0  max 9.0e-02  
+  Universal                sts    5 port    5  <=1e-6    0  <=1e-15    0  max 3.5e-01  
+  LinearComplexity         sts    5 port    5  <=1e-6    5  <=1e-15    0  max 4.8e-07  
+  Serial                   sts   10 port   10  <=1e-6   10  <=1e-15    0  max 4.1e-07  
+  ApproximateEntropy       sts    5 port    5  <=1e-6    5  <=1e-15    0  max 3.9e-07  
+  CumulativeSums           sts   10 port   10  <=1e-6   10  <=1e-15    0  max 4.8e-07  
+  RandomExcursions         sts   32 port   32  <=1e-6   32  <=1e-15    0  max 4.9e-07  sha1 not eligible in STS
+  RandomExcursionsVariant  sts   72 port   72  <=1e-6   72  <=1e-15    1  max 4.9e-07  sha1 not eligible in STS
+== dj: 7 of 15 tests agree  {'sts': 914, 'within1e6': 108, 'within1e15': 107}
+  Frequency                sts    5 port    5  <=1e-6    5  <=1e-15    5  max 0.0e+00  
+  BlockFrequency           sts    5 port    5  <=1e-6    0  <=1e-15    0  max 7.0e-01  
+  Runs                     sts    5 port    5  <=1e-6    5  <=1e-15    5  max 0.0e+00  
+  LongestRun               sts    5 port    5  <=1e-6    0  <=1e-15    0  max 1.7e-01  
+  Rank                     sts    5 port    5  <=1e-6    5  <=1e-15    5  max 5.6e-17  
+  FFT                      sts    5 port    5  <=1e-6    5  <=1e-15    5  max 0.0e+00  
+  NonOverlappingTemplate   sts  740 port    5  <=1e-6    0  <=1e-15    0  max 6.3e-01  count 1 vs 148
+  OverlappingTemplate      sts    5 port    5  <=1e-6    0  <=1e-15    0  max 7.9e-01  
+  Universal                sts    5 port    5  <=1e-6    5  <=1e-15    5  max 0.0e+00  
+  LinearComplexity         sts    5 port    5  <=1e-6    0  <=1e-15    0  max 8.1e-01  
+  Serial                   sts   10 port   10  <=1e-6    0  <=1e-15    0  max 7.9e-01  
+  ApproximateEntropy       sts    5 port    5  <=1e-6    0  <=1e-15    0  max 5.8e-01  
+  CumulativeSums           sts   10 port   10  <=1e-6   10  <=1e-15   10  max 4.4e-16  
+  RandomExcursions         sts   32 port   32  <=1e-6    1  <=1e-15    0  max 8.0e-03  sha1 not eligible in STS
+  RandomExcursionsVariant  sts   72 port   72  <=1e-6   72  <=1e-15   72  max 0.0e+00  sha1 not eligible in STS
+== nistrng: 3 of 15 tests agree  {'sts': 914, 'within1e6': 15, 'within1e15': 10}
+  Frequency                sts    5 port    5  <=1e-6    5  <=1e-15    5  max 0.0e+00  
+  BlockFrequency           sts    5 port    5  <=1e-6    0  <=1e-15    0  max 7.0e-01  
+  Runs                     sts    5 port    5  <=1e-6    5  <=1e-15    5  max 0.0e+00  
+  LongestRun               sts    5 port    5  <=1e-6    0  <=1e-15    0  max 1.7e-01  
+  Rank                     sts    5 port    5  <=1e-6    5  <=1e-15    0  max 7.6e-09  
+  FFT                      sts    5 port    5  <=1e-6    0  <=1e-15    0  max 8.5e-01  
+  NonOverlappingTemplate   sts  740 port    5  <=1e-6    0  <=1e-15    0  max 5.3e-01  count 1 vs 148
+  OverlappingTemplate      sts    5 port    0  <=1e-6    0  <=1e-15    0  max 0.0e+00  error
+  Universal                sts    5 port    5  <=1e-6    0  <=1e-15    0  max 6.6e-01  
+  LinearComplexity         sts    5 port    5  <=1e-6    0  <=1e-15    0  max 8.3e-01  
+  Serial                   sts   10 port   10  <=1e-6    0  <=1e-15    0  max 9.3e-01  
+  ApproximateEntropy       sts    5 port    5  <=1e-6    0  <=1e-15    0  max 9.8e-01  
+  CumulativeSums           sts   10 port   10  <=1e-6    0  <=1e-15    0  max 5.5e-01  
+  RandomExcursions         sts   32 port   32  <=1e-6    0  <=1e-15    0  max 9.5e-01  sha1 not eligible in STS
+  RandomExcursionsVariant  sts   72 port   38  <=1e-6    0  <=1e-15    0  max 1.0e+00  count 10 vs 18; count 9 vs 18; sha1 not eligible in STS
+== stevenang: 14 of 15 tests agree  {'sts': 914, 'within1e6': 179, 'within1e15': 139}
+  Frequency                sts    5 port    5  <=1e-6    5  <=1e-15    5  max 1.1e-16  
+  BlockFrequency           sts    5 port    5  <=1e-6    5  <=1e-15    0  max 2.8e-12  
+  Runs                     sts    5 port    5  <=1e-6    5  <=1e-15    5  max 1.1e-16  
+  LongestRun               sts    5 port    5  <=1e-6    5  <=1e-15    5  max 1.1e-16  
+  Rank                     sts    5 port    5  <=1e-6    5  <=1e-15    0  max 3.4e-09  
+  FFT                      sts    5 port    5  <=1e-6    5  <=1e-15    5  max 1.1e-16  
+  NonOverlappingTemplate   sts  740 port    5  <=1e-6    5  <=1e-15    5  max 1.1e-16  count 1 vs 148
+  OverlappingTemplate      sts    5 port    5  <=1e-6    5  <=1e-15    5  max 1.0e-15  
+  Universal                sts    5 port    5  <=1e-6    5  <=1e-15    5  max 5.6e-17  
+  LinearComplexity         sts    5 port    5  <=1e-6    5  <=1e-15    5  max 1.1e-16  
+  Serial                   sts   10 port   10  <=1e-6   10  <=1e-15    0  max 3.7e-12  
+  ApproximateEntropy       sts    5 port    5  <=1e-6    5  <=1e-15    1  max 1.3e-13  
+  CumulativeSums           sts   10 port   10  <=1e-6   10  <=1e-15   10  max 6.7e-16  
+  RandomExcursions         sts   32 port   32  <=1e-6   32  <=1e-15   16  max 5.8e-09  sha1 not eligible in STS
+  RandomExcursionsVariant  sts   72 port   72  <=1e-6   72  <=1e-15   72  max 1.7e-16  sha1 not eligible in STS

@@ -1,0 +1,120 @@
+Opening file: 'biased-random-bytes.bin' (SHA-256 hash 146bd7497d8e2d61a6e8559c9342ee79f6005a390ee4d776ba43500d00eb508d)
+Loaded 1000000 samples made up of 256 distinct 8-bit-wide symbols.
+H_I: 0.257741
+ALPHA: 5.0251553006530614e-06, X_cutoff: 885
+X_max: 848
+
+Restart Sanity Check Passed...
+
+Running non-IID tests...
+
+Running Most Common Value Estimate...
+Literal Most Common Value Estimate: Mode count = 800234
+Literal Most Common Value Estimate: p-hat = 0.800234
+Literal Most Common Value Estimate: p_u = 0.80126387990272308
+Literal Most Common Value Estimate: min entropy = 0.31965065183818203
+	Most Common Value Estimate (Rows) = 0.319651 / 8 bit(s)
+Literal Most Common Value Estimate: Mode count = 800234
+Literal Most Common Value Estimate: p-hat = 0.800234
+Literal Most Common Value Estimate: p_u = 0.80126387990272308
+Literal Most Common Value Estimate: min entropy = 0.31965065183818203
+	Most Common Value Estimate (Cols) = 0.319651 / 8 bit(s)
+
+Running Tuple Estimates...
+Literal t-Tuple Estimate: t = 50
+Literal t-Tuple Estimate: p-hat_max = 0.8162472249006747310402
+Literal t-Tuple Estimate: p_u = 0.8172447988718301863272
+Literal t-Tuple Estimate: min entropy = 0.29115980449860812
+Literal LRS Estimate: u = 51
+Literal LRS Estimate: v = 71
+Literal LRS Estimate: p-hat = 0.6965350422770661138858
+Literal LRS Estimate: p_u = 0.697719291357720267175
+Literal LRS Estimate: min entropy = 0.51928137137655883
+Literal t-Tuple Estimate: t = 43
+Literal t-Tuple Estimate: p-hat_max = 0.8014829868801355039791
+Literal t-Tuple Estimate: p_u = 0.8025104430793316003879
+Literal t-Tuple Estimate: min entropy = 0.31740792872004187
+Literal LRS Estimate: u = 44
+Literal LRS Estimate: v = 56
+Literal LRS Estimate: p-hat = 0.6282514532266596646846
+Literal LRS Estimate: p_u = 0.6294962793320589197472
+Literal LRS Estimate: min entropy = 0.66773024403608183
+	T-Tuple Test Estimate (Rows) = 0.291160 / 8 bit(s)
+	T-Tuple Test Estimate (Cols) = 0.317408 / 8 bit(s)
+	LRS Test Estimate (Rows) = 0.519281 / 8 bit(s)
+	LRS Test Estimate (Cols) = 0.667730 / 8 bit(s)
+
+Running Predictor Estimates...
+Literal MultiMCW Prediction Estimate: C = 800186
+Literal MultiMCW Prediction Estimate: r = 73
+Literal MultiMCW Prediction Estimate: N = 999937
+Literal MultiMCW Prediction Estimate: P_global = 0.80023641489413833
+Literal MultiMCW Prediction Estimate: P_global' = 0.80126632256850894
+Literal MultiMCW Prediction Estimate: P_local can't change the result.
+Literal MultiMCW Prediction Estimate: min entropy = 0.31964625376592054
+	Multi Most Common in Window (MultiMCW) Prediction Test Estimate (Rows) = 0.319646 / 8 bit(s)
+Literal MultiMCW Prediction Estimate: C = 800191
+Literal MultiMCW Prediction Estimate: r = 58
+Literal MultiMCW Prediction Estimate: N = 999937
+Literal MultiMCW Prediction Estimate: P_global = 0.80024141520915815
+Literal MultiMCW Prediction Estimate: P_global' = 0.80127131321122236
+Literal MultiMCW Prediction Estimate: P_local can't change the result.
+Literal MultiMCW Prediction Estimate: min entropy = 0.31963726804810305
+	Multi Most Common in Window (MultiMCW) Prediction Test Estimate (Cols) = 0.319637 / 8 bit(s)
+Literal Lag Prediction Estimate: C = 639881
+Literal Lag Prediction Estimate: r = 53
+Literal Lag Prediction Estimate: N = 999999
+Literal Lag Prediction Estimate: P_global = 0.63988163988163993
+Literal Lag Prediction Estimate: P_global' = 0.64111812806505841
+Literal Lag Prediction Estimate: P_local = 0.72383949597417785
+Literal Lag Prediction Estimate: min entropy = 0.4662582650278479
+	Lag Prediction Test Estimate (Rows) = 0.466258 / 8 bit(s)
+Literal Lag Prediction Estimate: C = 638518
+Literal Lag Prediction Estimate: r = 37
+Literal Lag Prediction Estimate: N = 999999
+Literal Lag Prediction Estimate: P_global = 0.63851863851863855
+Literal Lag Prediction Estimate: P_global' = 0.63975614436119466
+Literal Lag Prediction Estimate: P_local can't change the result.
+Literal Lag Prediction Estimate: min entropy = 0.64440599659003917
+	Lag Prediction Test Estimate (Cols) = 0.644406 / 8 bit(s)
+Literal MultiMMC Prediction Estimate: C = 799884
+Literal MultiMMC Prediction Estimate: r = 73
+Literal MultiMMC Prediction Estimate: N = 999998
+Literal MultiMMC Prediction Estimate: P_global = 0.79988559977119955
+Literal MultiMMC Prediction Estimate: P_global' = 0.80091615397922022
+Literal MultiMMC Prediction Estimate: P_local can't change the result.
+Literal MultiMMC Prediction Estimate: min entropy = 0.32027687668519533
+	Multi Markov Model with Counting (MultiMMC) Prediction Test Estimate (Rows) = 0.320277 / 8 bit(s)
+Literal MultiMMC Prediction Estimate: C = 799884
+Literal MultiMMC Prediction Estimate: r = 58
+Literal MultiMMC Prediction Estimate: N = 999998
+Literal MultiMMC Prediction Estimate: P_global = 0.79988559977119955
+Literal MultiMMC Prediction Estimate: P_global' = 0.80091615397922022
+Literal MultiMMC Prediction Estimate: P_local can't change the result.
+Literal MultiMMC Prediction Estimate: min entropy = 0.32027687668519533
+	Multi Markov Model with Counting (MultiMMC) Prediction Test Estimate (Cols) = 0.320277 / 8 bit(s)
+Literal LZ78Y Prediction Estimate: C = 799263
+Literal LZ78Y Prediction Estimate: r = 73
+Literal LZ78Y Prediction Estimate: N = 999983
+Literal LZ78Y Prediction Estimate: P_global = 0.79927658770199095
+Literal LZ78Y Prediction Estimate: P_global' = 0.80030832361977911
+Literal LZ78Y Prediction Estimate: P_local can't change the result.
+Literal LZ78Y Prediction Estimate: min entropy = 0.32137218080982766
+	LZ78Y Prediction Test Estimate (Rows) = 0.321372 / 8 bit(s)
+Literal LZ78Y Prediction Estimate: C = 797415
+Literal LZ78Y Prediction Estimate: r = 58
+Literal LZ78Y Prediction Estimate: N = 999983
+Literal LZ78Y Prediction Estimate: P_global = 0.79742855628545684
+Literal LZ78Y Prediction Estimate: P_global' = 0.79846383191750059
+Literal LZ78Y Prediction Estimate: P_local can't change the result.
+Literal LZ78Y Prediction Estimate: min entropy = 0.32470103564788938
+	LZ78Y Prediction Test Estimate (Cols) = 0.324701 / 8 bit(s)
+
+H_r: 0.291160
+H_c: 0.317408
+H_I: 0.257741
+
+Validation Test Passed...
+
+min(H_r, H_c, H_I): 0.257741
+

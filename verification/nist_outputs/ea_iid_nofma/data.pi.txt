@@ -1,0 +1,42 @@
+Opening file: '/home/claude/refcode/SP800-90B_EntropyAssessment/bin/data.pi.bin' (SHA-256 hash d9a7de4e1f170f363bcb2a85570e4b6ed2320d5500abc5795bc4bfadcb93b928)
+Loaded 1165666 samples of 2 distinct 1-bit-wide symbols
+Raw Mean = 0.56874953889021385
+Median = 0.5
+Binary = true
+Literal Most Common Value Estimate: Mode count = 662972
+Literal Most Common Value Estimate: p-hat = 0.56874953889021385
+Literal Most Common Value Estimate: p_u = 0.56993109817230025
+Literal Most Common Value Estimate: min entropy = 0.81114057970407438
+H_original = 0.81114057970407438
+Assessed min entropy: 0.81114057970407438
+igamc: UNDERFLOW
+Chi square independence: T = 16878.248393900576
+Chi square independence: df = 2046
+Chi square independence: P-value = 0
+Chi square goodness of fit: T = 8.2811148093237126
+Chi square goodness of fit: df = 9
+Chi square goodness of fit: P-value = 0.5060837467653112
+Chi square tests: Failed
+Literal Longest Repeated Substring results: P_col = 0.5094529981986671957582
+Literal Longest Repeated Substring results: W = 43
+Literal Longest Repeated Substring results: Pr(X >= 1) = 0.1587008764671794107696
+Length of longest repeated substring test: Passed
+Permutation testing: Unpermuted result excursion = 397.9804969863034784794
+Permutation testing: Unpermuted result numDirectionalRuns = 93019
+Permutation testing: Unpermuted result lenDirectionalRuns = 9
+Permutation testing: Unpermuted result numIncreasesDecreases = 84893
+Permutation testing: Unpermuted result numRunsMedian = 522341
+Permutation testing: Unpermuted result lenRunsMedian = 22
+Permutation testing: Unpermuted result avgCollision = 19.15555555555555500291
+Permutation testing: Unpermuted result maxCollision = 64
+Permutation testing: Unpermuted result periodicity(1) = 24293
+Permutation testing: Unpermuted result periodicity(2) = 23561
+Permutation testing: Unpermuted result periodicity(8) = 25447
+Permutation testing: Unpermuted result periodicity(16) = 23849
+Permutation testing: Unpermuted result periodicity(32) = 26855
+Permutation testing: Unpermuted result covariance(1) = 2985471
+Permutation testing: Unpermuted result covariance(2) = 2971535
+Permutation testing: Unpermuted result covariance(8) = 3013807
+Permutation testing: Unpermuted result covariance(16) = 2971709
+Permutation testing: Unpermuted result covariance(32) = 3032220
+Permutation testing: Unpermuted result compression = 178334
